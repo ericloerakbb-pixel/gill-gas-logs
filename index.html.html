@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gill Auto Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the front door of a dealership's back office — calm, trustworthy.
+   IDEA: a key tag board: sign in once, pick the app you need.
+   PICTURE: navy band with the G monogram, then the sign-in card or the app tiles.
+   COLOUR and TYPE: Gill navy with a gold trim line; Space Grotesk + Inter.
+   LAYOUT: one centred column; tiles stack under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0a0d18);--card:light-dark(#fff,#121829);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#5a6072,#9aa1b8);--line:light-dark(#d9def0,#262e48);--co:#0f2a6b;--co3:#1a3f9e;--co2:light-dark(#1a3f9e,#8fb0ff);--gold:#c9a227;--bad:light-dark(#b42318,#ff8a80);--ok:light-dark(#067647,#6ce0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.top{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:clamp(28px,6vw,56px) 16px clamp(64px,10vw,96px);text-align:center}
+.top svg{width:64px;height:64px}
+.top h1{font:600 clamp(28px,5vw,40px)/1.05 "Space Grotesk",sans-serif;margin:12px 0 4px}
+.top p{margin:0;opacity:.85}
+main{width:min(560px,100% - 32px);margin:-48px auto 32px;flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:24px;box-shadow:0 12px 32px rgb(10 20 60/.12)}
+.card h2{font:600 24px "Space Grotesk",sans-serif;margin:0 0 4px}
+.card>p{margin:0 0 16px;color:var(--mute);font-size:14px}
+label{display:grid;gap:3px;font-size:13px;color:var(--mute);margin-bottom:12px}
+input{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--co2);outline-offset:1px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pri{background:var(--co3);border-color:var(--co3);color:#fff;width:100%}
+button:disabled{opacity:.55}
+.lnk{background:none;border:0;color:var(--co2);font-weight:500;padding:0;min-height:36px;text-decoration:underline}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
+.msg{font-size:14px;margin-top:10px;min-height:1em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);min-height:120px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--co2);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.tile b{display:block;font:600 20px "Space Grotesk",sans-serif;margin:8px 0 2px}
+.tile span{font-size:14px;color:var(--mute)}
+.tile svg{width:34px;height:34px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#fff" fill-opacity=".08" stroke="#c9a227" stroke-width="2"/><path d="M33 17.5A11 11 0 1 0 35 26h-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 37h30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg>
+  <h1>Gill Auto Group</h1>
+  <p>Team tools · GMC &amp; CDJR</p>
+</header>
+
+<main>
+  <form class="card" id="lf" novalidate hidden>
+    <h2 id="lT">Sign in</h2>
+    <p id="lP">Use the work email your manager added to the team list.</p>
+    <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
+    <label>Password<input id="lPw" type="password" autocomplete="current-password"></label>
+    <label id="lPw2Wrap" hidden>Confirm password<input id="lPw2" type="password" autocomplete="new-password"></label>
+    <button class="pri" id="lGo" type="submit">Sign in</button>
+    <div class="msg" id="lMsg" role="status"></div>
+    <div class="links"><button type="button" class="lnk" id="lForgot">Forgot password?</button><button type="button" class="lnk" id="lMode">First time? Create your password</button></div>
+  </form>
+
+  <section class="card" id="home" hidden>
+    <h2 id="hi">Welcome</h2>
+    <p class="row" style="margin:0"><span id="sub">Choose an app</span></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="row"><button type="button" class="lnk" id="pw">Change my password</button><button type="button" id="out">Sign out</button></div>
+    <div class="msg" id="hMsg" role="status"></div>
+  </section>
+  <p class="msg" id="loading" style="text-align:center">Loading…</p>
+</main>
+<footer>Gill Auto Group · Internal use only</footer>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+{
+const firebaseConfig = {
+  apiKey: "AIzaSyAhDx0zL9cgQ602vyAbGOiJgv-BWKIwvoM",
+  authDomain: "gill-auto-gas.firebaseapp.com",
+  projectId: "gill-auto-gas",
+  storageBucket: "gill-auto-gas.firebasestorage.app",
+  messagingSenderId: "688930827700",
+  appId: "1:688930827700:web:3cbb8b4bca925d910696e1"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
+const $=s=>document.querySelector(s);
+const APPS={
+  rdr:{href:'rdr.html',name:'RDR Tracker',sub:'Deliveries, rebates, calls & surveys',icon:'<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="8" fill="#0f2a6b"/><path d="M8 20l2-6h14l2 6v4H8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="24" r="2" fill="#c9a227"/><circle cx="22" cy="24" r="2" fill="#c9a227"/></svg>'},
+  gas:{href:'gas.html',name:'Gas Log',sub:'Gas invoices, approvals & budget',icon:'<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="8" fill="#0f2a6b"/><rect x="9" y="8" width="10" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M11 13h6" stroke="#c9a227" stroke-width="2"/><path d="M19 12l4 3v8a2 2 0 0 1-4 0v-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'}
+};
+const want=location.hash.slice(1);
+let mode='in',creating=false;
+const lmsg=(t,ok)=>{$('#lMsg').className='msg '+(ok?'ok':'bad');$('#lMsg').textContent=t};
+function setMode(m){mode=m;const c=m==='new';
+  $('#lT').textContent=c?'Create your password':'Sign in';
+  $('#lP').textContent=c?'Your manager must add your email to the team list first. Use at least 8 characters.':'Use the work email your manager added to the team list.';
+  $('#lPw2Wrap').hidden=!c;$('#lGo').textContent=c?'Create password & sign in':'Sign in';
+  $('#lMode').textContent=c?'Already set up? Sign in':'First time? Create your password';
+  $('#lPw').autocomplete=c?'new-password':'current-password';$('#lMsg').textContent=''}
+$('#lMode').onclick=()=>setMode(mode==='in'?'new':'in');
+async function reset(em,out){
+  try{await sendPasswordResetEmail(auth,em)}catch(e){if(e.code==='auth/invalid-email'){out('That email address doesn’t look right.');return}}
+  out('If '+em+' has an account, a reset link is on its way. Check your inbox and spam folder.',true);
+}
+$('#lForgot').onclick=()=>{const em=$('#lEmail').value.trim();if(!em){lmsg('Type your email above, then click Forgot password? again.');$('#lEmail').focus();return}reset(em,lmsg)};
+$('#lf').addEventListener('submit',async e=>{
+  e.preventDefault();const em=$('#lEmail').value.trim(),pw=$('#lPw').value;
+  if(!em||!pw){lmsg('Enter your email and password.');return}
+  $('#lGo').disabled=true;lmsg('');
+  try{
+    if(mode==='new'){
+      if(pw.length<8){lmsg('Use at least 8 characters.');return}
+      if(pw!==$('#lPw2').value){lmsg('The two passwords don’t match.');return}
+      creating=true;await createUserWithEmailAndPassword(auth,em,pw);
+    }else await signInWithEmailAndPassword(auth,em,pw);
+  }catch(err){
+    creating=false;const c=err.code||'';
+    lmsg(c==='auth/email-already-in-use'?'You already have a password — sign in, or use Forgot password?':
+      c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'?'Email or password is incorrect.':
+      c==='auth/too-many-requests'?'Too many tries. Wait a few minutes or reset your password.':
+      c==='auth/weak-password'?'Pick a stronger password (at least 8 characters).':
+      c==='auth/network-request-failed'?'No connection. Check your internet and try again.':'Couldn’t sign in ('+c+').');
+  }finally{$('#lGo').disabled=false}
+});
+$('#out').onclick=async()=>{await signOut(auth);location.replace('index.html')};
+
+onAuthStateChanged(auth,async u=>{
+  $('#loading').hidden=true;
+  if(!u){$('#home').hidden=true;$('#lf').hidden=false;return}
+  const em=(u.email||'').toLowerCase();let sd=null;
+  try{sd=await getDoc(doc(fs,'rdrStaff',em))}catch(e){}
+  if(!sd||!sd.exists()){
+    if(creating){try{await deleteUser(u)}catch(e){}}
+    creating=false;await signOut(auth);$('#lf').hidden=false;$('#home').hidden=true;
+    lmsg(em+' isn’t on the team list yet. Ask your manager to add it under Team access.');return;
+  }
+  creating=false;const d=sd.data(),admin=d.role==='admin';
+  const allowed={rdr:admin||d.rdr!==false,gas:admin||!!d.gasRole};
+  if(APPS[want]&&allowed[want]){location.replace(APPS[want].href);return}
+  const list=Object.keys(APPS).filter(k=>allowed[k]);
+  $('#lf').hidden=true;$('#home').hidden=false;
+  $('#hi').textContent='Welcome, '+((d.name||em).split(' ')[0]);
+  $('#sub').textContent=list.length?'Choose an app':'You don’t have access to any apps yet. Ask an admin to turn them on.';
+  $('#tiles').innerHTML=list.map(k=>'<a class="tile" href="'+APPS[k].href+'">'+APPS[k].icon+'<b>'+APPS[k].name+'</b><span>'+APPS[k].sub+'</span></a>').join('')+
+    (admin?'<a class="tile" href="rdr.html#team"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="8" fill="#c9a227"/><circle cx="14" cy="13" r="4" fill="none" stroke="#0f2a6b" stroke-width="2"/><path d="M7 25c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="#0f2a6b" stroke-width="2"/><path d="M22 10v8M18 14h8" stroke="#0f2a6b" stroke-width="2"/></svg><b>Team access</b><span>Add employees and choose their apps</span></a>':'');
+  $('#pw').onclick=()=>reset(u.email,(t,ok)=>{$('#hMsg').className='msg '+(ok?'ok':'bad');$('#hMsg').textContent=t});
+});
+}
+</script>
+</body>
+</html>

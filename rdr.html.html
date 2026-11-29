@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDR Tracker · Gill Auto</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working dealership office tool — calm, exact, fast to scan.
+   IDEA: the window sticker / deal jacket — every car a filed record with VIN up front.
+   PICTURE: the log itself, at the top, under a cobalt title strip.
+   COLOUR and TYPE: cobalt strip, white, black, pale blue zones; Space Grotesk + Inter.
+   LAYOUT: strip, figures row, toolbar, the record table; entry form in a side sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#5a6072,#9aa1b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#262e48);--co:#0f2a6b;--co3:#1a3f9e;--gold:#c9a227;--co2:light-dark(#1a3f9e,#8fb0ff);--bad:light-dark(#b42318,#ff8a80);--ok:light-dark(#067647,#6ce0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.strip{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:48px;height:48px;flex:none}
+.brand .gill{display:block;font:600 13px Inter,sans-serif;letter-spacing:.02em;color:var(--gold);margin-bottom:2px}
+.strip h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.05}
+.strip p{margin:0;opacity:.85;font-size:14px}
+.who{font-size:14px;opacity:.9}
+.band{padding:20px max(5vw,16px);max-width:1340px;margin:0 auto}
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig{background:var(--zone);padding:14px 16px}.fig b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1}.fig span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stores{display:flex;gap:0;padding:0 max(5vw,16px);background:var(--zone);border-bottom:1px solid var(--line);overflow-x:auto}
+.stores button{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;min-height:52px;padding:0 20px;font:600 16px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--mute)}
+.stores button[aria-pressed=true]{color:var(--co2);border-bottom-color:var(--co2)}
+.stores span{font:500 12px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--ink)}
+.storeT{font-size:clamp(24px,3vw,32px);margin:4px 0 14px;line-height:1.1}
+.st{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:5px;color:#fff;white-space:nowrap}.st.GMC{background:#c8102e}.st.CDJR{background:light-dark(#1d1d1f,#4a4f5c)}
+.board{margin-top:32px}.board h2{font-size:26px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.col h3{margin:0;padding:10px 14px;background:var(--zone);font:600 16px "Space Grotesk",sans-serif}
+.col table{font-size:14px}.col td,.col th{padding:8px 12px}.col tbody tr{cursor:pointer}
+.col .empty2{padding:14px;color:var(--mute);font-size:14px}
+.fig.warn b{color:var(--bad)}
+.login{max-width:420px;margin:48px auto;padding:0 16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);box-shadow:0 10px 30px rgb(10 20 60/.08)}
+.lbrand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px}.lbrand svg{width:52px;height:52px}.lbrand b{display:block;font:600 22px "Space Grotesk",sans-serif;color:var(--ink)}.lbrand span{font-size:13px;color:var(--mute)}
+.card{border-top:4px solid var(--gold)}
+.card h2{margin:0 0 4px;font-size:26px}.card p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.card label{display:grid;gap:3px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.card .pri{width:100%}
+.lnk{background:none;border:0;color:var(--co2);font-weight:500;padding:0;min-height:36px;text-decoration:underline;cursor:pointer}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgb(255 255 255/.45);border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:600}.hbtn:hover{background:rgb(255 255 255/.12)}
+.who button{min-height:36px;padding:0 12px;background:transparent;color:#fff;border-color:rgb(255 255 255/.45);font-size:14px}
+.team{margin-top:32px;border:1px solid var(--line);border-radius:10px;padding:16px}
+.team h2{margin:0 0 4px;font-size:24px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px}.addrow>label{flex:1 1 160px}.addrow .chk,.acc .chk{display:flex;flex-direction:row;align-items:center;gap:6px;flex:0 0 auto;min-height:44px;color:var(--ink);font-size:14px}.chk input{width:18px;height:18px;min-height:0;accent-color:var(--co3)}
+.acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acc select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.addrow label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.fig.good b{color:var(--ok)}
+.calls{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.calls li{background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.calls li .sub{display:block}
+.chip.good{border-color:var(--ok);color:var(--ok)}.chip.bad{border-color:var(--bad);color:var(--bad)}.chip.due{background:var(--co3);border-color:var(--co3);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 12px}
+.bar label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.bar .grow{flex:1 1 220px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--co2);outline-offset:1px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--co3);border-color:var(--co3);color:#fff}
+button.del{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}
+.vin{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.nw{white-space:nowrap}.sub{color:var(--mute);font-size:13px}
+.chip{display:inline-block;background:var(--zone);border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:12px;margin:1px 3px 1px 0;white-space:nowrap}
+.num{text-align:right;white-space:nowrap}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.note{font-size:13px;color:var(--mute);margin:8px 0}
+.gate{max-width:520px;margin:60px auto;text-align:center;padding:0 16px}
+.gate h2{font-size:28px;margin:0 0 8px}
+/* sheet */
+.veil{position:fixed;inset:0;background:rgb(5 8 20/.45);display:none;z-index:9}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:10;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column}
+.open .veil{display:block}.open .sheet{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.sh{background:linear-gradient(100deg,#0b1f52,#1a3f9e);border-bottom:3px solid var(--gold);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sh h2{margin:0;font-size:22px}.sh button{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}
+form{overflow-y:auto;padding:16px 20px 24px;flex:1}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8px;padding:0}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.g label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+@media(max-width:600px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.c2,.c3,.c4,.c6{grid-column:span 2}}
+.req::after{content:" *";color:var(--bad)}
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.progs label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer}
+.progs input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--co)}
+.addp{display:flex;gap:8px;margin-top:8px}
+.msg{font-size:13px;margin-top:4px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--line)}
+.foot div{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:20}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tbody tr{border-bottom:1px solid var(--line)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="strip">
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#fff" fill-opacity=".08" stroke="#c9a227" stroke-width="2"/><path d="M33 17.5A11 11 0 1 0 35 26h-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 37h30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg><div><span class="gill">Gill Auto Group</span><h1>RDR Tracker</h1><p>New-vehicle deliveries · GMC &amp; CDJR</p></div></div>
+  <div class="who"><span id="who">Loading…</span><a class="hbtn" href="index.html">Home</a><a class="hbtn" id="toGas" href="gas.html" hidden>Gas Log</a><button type="button" id="teamBtn" hidden>Team access</button><button type="button" id="out" hidden>Sign out</button></div>
+</header>
+
+<nav class="stores" id="stores" hidden>
+  <button type="button" data-s="" aria-pressed="true">All stores <span id="cAll">0</span></button>
+  <button type="button" data-s="GMC" aria-pressed="false">GMC <span id="cGMC">0</span></button>
+  <button type="button" data-s="CDJR" aria-pressed="false">CDJR <span id="cCDJR">0</span></button>
+</nav>
+<section class="gate" id="noacc" hidden><h2>No access to the RDR Tracker</h2><p>Your account isn’t set up for the RDR Tracker. Ask an admin to turn it on under Team access.</p><p><a href="index.html">Back to Gill Auto home</a></p></section>
+<main id="app" class="band" hidden>
+  <h2 class="storeT" id="storeT">All stores</h2>
+  <div class="figs">
+    <div class="fig"><b id="fTotal">0</b><span>Total RDR'd</span></div>
+    <div class="fig"><b id="fMonth">0</b><span>RDR'd this month</span></div>
+    <div class="fig"><b id="fAmt">$0</b><span>Rebates this month</span></div>
+    <div class="fig"><b id="fNot">0</b><span>Not called yet</span></div>
+    <div class="fig good"><b id="fGood">0</b><span>Good survey (promised or received)</span></div>
+    <div class="fig warn"><b id="fFix">0</b><span>Unhappy or follow-up due</span></div>
+  </div>
+  <div class="bar">
+    <label class="grow">Search<input id="q" type="search" placeholder="Name, phone, email, VIN, stock #, model"></label>
+    <label>Rebate program<select id="fp"><option value="">All programs</option></select></label>
+    <label>Deal team member<select id="fw"><option value="">Everyone</option></select></label>
+    <label>Calls &amp; survey<select id="fc"><option value="">All customers</option><option value="none">Not called yet</option><option value="due">Follow-up call due</option><option value="good">Good survey</option><option value="bad">Unhappy / needs attention</option><option value="noans">Not reached yet</option></select></label>
+    <label>RDR from<input id="d1" type="date"></label>
+    <label>RDR to<input id="d2" type="date"></label>
+    <button id="csv" type="button">Copy CSV</button>
+    <button id="new" class="pri" type="button">+ New RDR</button>
+  </div>
+  <p class="note" id="status">Loading records…</p>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th>RDR date</th><th>Store</th><th>Customer</th><th>Contact</th><th>Vehicle</th><th>VIN</th><th>Rebate programs</th><th class="num">Rebate $</th><th>Calls &amp; survey</th><th>Deal team</th><th>Entered</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div id="none" class="empty" hidden>No RDR entries yet. Click <b>+ New RDR</b> to log your first delivery.</div>
+  <section class="team" id="team" hidden>
+    <h2>Team access</h2>
+    <p class="note">This is the team list for every Gill Auto app. Only emails on it can sign in. Add an employee, choose which apps they can use, then have them open the home page and click <b>First time? Create your password</b>. Admins can use every app, manage this list, and delete entries.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Access</th><th></th></tr></thead><tbody id="staffRows"></tbody></table></div>
+    <div class="addrow">
+      <label>Email<input id="sEmail" type="email"></label>
+      <label>Name<input id="sName"></label>
+      <label>Role<select id="sRole"><option value="staff">Staff</option><option value="admin">Admin (all apps)</option></select></label>
+      <label class="chk"><input type="checkbox" id="sRdr" checked> RDR Tracker</label>
+      <label>Gas Log<select id="sGas"><option value="">No access</option><option value="standard">Standard</option><option value="manager">Manager</option><option value="accountant">Accountant</option></select></label>
+      <button type="button" class="pri" id="sAdd">Add employee</button>
+    </div>
+    <div class="msg" id="sMsg"></div>
+  </section>
+  <section class="board">
+    <h2>Who's doing what</h2>
+    <p class="note" id="boardNote">Deals per person for the store and filters selected above. Click a name to see just their deals.</p>
+    <div class="cols" id="board"></div>
+  </section>
+</main>
+<datalist id="dlMgr"></datalist><datalist id="dlSales"></datalist><datalist id="dlFin"></datalist>
+
+
+<div id="wrap">
+  <div class="veil" id="veil"></div>
+  <aside class="sheet" aria-label="RDR entry" id="sheet">
+    <div class="sh"><h2 id="shT">New RDR</h2><button type="button" id="x">Close</button></div>
+    <form id="f" novalidate>
+      <fieldset><legend>Store &amp; deal team</legend><div class="g">
+        <label class="c2"><span class="req">Store</span><select name="store"><option value="">Choose…</option><option>GMC</option><option>CDJR</option></select></label>
+        <label class="c4">Sales manager (desked the deal)<input name="manager" list="dlMgr" autocomplete="off"></label>
+        <label class="c3">Salesperson<input name="sales" list="dlSales" autocomplete="off"></label>
+        <label class="c3">Finance manager<input name="finance" list="dlFin" autocomplete="off"></label>
+      </div></fieldset>
+      <fieldset><legend>Customer</legend><div class="g">
+        <label class="c3"><span class="req">First name</span><input name="first" autocomplete="off"></label>
+        <label class="c3"><span class="req">Last name</span><input name="last" autocomplete="off"></label>
+        <label class="c3"><span class="req">Phone</span><input name="phone" type="tel" inputmode="tel"></label>
+        <label class="c3">Email<input name="email" type="email"></label>
+        <label class="c6">Street address<input name="street"></label>
+        <label class="c3">City<input name="city"></label>
+        <label class="c1" style="grid-column:span 1">State<input name="state" maxlength="2"></label>
+        <label class="c2">ZIP<input name="zip" inputmode="numeric" maxlength="10"></label>
+      </div></fieldset>
+      <fieldset><legend>Vehicle (new)</legend><div class="g">
+        <label class="c4"><span class="req">VIN</span><input name="vin" maxlength="17" class="vin" autocapitalize="characters" spellcheck="false"></label>
+        <label class="c2">Stock #<input name="stock"></label>
+        <div class="c6 msg" id="vinMsg"></div>
+        <label class="c2">Year<input name="year" inputmode="numeric" maxlength="4"></label>
+        <label class="c2">Make<input name="make"></label>
+        <label class="c2">Model / trim<input name="model"></label>
+      </div></fieldset>
+      <fieldset><legend>Dates</legend><div class="g">
+        <label class="c3"><span class="req">RDR date</span><input name="rdrDate" type="date"></label>
+        <label class="c3">Delivery date<input name="delivDate" type="date"></label>
+        <div class="c6 sub" id="entered">Entry date is recorded automatically when you save.</div>
+      </div></fieldset>
+      <fieldset><legend>Rebate programs qualified for</legend>
+        <div class="progs" id="progs"></div>
+        <div class="addp"><input id="newProg" placeholder="Add another program"><button type="button" id="addProg">Add</button></div>
+        <div class="g" style="margin-top:10px"><label class="c3">Total rebate amount ($)<input name="amount" inputmode="decimal"></label></div>
+      </fieldset>
+      <fieldset><legend>Customer calls &amp; survey</legend>
+        <ul class="calls" id="calls"></ul>
+        <div class="g">
+          <label class="c3">Call result<select id="cOut"><option>Reached customer</option><option>Left voicemail</option><option>Sent text</option><option>No answer</option><option>Wrong number</option></select></label>
+          <label class="c3">Customer said<select id="cSent"><option value="">—</option><option>Very happy</option><option>Satisfied</option><option>Has a concern</option><option>Unhappy</option></select></label>
+          <label class="c6">Call notes<input id="cNote" placeholder="What was discussed, survey reminder given, issues raised"></label>
+          <div class="c6"><button type="button" id="logCall">Log this call</button> <span class="sub" id="callHint"></span></div>
+        </div>
+        <div class="g" style="margin-top:12px">
+          <label class="c3">Survey status<select name="survey"><option value="">Not discussed yet</option><option>Will give a good survey</option><option>Unsure / neutral</option><option>Unhappy – needs follow-up</option><option>Survey received – positive</option><option>Survey received – negative</option></select></label>
+          <label class="c3">Survey score (if received)<input name="score" inputmode="decimal" placeholder="e.g. 10 or 100%"></label>
+          <label class="c3">Next follow-up call<input name="nextCall" type="date"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Notes</legend><textarea name="notes" placeholder="Program codes, documents collected, follow-ups"></textarea></fieldset>
+      <div class="msg bad" id="err"></div>
+    </form>
+    <div class="foot">
+      <div><button type="button" class="del" id="del" hidden>Delete</button><button type="button" class="del" id="del2" hidden>Yes, delete this entry</button></div>
+      <div><button type="button" id="cancel">Cancel</button><button type="button" class="pri" id="save">Save</button></div>
+    </div>
+  </aside>
+</div>
+<footer class="band sub" style="text-align:center;padding-top:8px">Gill Auto Group · Internal use only — contains customer information</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {getFirestore,collection,doc as fdoc,setDoc,updateDoc,deleteDoc,getDoc,onSnapshot,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+// ===== Firebase: gill-auto-gas =====
+const firebaseConfig = {
+  apiKey: "AIzaSyAhDx0zL9cgQ602vyAbGOiJgv-BWKIwvoM",
+  authDomain: "gill-auto-gas.firebaseapp.com",
+  projectId: "gill-auto-gas",
+  storageBucket: "gill-auto-gas.firebasestorage.app",
+  messagingSenderId: "688930827700",
+  appId: "1:688930827700:web:3cbb8b4bca925d910696e1"
+};
+// =========================================================
+
+const fbApp=initializeApp(firebaseConfig),auth=getAuth(fbApp),fs=getFirestore(fbApp);
+const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
+const mkDoc=ref=>({set:d=>setDoc(ref,d),update:d=>updateDoc(ref,d),delete:()=>deleteDoc(ref),onSnapshot:(n,e)=>onSnapshot(ref,s=>n(wrap(s)),e)});
+const qSnap=(q,n,e)=>onSnapshot(q,{includeMetadataChanges:false},s=>n({docs:s.docs.map(wrap),metadata:s.metadata}),e);
+const fdb={doc:p=>mkDoc(fdoc(fs,p)),collection:p=>({
+  doc:id=>mkDoc(id?fdoc(fs,p,id):fdoc(collection(fs,p))),
+  onSnapshot:(n,e)=>qSnap(collection(fs,p),n,e),
+  orderBy:(f,dir)=>({onSnapshot:(n,e)=>qSnap(query(collection(fs,p),orderBy(f,dir)),n,e)})})};
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEFAULT_PROGS=['Military','First Responder','College Graduate','Owner Loyalty','Lease Loyalty','Conquest','Commercial / Fleet','Mobility / Accessibility','Employee / Supplier Pricing','Affinity Partner','Customer Cash','Bonus Cash','APR Finance Bonus','EV / Tax Credit Transfer'];
+let db=null,me=null,uid=null,staff=[],recs=[],extra=[],editing=null,names={},calls=[];
+const STORES=['GMC','CDJR'];
+let store=(()=>{const h=location.hash.slice(1).toUpperCase();return STORES.includes(h)?h:''})();
+const scoped=()=>store?recs.filter(r=>r.store===store):recs;
+const ROLES=[['manager','Sales managers'],['sales','Salespeople'],['finance','Finance managers']];
+const norm=v=>String(v||'').trim().toLowerCase();
+const GOOD=['Will give a good survey','Survey received – positive'],BAD=['Unhappy – needs follow-up','Survey received – negative'];
+const reached=r=>(r.calls||[]).some(c=>c.out==='Reached customer');
+const due=r=>r.nextCall&&r.nextCall<=today();
+function drawCalls(){
+  $('#calls').innerHTML=calls.length?calls.slice().reverse().map(c=>'<li><b>'+esc(c.out)+'</b>'+(c.sent?' · '+esc(c.sent):'')+'<span class="sub">'+esc(new Date(c.at).toLocaleString())+(c.by?' · '+esc(names[c.by]||c.by):'')+'</span>'+(c.note?esc(c.note):'')+'</li>').join(''):'<li class="sub">No calls logged yet.</li>';
+}
+const fe=$('#f'),f=new Proxy(fe,{get:(t,k)=>(typeof k==='string'&&t.elements.namedItem(k))||(typeof t[k]==='function'?t[k].bind(t):t[k])});
+
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-');return m+'/'+d+'/'+y};
+const money=n=>'$'+(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)};
+const allProgs=()=>[...new Set([...DEFAULT_PROGS,...extra,...recs.flatMap(r=>r.rebates||[])])];
+
+// VIN check: 17 chars, no I/O/Q, North American check digit
+function vinCheck(v){
+  if(!v)return{ok:false,m:''};
+  if(v.length!==17)return{ok:false,m:v.length+' of 17 characters'};
+  if(/[IOQ]/.test(v))return{ok:false,m:'VINs never contain I, O or Q'};
+  if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(v))return{ok:false,m:'Letters and numbers only'};
+  const t='0123456789.ABCDEFGH..JKLMN.P.R..STUVWXYZ',w=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+  let s=0;for(let i=0;i<17;i++){const c=v[i];const n=/\d/.test(c)?+c:((t.indexOf(c)-10)%9+1);s+=n*w[i]}
+  const cd=s%11===10?'X':String(s%11);
+  return cd===v[8]?{ok:true,m:'VIN format and check digit look good'}:{ok:true,warn:true,m:'Check digit doesn’t match — double-check the VIN (non-North-American VINs may differ)'};
+}
+function showVin(){
+  const v=f.vin.value.toUpperCase().replace(/\s/g,'');if(f.vin.value!==v)f.vin.value=v;
+  const r=vinCheck(v),m=$('#vinMsg');
+  const dup=v.length===17&&recs.find(x=>x.vin===v&&x.id!==editing);
+  m.textContent=dup?'This VIN is already logged for '+(dup.first||'')+' '+(dup.last||'')+' — RDR '+fmtD(dup.rdrDate):r.m;
+  m.className='c6 msg '+(dup||(!r.ok&&v.length===17)||r.warn?'bad':r.ok?'ok':'');
+}
+f.vin.addEventListener('input',showVin);
+f.phone.addEventListener('blur',()=>{const d=f.phone.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)f.phone.value='('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)});
+f.state.addEventListener('input',()=>f.state.value=f.state.value.toUpperCase());
+
+function drawProgs(sel){
+  $('#progs').innerHTML=allProgs().map(p=>'<label><input type="checkbox" value="'+esc(p)+'"'+(sel.includes(p)?' checked':'')+'>'+esc(p)+'</label>').join('');
+}
+function fillFilter(){
+  const cur=$('#fp').value;
+  $('#fp').innerHTML='<option value="">All programs</option><option value="__none">No program</option>'+allProgs().map(p=>'<option'+(p===cur?' selected':'')+'>'+esc(p)+'</option>').join('');
+}
+$('#addProg').onclick=async()=>{
+  const p=$('#newProg').value.trim();if(!p)return;
+  const sel=[...$('#progs').querySelectorAll('input:checked')].map(i=>i.value);
+  if(!allProgs().includes(p)){extra=[...extra,p];try{await db.doc('rdrSettings/programs').set({list:extra})}catch(e){}}
+  $('#newProg').value='';drawProgs([...sel,p]);fillFilter();
+};
+
+function openSheet(r){
+  editing=r?r.id:null;f.reset();$('#err').textContent='';
+  $('#shT').textContent=r?'Edit RDR':'New RDR';
+  for(const k of['first','last','phone','email','street','city','state','zip','vin','stock','year','make','model','rdrDate','delivDate','amount','sales','notes','survey','score','nextCall','store','manager','finance'])f[k].value=r?(r[k]??''):'';
+  if(!r)f.store.value=store;
+  calls=r?[...(r.calls||[])]:[];drawCalls();$('#cNote').value='';$('#cSent').value='';$('#cOut').selectedIndex=0;$('#callHint').textContent='';
+  if(!r)f.rdrDate.value=today();
+  $('#entered').textContent=r?'Entered '+new Date(r.createdAt).toLocaleString()+(r.enteredBy?' by '+(names[r.enteredBy]||r.enteredBy):'')+(r.updatedAt&&r.updatedAt!==r.createdAt?' · last changed '+new Date(r.updatedAt).toLocaleString():''):'Entry date is recorded automatically when you save.';
+  drawProgs(r?r.rebates||[]:[]);showVin();
+  $('#del').hidden=!r||me?.role!=='admin';$('#del2').hidden=true;
+  document.body.classList.add('open');setTimeout(()=>(f.store.value?f.manager:f.store).focus(),50);
+}
+const close=()=>{document.body.classList.remove('open');editing=null};
+$('#x').onclick=$('#cancel').onclick=$('#veil').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#new').onclick=()=>openSheet(null);
+
+$('#logCall').onclick=async()=>{
+  const c={at:new Date().toISOString(),by:uid||'',out:$('#cOut').value,sent:$('#cSent').value,note:$('#cNote').value.trim()};
+  calls=[...calls,c];
+  if(!f.survey.value&&c.out==='Reached customer'){if(c.sent==='Unhappy'||c.sent==='Has a concern')f.survey.value='Unhappy – needs follow-up';}
+  if(due({nextCall:f.nextCall.value}))f.nextCall.value='';
+  drawCalls();$('#cNote').value='';$('#cSent').value='';
+  if(editing){
+    try{await db.collection('rdr').doc(editing).update({calls,lastCall:c.at,survey:f.survey.value,nextCall:f.nextCall.value,updatedAt:c.at});$('#callHint').textContent='Call saved.'}
+    catch(e){$('#callHint').textContent='Couldn’t save the call — press Save to try again.'}
+  }else $('#callHint').textContent='Call will be saved with this entry.';
+};
+$('#save').onclick=async()=>{
+  const g=k=>f[k].value.trim();
+  const miss=[['store','Store'],['first','First name'],['last','Last name'],['phone','Phone'],['vin','VIN'],['rdrDate','RDR date']].filter(([k])=>!g(k)).map(x=>x[1]);
+  if(miss.length){$('#err').textContent='Please fill in: '+miss.join(', ');return}
+  const v=vinCheck(g('vin'));if(!v.ok){$('#err').textContent='VIN: '+v.m;return}
+  if(g('email')&&!/^\S+@\S+\.\S+$/.test(g('email'))){$('#err').textContent='Email address looks incomplete';return}
+  const now=new Date().toISOString(),old=recs.find(r=>r.id===editing);
+  const body={};for(const k of['first','last','phone','email','street','city','state','zip','vin','stock','year','make','model','rdrDate','delivDate','sales','notes','survey','score','nextCall','store','manager','finance'])body[k]=g(k);
+  body.calls=calls;body.lastCall=calls.length?calls[calls.length-1].at:'';
+  body.amount=Number(g('amount').replace(/[$,]/g,''))||0;
+  body.rebates=[...$('#progs').querySelectorAll('input:checked')].map(i=>i.value);
+  body.createdAt=old?.createdAt||now;body.updatedAt=now;body.enteredBy=old?.enteredBy||uid||'';
+  $('#save').disabled=true;
+  try{await (editing?db.collection('rdr').doc(editing):db.collection('rdr').doc()).set(body);toast(editing?'Entry updated':'RDR saved');close()}
+  catch(e){$('#err').textContent=e?.code==='permission-denied'?'You don’t have permission to save — ask an admin to check your team access.':'Couldn’t save, please try again.'}
+  $('#save').disabled=false;
+};
+$('#del').onclick=()=>{$('#del').hidden=true;$('#del2').hidden=false};
+$('#del2').onclick=async()=>{try{await db.collection('rdr').doc(editing).delete();toast('Entry deleted');close()}catch(e){$('#err').textContent='Couldn’t delete this entry.'}};
+
+function filtered(skipPerson){
+  const q=$('#q').value.trim().toLowerCase(),qd=q.replace(/\D/g,''),p=$('#fp').value,a=$('#d1').value,b=$('#d2').value;
+  const fc=$('#fc').value,fw=skipPerson?'':norm($('#fw').value);
+  return scoped().filter(r=>{
+    if(fw&&![r.manager,r.sales,r.finance].some(n=>norm(n)===fw))return false;
+    if(fc==='none'&&(r.calls||[]).length)return false;
+    if(fc==='due'&&!due(r))return false;
+    if(fc==='good'&&!GOOD.includes(r.survey))return false;
+    if(fc==='bad'&&!BAD.includes(r.survey))return false;
+    if(fc==='noans'&&((r.calls||[]).length===0||reached(r)))return false;
+    if(p==='__none'?(r.rebates||[]).length:p&&!(r.rebates||[]).includes(p))return false;
+    if(a&&(r.rdrDate||'')<a)return false;if(b&&(r.rdrDate||'')>b)return false;
+    if(!q)return true;
+    const hay=[r.first,r.last,r.email,r.vin,r.stock,r.make,r.model,r.year,r.city,r.sales,r.manager,r.finance].join(' ').toLowerCase();
+    return hay.includes(q)||(qd.length>=3&&(r.phone||'').replace(/\D/g,'').includes(qd));
+  });
+}
+function people(role,list){
+  const m=new Map();
+  for(const r of list){const k=norm(r[role]);if(!k)continue;if(!m.has(k))m.set(k,{name:r[role].trim(),n:0,good:0,bad:0,reb:0});const o=m.get(k);o.n++;if(GOOD.includes(r.survey))o.good++;if(BAD.includes(r.survey))o.bad++;o.reb+=Number(r.amount)||0}
+  return [...m.values()].sort((x,y)=>y.n-x.n||x.name.localeCompare(y.name));
+}
+function fillPeople(){
+  const opt=list=>list.map(p=>'<option value="'+esc(p.name)+'">').join('');
+  $('#dlMgr').innerHTML=opt(people('manager',recs));$('#dlSales').innerHTML=opt(people('sales',recs));$('#dlFin').innerHTML=opt(people('finance',recs));
+  const cur=$('#fw').value,seen=new Map();
+  for(const[role,label]of ROLES)for(const p of people(role,scoped()))if(!seen.has(norm(p.name)))seen.set(norm(p.name),p.name);
+  $('#fw').innerHTML='<option value="">Everyone</option>'+[...seen.values()].sort().map(n=>'<option'+(norm(n)===norm(cur)?' selected':'')+'>'+esc(n)+'</option>').join('');
+}
+function drawBoard(){
+  const list=filtered(true);
+  $('#board').innerHTML=ROLES.map(([role,label])=>{const ps=people(role,list);
+    return '<div class="col"><h3>'+label+'</h3>'+(ps.length?'<table><thead><tr><th>Name</th><th class="num">Deals</th><th class="num">Good surveys</th><th class="num">Unhappy</th></tr></thead><tbody>'+
+    ps.map(p=>'<tr data-p="'+esc(p.name)+'" tabindex="0"><td><b>'+esc(p.name)+'</b></td><td class="num">'+p.n+'</td><td class="num">'+p.good+(p.n?' <span class="sub">('+Math.round(p.good/p.n*100)+'%)</span>':'')+'</td><td class="num">'+p.bad+'</td></tr>').join('')+'</tbody></table>':'<div class="empty2">No names entered yet.</div>')+'</div>'}).join('');
+}
+$('#board').addEventListener('click',e=>{const tr=e.target.closest('tr[data-p]');if(!tr)return;$('#fw').value=tr.dataset.p;render();$('#tbl').scrollIntoView({behavior:'smooth',block:'start'})});
+function setStore(s){
+  store=s;try{history.replaceState(null,'',s?'#'+s.toLowerCase():location.pathname+location.search)}catch(e){location.hash=s?s.toLowerCase():''}
+  for(const b of document.querySelectorAll('#stores button'))b.setAttribute('aria-pressed',String(b.dataset.s===s));
+  $('#storeT').textContent=s?s+' store':'All stores';$('#fw').value='';fillPeople();render();
+}
+$('#stores').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)setStore(b.dataset.s)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase();setStore(STORES.includes(h)?h:'')});
+function callCell(r){
+  const cs=r.calls||[],last=cs[cs.length-1];
+  let h=r.survey?'<span class="chip '+(GOOD.includes(r.survey)?'good':BAD.includes(r.survey)?'bad':'')+'">'+esc(r.survey)+(r.score?' · '+esc(r.score):'')+'</span>':'';
+  if(due(r))h+='<span class="chip due">Call due '+esc(fmtD(r.nextCall))+'</span>';
+  else if(r.nextCall)h+='<div class="sub">Next call '+esc(fmtD(r.nextCall))+'</div>';
+  h+='<div class="sub">'+(last?cs.length+' call'+(cs.length>1?'s':'')+' · last: '+esc(last.out)+' '+esc(new Date(last.at).toLocaleDateString()):'Not called yet')+'</div>';
+  return h;
+}
+function teamCell(r){
+  const t=[['Mgr',r.manager],['Sales',r.sales],['F&I',r.finance]].filter(x=>x[1]);
+  return t.length?t.map(([l,n])=>'<div class="nw"><span class="sub">'+l+'</span> '+esc(n)+'</div>').join(''):'<span class="sub">—</span>';
+}
+function render(){
+  const sc=scoped(),list=filtered(),m=today().slice(0,7),mon=sc.filter(r=>(r.rdrDate||'').startsWith(m));
+  $('#cAll').textContent=recs.length;$('#cGMC').textContent=recs.filter(r=>r.store==='GMC').length;$('#cCDJR').textContent=recs.filter(r=>r.store==='CDJR').length;
+  $('#fTotal').textContent=sc.length;$('#fMonth').textContent=mon.length;
+  $('#fNot').textContent=sc.filter(r=>!(r.calls||[]).length).length;
+  $('#fGood').textContent=sc.filter(r=>GOOD.includes(r.survey)).length;
+  $('#fFix').textContent=sc.filter(r=>BAD.includes(r.survey)||due(r)).length;
+  $('#fAmt').textContent=money(mon.reduce((s,r)=>s+(Number(r.amount)||0),0));
+  $('#none').hidden=recs.length>0;$('#tbl').hidden=!recs.length;
+  $('#rows').innerHTML=list.length?list.map(r=>'<tr data-id="'+esc(r.id)+'" tabindex="0">'+
+    '<td class="nw">'+esc(fmtD(r.rdrDate))+(r.delivDate?'<div class="sub">Deliv. '+esc(fmtD(r.delivDate))+'</div>':'')+'</td>'+
+    '<td>'+(r.store?'<span class="st '+esc(r.store)+'">'+esc(r.store)+'</span>':'<span class="sub">—</span>')+'</td>'+
+    '<td><b>'+esc(r.first+' '+r.last)+'</b>'+(r.street||r.city?'<div class="sub">'+esc([r.street,[r.city,r.state].filter(Boolean).join(', ')+' '+(r.zip||'')].filter(s=>s.trim()).join(' · '))+'</div>':'')+'</td>'+
+    '<td><span class="nw">'+esc(r.phone)+'</span>'+(r.email?'<div class="sub">'+esc(r.email)+'</div>':'')+'</td>'+
+    '<td>'+esc([r.year,r.make,r.model].filter(Boolean).join(' '))+(r.stock?'<div class="sub">Stock '+esc(r.stock)+'</div>':'')+'</td>'+
+    '<td class="vin">'+esc(r.vin)+'</td>'+
+    '<td>'+((r.rebates||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')||'<span class="sub">None</span>')+'</td>'+
+    '<td class="num">'+(r.amount?esc(money(r.amount)):'')+'</td>'+
+    '<td>'+callCell(r)+'</td>'+
+    '<td>'+teamCell(r)+'</td>'+
+    '<td class="nw sub">'+esc(new Date(r.createdAt).toLocaleDateString())+'</td></tr>').join('')
+    :'<tr><td colspan="11" class="sub" style="text-align:center;padding:24px">No entries match these filters.</td></tr>';
+  drawBoard();
+  $('#status').textContent=recs.length?'Showing '+list.length+' of '+sc.length+(store?' '+store:'')+' entries · click a row to view or edit':'';
+}
+['#q','#fp','#fw','#fc','#d1','#d2'].forEach(s=>$(s).addEventListener('input',render));
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openSheet(recs.find(r=>r.id===tr.dataset.id))});
+$('#rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)openSheet(recs.find(r=>r.id===tr.dataset.id))}});
+
+$('#csv').onclick=async()=>{
+  const cols=['store','manager','sales','finance','rdrDate','delivDate','first','last','phone','email','street','city','state','zip','year','make','model','vin','stock','rebates','amount','survey','score','nextCall','callCount','lastCallResult','lastCall','notes','createdAt'];
+  const xr=r=>({...r,callCount:(r.calls||[]).length,lastCallResult:(r.calls||[]).slice(-1)[0]?.out||''});
+  const q=v=>'"'+String(Array.isArray(v)?v.join('; '):v??'').replace(/"/g,'""')+'"';
+  const txt=[cols.join(','),...filtered().map(xr).map(r=>cols.map(c=>q(r[c])).join(','))].join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Copied '+filtered().length+' rows — paste into Excel or Sheets')}catch(e){toast('Copy was blocked by the browser')}
+};
+
+// ---------- team access ----------
+const GASR=[['','No gas log'],['standard','Gas: standard'],['manager','Gas: manager'],['accountant','Gas: accountant']];
+function accessText(p){if(p.role==='admin')return 'Admin · all apps';return [p.rdr!==false?'RDR Tracker':'',p.gasRole?'Gas Log ('+p.gasRole+')':''].filter(Boolean).join(' · ')||'No apps'}
+function drawStaff(){
+  names={};for(const p of staff)names[p.id]=p.name||p.id;
+  $('#staffRows').innerHTML=staff.map(p=>{
+    const id=esc(p.id),adm=p.role==='admin';
+    const acc=p.id===uid?esc(accessText(p)):
+      '<div class="acc"><select data-f="role" data-id="'+id+'" aria-label="Role"><option value="staff"'+(adm?'':' selected')+'>Staff</option><option value="admin"'+(adm?' selected':'')+'>Admin</option></select>'+
+      '<label class="chk"><input type="checkbox" data-f="rdr" data-id="'+id+'"'+(adm||p.rdr!==false?' checked':'')+(adm?' disabled':'')+'> RDR</label>'+
+      '<select data-f="gasRole" data-id="'+id+'" aria-label="Gas log access"'+(adm?' disabled':'')+'>'+GASR.map(([v,l])=>'<option value="'+v+'"'+((p.gasRole||'')===v?' selected':'')+'>'+l+'</option>').join('')+'</select></div>';
+    return '<tr><td><b>'+esc(p.name||'')+'</b></td><td>'+id+'</td><td>'+acc+'</td><td>'+(p.id===uid?'<span class="sub">You</span>':'<button type="button" class="del" data-rm="'+id+'">Remove</button>')+'</td></tr>'}).join('')||'<tr><td colspan="4" class="sub">No one yet.</td></tr>';
+}
+$('#staffRows').addEventListener('change',async e=>{
+  const el=e.target.closest('[data-f]');if(!el)return;
+  const v=el.type==='checkbox'?el.checked:el.value;
+  try{await db.collection('rdrStaff').doc(el.dataset.id).update({[el.dataset.f]:v});$('#sMsg').className='msg ok';$('#sMsg').textContent='Access updated for '+el.dataset.id+'.'}
+  catch(err){$('#sMsg').className='msg bad';$('#sMsg').textContent='Couldn’t update — only admins can change access.'}
+});
+$('#sAdd').onclick=async()=>{
+  const em=$('#sEmail').value.trim().toLowerCase(),nm=$('#sName').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){$('#sMsg').className='msg bad';$('#sMsg').textContent='Enter a full email address.';return}
+  if(!nm){$('#sMsg').className='msg bad';$('#sMsg').textContent='Enter their name — it shows on invoices and deals.';return}
+  try{await db.collection('rdrStaff').doc(em).set({name:nm,role:$('#sRole').value,rdr:$('#sRdr').checked,gasRole:$('#sGas').value,addedBy:uid,addedAt:new Date().toISOString()});
+    $('#sEmail').value='';$('#sName').value='';$('#sMsg').className='msg ok';$('#sMsg').textContent=nm+' added. They can now create their password on the home page.'}
+  catch(e){$('#sMsg').className='msg bad';$('#sMsg').textContent='Couldn’t add — only admins can change the team list.'}
+};
+$('#staffRows').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-rm]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to remove';return}
+  try{await db.collection('rdrStaff').doc(b.dataset.rm).delete()}catch(err){$('#sMsg').className='msg bad';$('#sMsg').textContent='Couldn’t remove that person.'}
+});
+$('#teamBtn').onclick=()=>{$('#team').hidden=!$('#team').hidden;if(!$('#team').hidden)$('#team').scrollIntoView({behavior:'smooth'})};
+$('#out').onclick=async()=>{await signOut(auth);location.replace('index.html')};
+
+// ---------- start ----------
+let started=false;
+function start(){
+  if(started)return;started=true;db=fdb;
+  $('#app').hidden=false;$('#stores').hidden=false;$('#out').hidden=false;
+  $('#who').textContent='Signed in as '+(me.name||me.email);
+  if(me.role==='admin')$('#teamBtn').hidden=false;
+  if(me.role==='admin'||me.gasRole)$('#toGas').hidden=false;
+  if(location.hash==='#team'&&me.role==='admin'){$('#team').hidden=false;setTimeout(()=>$('#team').scrollIntoView(),300)}
+  setStore(store);
+  db.collection('rdrStaff').onSnapshot(s=>{staff=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));drawStaff();render()},()=>{});
+  db.doc('rdrSettings/programs').onSnapshot(s=>{extra=s.exists?(s.data()?.list||[]):[];fillFilter()},()=>{});
+  const timer=setTimeout(()=>{$('#status').textContent='Records can’t be reached yet — check your connection.'},10000);
+  db.collection('rdr').orderBy('rdrDate','desc').onSnapshot(s=>{
+    clearTimeout(timer);
+    recs=s.docs.map(d=>({id:d.id,...d.data()}));
+    fillFilter();fillPeople();render();
+  },e=>{clearTimeout(timer);$('#status').textContent=e?.code==='permission-denied'?'Your account doesn’t have access to the RDR log.':'Couldn’t load records.'});
+}
+onAuthStateChanged(auth,async u=>{
+  if(!u){location.replace('index.html#rdr');return}
+  const em=(u.email||'').toLowerCase();let sd=null;
+  try{sd=await getDoc(fdoc(fs,'rdrStaff',em))}catch(e){}
+  if(!sd||!sd.exists()){await signOut(auth);location.replace('index.html');return}
+  const d=sd.data();
+  if(d.role!=='admin'&&d.rdr===false){$('#who').textContent='Signed in as '+(d.name||em);$('#out').hidden=false;$('#noacc').hidden=false;if(d.gasRole)$('#toGas').hidden=false;return}
+  uid=em;me={email:em,...d};start();
+});
+}
+</script>
+</body>
+</html>
