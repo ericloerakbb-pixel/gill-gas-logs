@@ -7,293 +7,261 @@
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:Arial,sans-serif;background:#f0f4fa;min-height:100vh;}
+/* Gill Auto Group design — matches the RDR Tracker: navy + gold, Space Grotesk + Inter, clean white cards. */
+:root{--navy:#0f2a6b;--navy2:#1a3f9e;--deep:#0b1f52;--gold:#c9a227;--goldtxt:#8a6d0b;--bg:#f4f6fb;--card:#fff;--ink:#0b0d14;--mute:#5a6072;--line:#d9def0;--zone:#eef2ff;--ok:#067647;--okbg:#e7f6ee;--warn:#8a5a00;--warnbg:#fff4d6;--bad:#b42318;--badbg:#fdecea}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,h3,.dc-val,.s-val,.as-val,.ms-val,.inv-num,.counter-val,.mc-total{font-family:"Space Grotesk",Inter,sans-serif}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);outline-offset:1px}
 
-/* LOGIN */
-#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d2137,#1A3A5C,#2C5F8A);padding:16px;}
-.login-box{background:#fff;border-radius:14px;padding:36px 32px;width:100%;max-width:360px;box-shadow:0 8px 32px rgba(0,0,0,0.22);text-align:center;}
-.login-logo{font-size:22px;font-weight:800;color:#1A3A5C;}
-.login-logo span{color:#E87722;}
-.login-sub{font-size:11px;color:#999;margin-top:3px;margin-bottom:24px;letter-spacing:.06em;}
-.login-box label{font-size:12px;font-weight:700;color:#555;display:block;text-align:left;margin-bottom:6px;}
-.login-box input{width:100%;padding:12px;border:1px solid #cdd5e0;border-radius:8px;font-size:16px;margin-bottom:14px;outline:none;}
-.login-box input:focus{border-color:#1A3A5C;}
-.login-btn{width:100%;padding:13px;background:#1A3A5C;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.login-btn:hover{opacity:.88;}
-.login-error{color:#c0392b;font-size:12px;margin-top:8px;min-height:18px;}
+/* LOADING */
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(100deg,var(--deep),var(--navy) 55%,var(--navy2));padding:16px}
+.login-box{background:#fff;border-radius:12px;border-top:4px solid var(--gold);padding:32px;width:100%;max-width:380px;box-shadow:0 12px 32px rgba(10,20,60,.25);text-align:center}
+.login-logo{font:600 24px "Space Grotesk",sans-serif;color:var(--navy)}
+.login-logo span{color:var(--goldtxt)}
+.login-sub{font-size:13px;color:var(--mute);margin:2px 0 18px}
 
-/* APP */
-#app{display:none;}
-.topbar{background:#1A3A5C;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.topbar-title{font-size:14px;font-weight:700;flex:1;}
-.topbar-title span{color:#E87722;}
-.badge-master{background:#E87722;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;}
-.badge-accountant{background:#6c3483;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;}
-.topbar-btn{font-size:11px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:5px 10px;cursor:pointer;font-family:Arial,sans-serif;}
-.topbar-btn:hover{background:rgba(255,255,255,.2);}
-.topbar-btn.pin-btn{background:rgba(232,119,34,.25);border-color:rgba(232,119,34,.5);}
-.topbar-btn.master-btn{background:rgba(232,119,34,.4);border-color:#E87722;font-weight:700;}
-.sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2e7d32;margin-right:3px;}
-.sync-dot.offline{background:#f39c12;}
-.sync-txt{font-size:10px;color:#aac4e0;}
+/* APP HEADER */
+#app{display:none}
+.topbar{background:linear-gradient(100deg,var(--deep) 0%,var(--navy) 55%,var(--navy2) 100%);border-bottom:3px solid var(--gold);color:#fff;padding:16px max(4vw,16px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;flex:1 1 260px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand .gill{display:block;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.02em}
+.brand h1{font-size:clamp(22px,3vw,30px);line-height:1.05}
+.topbar-title{display:none}
+.who-name{font-size:14px;opacity:.9}
+.badge-master,.badge-accountant{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--gold);color:var(--gold)}
+.topbar-btn{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:600;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:0 12px;cursor:pointer;text-decoration:none}
+.topbar-btn:hover{background:rgba(255,255,255,.12)}
+.topbar-btn.master-btn{border-color:var(--gold);color:var(--gold)}
+.sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:5px}
+.sync-dot.offline{background:#fbbf24}
+.sync-txt{font-size:12px;color:#c9d6f5}
+@media(max-width:600px){.topbar{padding:12px 14px;gap:8px}.topbar-btn{min-height:34px;padding:0 10px;font-size:13px}.brand{flex-basis:100%}.who-name{display:none}.tab{padding:0 12px;font-size:14px;line-height:46px}}
+.dc-label,.s-label,.as-label,.ms-label{text-transform:lowercase}.dc-label::first-letter,.s-label::first-letter,.as-label::first-letter,.ms-label::first-letter{text-transform:uppercase}
 
 /* BUDGET BANNER */
-.budget-banner{display:none;padding:10px 16px;font-size:13px;font-weight:700;text-align:center;}
-.budget-banner.warning{background:#fff3cd;color:#856404;display:block;}
-.budget-banner.danger{background:#f8d7da;color:#721c24;display:block;}
+.budget-banner{display:none;padding:10px 16px;font-size:14px;font-weight:600;text-align:center}
+.budget-banner.warning{background:var(--warnbg);color:var(--warn);display:block}
+.budget-banner.danger{background:var(--badbg);color:var(--bad);display:block}
 
 /* TABS */
-.tabs{display:flex;background:#fff;border-bottom:2px solid #dde3ee;padding:0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.tab{padding:10px 14px;font-size:12px;font-weight:600;color:#888;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
-.tab.active{color:#1A3A5C;border-bottom-color:#E87722;}
-.tab.acct-tab.active{border-bottom-color:#6c3483;color:#6c3483;}
-
-.page{display:none;padding:16px 12px;}
-.page.active{display:block;}
+.tabs{display:flex;background:var(--zone);border-bottom:1px solid var(--line);padding:0 max(4vw,8px);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{flex:none;padding:0 18px;font:600 15px/50px "Space Grotesk",sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--navy)}
+.tab.active,.tab.acct-tab.active{color:var(--navy2);border-bottom-color:var(--navy2)}
+.page{display:none;padding:22px max(4vw,12px);max-width:1240px;margin:0 auto}
+.page.active{display:block}
 
 /* MODALS */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:flex-end;justify-content:center;}
-.modal-bg.open{display:flex;}
-@media(min-width:600px){.modal-bg{align-items:center;}}
-.modal{background:#fff;border-radius:14px 14px 0 0;padding:24px 20px;width:100%;max-width:480px;box-shadow:0 -4px 24px rgba(0,0,0,.15);max-height:92vh;overflow-y:auto;}
-@media(min-width:600px){.modal{border-radius:12px;padding:28px 32px;}}
-.modal h2{font-size:16px;font-weight:800;color:#1A3A5C;margin-bottom:6px;}
-.modal p{font-size:12px;color:#888;margin-bottom:16px;}
-.modal label{font-size:11px;font-weight:700;color:#555;letter-spacing:.04em;display:block;margin-bottom:5px;}
-.modal input,.modal select,.modal textarea{width:100%;padding:12px;border:1px solid #cdd5e0;border-radius:8px;font-size:16px;margin-bottom:12px;outline:none;font-family:Arial,sans-serif;-webkit-appearance:none;background:#fff;}
-.modal textarea{min-height:80px;resize:vertical;}
-.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:#1A3A5C;}
-.modal-btns{display:flex;gap:10px;margin-top:6px;}
-.btn-approve{flex:1;padding:12px;background:#1A3A5C;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-approve:hover{opacity:.88;}
-.btn-approve.green{background:#2e7d32;}
-.btn-approve.red{background:#c0392b;}
-.btn-cancel{flex:1;padding:12px;background:#fff;color:#555;border:1px solid #cdd5e0;border-radius:8px;font-size:15px;cursor:pointer;font-family:Arial,sans-serif;}
-.modal-error{color:#c0392b;font-size:12px;margin-top:-6px;margin-bottom:10px;min-height:16px;}
-.modal-success{color:#2e7d32;font-size:13px;font-weight:700;margin-top:-6px;margin-bottom:10px;min-height:16px;}
-.divider{border:none;border-top:1px solid #eee;margin:14px 0;}
-.preview-modal{width:96%;max-width:860px;border-radius:12px;padding:0;overflow:hidden;align-self:center;}
-.preview-topbar{background:#1A3A5C;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.preview-topbar h2{color:#fff;flex:1;font-size:14px;}
-.btn-pdf{padding:8px 14px;background:#E87722;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-pdf.green{background:#2e7d32;}
-.preview-body{padding:16px;overflow-y:auto;max-height:75vh;background:#f0f4fa;}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,8,20,.5);z-index:999;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+@media(min-width:600px){.modal-bg{align-items:center}}
+.modal{background:#fff;border-radius:14px 14px 0 0;border-top:4px solid var(--gold);padding:24px 20px;width:100%;max-width:480px;box-shadow:0 -4px 24px rgba(0,0,0,.15);max-height:92vh;overflow-y:auto}
+@media(min-width:600px){.modal{border-radius:12px;padding:28px 32px}}
+.modal h2{font-size:22px;color:var(--navy);margin-bottom:4px}
+.modal p{font-size:14px;color:var(--mute);margin-bottom:16px}
+.modal label{font-size:13px;font-weight:500;color:var(--mute);display:block;margin-bottom:4px}
+.modal input,.modal select,.modal textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;margin-bottom:12px;background:#fff;color:var(--ink);min-height:44px}
+.modal textarea{min-height:80px;resize:vertical}
+.modal-btns{display:flex;gap:10px;margin-top:6px}
+.btn-approve{flex:1;min-height:44px;background:var(--navy2);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+.btn-approve:hover{background:var(--navy)}
+.btn-approve.green{background:var(--ok)}
+.btn-approve.red{background:var(--bad)}
+.btn-cancel{flex:1;min-height:44px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:15px;cursor:pointer}
+.modal-error{color:var(--bad);font-size:13px;margin-top:-6px;margin-bottom:10px;min-height:16px}
+.modal-success{color:var(--ok);font-size:14px;font-weight:600;margin-top:-6px;margin-bottom:10px;min-height:16px}
+.divider{border:none;border-top:1px solid var(--line);margin:14px 0}
+.preview-modal{width:96%;max-width:860px;border-radius:12px;padding:0;overflow:hidden;align-self:center}
+.preview-topbar{background:linear-gradient(100deg,var(--deep),var(--navy2));border-bottom:3px solid var(--gold);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.preview-topbar h2{color:#fff;flex:1;font-size:18px;margin:0}
+.btn-pdf{min-height:36px;padding:0 14px;background:#fff;color:var(--navy);border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-pdf.green{background:var(--gold);color:var(--deep)}
+.preview-body{padding:16px;overflow-y:auto;max-height:75vh;background:var(--bg)}
 
 /* DASHBOARD */
-.dash-welcome{background:linear-gradient(135deg,#1A3A5C,#2C5F8A);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;}
-.dash-welcome h2{font-size:18px;font-weight:800;}
-.dash-welcome p{font-size:12px;opacity:.8;margin-top:4px;}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
-@media(min-width:600px){.dash-grid{grid-template-columns:repeat(4,1fr);}}
-.dash-card{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #dde3ee;}
-.dash-card .dc-label{font-size:10px;color:#888;font-weight:700;letter-spacing:.04em;}
-.dash-card .dc-val{font-size:22px;font-weight:800;color:#1A3A5C;margin-top:3px;}
-.dash-card .dc-sub{font-size:10px;color:#888;margin-top:2px;}
-.budget-card{background:#fff;border-radius:10px;padding:16px;border:1px solid #dde3ee;margin-bottom:16px;}
-.budget-card h3{font-size:13px;font-weight:800;color:#1A3A5C;margin-bottom:10px;}
-.budget-bar-wrap{background:#f0f4fa;border-radius:8px;height:16px;overflow:hidden;margin-bottom:6px;}
-.budget-bar-fill{height:100%;border-radius:8px;transition:width .4s;}
-.budget-bar-fill.ok{background:#2e7d32;}
-.budget-bar-fill.warn{background:#f39c12;}
-.budget-bar-fill.over{background:#c0392b;}
-.budget-row{display:flex;justify-content:space-between;font-size:12px;color:#555;}
-.today-section{background:#fff;border-radius:10px;border:1px solid #dde3ee;overflow:hidden;margin-bottom:16px;}
-.today-header{background:#1A3A5C;color:#fff;padding:10px 14px;font-size:13px;font-weight:700;}
-.today-empty{padding:20px;text-align:center;color:#aaa;font-size:13px;}
-.today-item{padding:12px 14px;border-bottom:.5px solid #eee;display:flex;align-items:center;gap:10px;}
-.today-item:last-child{border-bottom:none;}
-.today-inv{font-size:12px;font-weight:700;color:#1A3A5C;min-width:80px;}
-.today-info{flex:1;font-size:12px;color:#444;}
-.today-info .ti-sub{font-size:11px;color:#888;margin-top:1px;}
-.today-amt{font-size:13px;font-weight:800;color:#2e7d32;}
+.dash-welcome{margin-bottom:18px}
+.dash-welcome h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;color:var(--ink)}
+.dash-welcome p{font-size:14px;color:var(--mute);margin-top:4px}
+.dash-grid,.log-stats,.acct-stats,.monthly-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px}
+@media(min-width:700px){.dash-grid,.monthly-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.log-stats,.acct-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.dash-card,.stat-card,.acct-stat,.month-stat{background:var(--zone);padding:14px 16px}
+.dc-label,.s-label,.as-label,.ms-label{font-size:13px;color:var(--mute);font-weight:500}
+.dc-val,.s-val,.as-val,.ms-val{font-size:clamp(22px,2.6vw,28px);font-weight:600;color:var(--ink);line-height:1.15;margin-top:2px;white-space:nowrap}
+.dc-sub,.ms-sub{font-size:13px;color:var(--mute);margin-top:2px}
+.as-val.pending{color:var(--warn)}.as-val.approved{color:var(--ok)}.as-val.denied{color:var(--bad)}.as-val.total{color:var(--ink)}
+.budget-card,.today-section,.admin-section,.mgr-card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.budget-card{padding:16px 18px;margin-bottom:18px}
+.budget-card h3{font-size:18px;margin-bottom:10px}
+.budget-bar-wrap{background:var(--zone);border-radius:99px;height:14px;overflow:hidden;margin-bottom:8px}
+.budget-bar-fill{height:100%;border-radius:99px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.budget-bar-fill{transition:none}}
+.budget-bar-fill.ok{background:var(--navy2)}.budget-bar-fill.warn{background:var(--gold)}.budget-bar-fill.over{background:var(--bad)}
+.budget-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.today-section{overflow:hidden;margin-bottom:18px}
+.today-header{padding:12px 16px;font:600 18px "Space Grotesk",sans-serif;border-bottom:1px solid var(--line)}
+.today-empty{padding:24px;text-align:center;color:var(--mute);font-size:14px}
+.today-item{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.today-item:last-child{border-bottom:none}
+.today-inv{font-size:14px;font-weight:600;color:var(--navy2);min-width:90px;white-space:nowrap}
+.today-info{flex:1;font-size:14px}
+.today-info .ti-sub{font-size:13px;color:var(--mute);margin-top:1px}
+.today-amt{font-size:15px;font-weight:600;color:var(--ink);text-align:right;white-space:nowrap}
 
-/* INVOICE */
-.controls{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:12px 14px;margin-bottom:14px;flex-wrap:wrap;}
-.inv-badge{display:flex;align-items:center;gap:8px;background:#f0f4fa;border:1px solid #cdd5e0;border-radius:8px;padding:6px 12px;}
-.inv-label{font-size:10px;color:#888;font-weight:700;}
-.inv-num{font-size:18px;font-weight:800;color:#1A3A5C;}
-.btn-print{margin-left:auto;display:flex;align-items:center;gap:6px;background:#1A3A5C;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-print:hover{opacity:.88;}
-.btn-secondary{font-size:12px;color:#555;background:none;border:1px solid #cdd5e0;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:Arial,sans-serif;}
+/* INVOICE FORM */
+.controls{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;flex-wrap:wrap}
+.inv-badge{display:flex;align-items:center;gap:8px;background:var(--zone);border-radius:8px;padding:6px 12px}
+.inv-label{font-size:12px;color:var(--mute);font-weight:500}
+.inv-num{font-size:20px;font-weight:600;color:var(--navy)}
+.btn-print{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--navy2);color:#fff;border:none;min-height:44px;padding:0 18px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+.btn-print:hover{background:var(--navy)}
+.btn-secondary{min-height:44px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 14px;cursor:pointer}
+.invoice{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font-size:12px}
+@media(min-width:600px){.invoice{padding:28px 32px}}
+.inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.inv-title h1{font-size:22px;font-weight:600;color:var(--navy);letter-spacing:.01em}
+.inv-title .dealer-name{font-size:14px;font-weight:600;color:var(--goldtxt);margin-top:2px}
+.inv-title .dealer-addr{font-size:12px;color:var(--mute);margin-top:1px}
+.inv-meta table{font-size:12px}.inv-meta td{padding:3px 6px}
+.inv-meta td:first-child{color:var(--mute);font-weight:500;text-align:right}
+.inv-meta td.val{background:var(--zone);border:1px solid var(--line);min-width:120px;border-radius:4px}
+.inv-meta td.approved-amt{background:var(--okbg);border:1px solid #a7dcc0;color:var(--ok);font-weight:600}
+.field-label{font-size:11px;color:var(--mute);font-weight:600;margin-bottom:2px;letter-spacing:.02em}
+.field-input{width:100%;border:none;border-bottom:1.5px solid var(--navy);background:transparent;font-size:15px;padding:6px 2px;color:var(--ink);margin-bottom:10px;display:block}
+.field-input:focus{outline:none;border-bottom-color:var(--gold);background:#fffbeb}
+.field-input::placeholder,.cell-input::placeholder{color:#a6abba}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:4px}
+@media(min-width:600px){.form-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.section-header{background:var(--navy);color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;padding:6px 10px;margin:14px 0 0;border-radius:4px 4px 0 0}
+.fuel-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.data-table{width:100%;border-collapse:collapse;min-width:520px}
+table.data-table thead tr th{background:var(--navy2);color:#fff;font-size:11px;font-weight:600;padding:6px;text-align:center;border:1px solid var(--navy)}
+table.data-table tbody tr td{border:1px solid var(--line);padding:2px 3px}
+table.data-table tbody tr:nth-child(even) td{background:#f8f9fd}
+.cell-input,.cell-select{width:100%;border:none;background:transparent;font-size:14px;padding:7px 4px;color:var(--ink);-webkit-appearance:none}
+.cell-input:focus,.cell-select:focus{outline:2px solid var(--gold)}
+.total-row td{background:var(--navy) !important;color:#fff;font-weight:600;font-size:13px}
+.total-input{width:80%;border:none;background:transparent;font-size:14px;font-weight:600;color:#fff;padding:4px 2px}
+.total-input::placeholder{color:rgba(255,255,255,.55)}
+.notes-input{width:100%;border:1px solid var(--line);background:#fafbfe;font-size:14px;padding:10px;min-height:64px;resize:vertical;color:var(--ink)}
+.auth-section{display:flex;gap:12px;padding-top:12px;flex-wrap:wrap}
+.auth-field{flex:1;min-width:150px}
+.auth-field .field-label{color:var(--navy)}
+.auth-field .sig-line{border-bottom:2px solid var(--navy);min-height:30px;background:var(--zone)}
+.auth-field .prefilled{font-size:14px;font-weight:600;color:var(--navy);padding:5px 6px;border-bottom:2px solid var(--navy);background:var(--zone);min-height:30px}
+.auth-input{width:100%;border:none;border-bottom:2px solid var(--navy);background:var(--zone);font-size:14px;padding:5px 6px;color:var(--ink);min-height:30px}
+.inv-footer{font-size:11px;color:var(--mute);text-align:center;margin-top:16px;padding-top:8px;border-top:2px solid var(--gold)}
 
-.invoice{background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:16px;font-family:Arial,sans-serif;font-size:11px;}
-@media(min-width:600px){.invoice{padding:28px 32px;}}
-.inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
-.inv-title h1{font-size:18px;font-weight:800;color:#1A3A5C;}
-@media(min-width:600px){.inv-title h1{font-size:22px;}}
-.inv-title .dealer-name{font-size:13px;font-weight:700;color:#E87722;margin-top:2px;}
-.inv-title .dealer-addr{font-size:10px;color:#888;margin-top:1px;}
-.inv-meta table{font-size:11px;}
-.inv-meta td{padding:2px 6px;}
-.inv-meta td:first-child{color:#666;font-weight:700;text-align:right;font-size:10px;}
-.inv-meta td.val{background:#F0F4FA;border:1px solid #cdd5e0;min-width:110px;border-radius:3px;}
-.inv-meta td.approved-amt{background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-weight:800;}
-.field-label{font-size:9.5px;color:#777;font-weight:700;margin-bottom:2px;letter-spacing:.04em;}
-.field-input{width:100%;border:none;border-bottom:1.5px solid #1A3A5C;background:transparent;font-size:14px;font-family:Arial,sans-serif;padding:4px 2px;outline:none;color:#111;margin-bottom:8px;display:block;}
-.field-input:focus{border-bottom-color:#E87722;background:#fffbf5;}
-.field-input::placeholder{color:#bbb;font-style:italic;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px;}
-@media(min-width:600px){.form-row{grid-template-columns:1fr 1fr 1fr;}}
-.section-header{background:#1A3A5C;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;padding:6px 10px;margin:12px 0 0;}
-.fuel-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-table.data-table{width:100%;border-collapse:collapse;min-width:480px;}
-table.data-table thead tr th{background:#2C5F8A;color:#fff;font-size:9px;font-weight:700;padding:5px 6px;text-align:center;border:1px solid #1A3A5C;}
-table.data-table tbody tr td{border:.5px solid #ccc;padding:2px 3px;}
-table.data-table tbody tr:nth-child(even) td{background:#F5F7FB;}
-.cell-input,.cell-select{width:100%;border:none;background:transparent;font-size:12px;font-family:Arial,sans-serif;padding:5px 3px;outline:none;color:#111;-webkit-appearance:none;}
-.cell-input::placeholder{color:#bbb;font-style:italic;font-size:10px;}
-.total-row td{background:#1A3A5C !important;color:#fff;font-weight:700;font-size:12px;}
-.total-input{width:80%;border:none;background:transparent;font-size:12px;font-family:Arial,sans-serif;font-weight:700;color:#fff;outline:none;padding:4px 2px;}
-.total-input::placeholder{color:rgba(255,255,255,.5);}
-.notes-input{width:100%;border:.5px solid #ccc;background:#FAFBFD;font-size:13px;font-family:Arial,sans-serif;padding:8px;outline:none;min-height:60px;resize:vertical;color:#111;}
-.auth-section{display:flex;gap:10px;padding-top:10px;flex-wrap:wrap;}
-.auth-field{flex:1;min-width:140px;}
-.auth-field .field-label{color:#1A3A5C;}
-.auth-field .sig-line{border-bottom:2px solid #1A3A5C;min-height:28px;background:#EEF2F7;}
-.auth-field .prefilled{font-size:13px;font-weight:700;color:#1A3A5C;padding:4px 6px;border-bottom:2px solid #1A3A5C;background:#EEF2F7;min-height:28px;}
-.auth-input{width:100%;border:none;border-bottom:2px solid #1A3A5C;background:#EEF2F7;font-size:13px;font-family:Arial,sans-serif;padding:5px 6px;outline:none;color:#111;min-height:28px;}
-.inv-footer{font-size:9px;color:#999;text-align:center;margin-top:14px;padding-top:8px;border-top:2px solid #E87722;font-style:italic;}
-
-/* HISTORY / LOG */
-.page-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
-.page-header h2{font-size:16px;font-weight:800;color:#1A3A5C;flex:1;}
-.btn-export{padding:8px 14px;background:#1A3A5C;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-export.red{background:#c0392b;}
-.btn-export.purple{background:#6c3483;}
-.log-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
-@media(min-width:600px){.log-stats{grid-template-columns:repeat(5,1fr);}}
-.stat-card{background:#fff;border-radius:8px;padding:12px 14px;border:1px solid #dde3ee;}
-.stat-card .s-label{font-size:10px;color:#888;font-weight:700;}
-.stat-card .s-val{font-size:22px;font-weight:800;color:#1A3A5C;margin-top:2px;}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-table.log-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);min-width:500px;}
-table.log-table thead th{background:#1A3A5C;color:#fff;font-size:10px;font-weight:700;padding:8px 10px;text-align:left;}
-table.log-table tbody td{padding:8px 10px;font-size:12px;border-bottom:.5px solid #eee;vertical-align:middle;}
-table.log-table tbody tr:last-child td{border-bottom:none;}
-.amt-cell{font-weight:700;color:#2e7d32;}
-.empty-state{text-align:center;color:#aaa;font-size:13px;padding:30px 0;}
-.btn-view{font-size:11px;padding:4px 9px;background:#1A3A5C;color:#fff;border:none;border-radius:5px;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-edit-amt{font-size:11px;padding:2px 6px;background:none;border:none;cursor:pointer;opacity:.6;}
-.btn-edit-amt:hover{opacity:1;}
-.status-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;}
-.status-pending{background:#fff3cd;color:#856404;border:1px solid #ffc107;}
-.status-approved{background:#d4edda;color:#155724;border:1px solid #28a745;}
-.status-denied{background:#f8d7da;color:#721c24;border:1px solid #dc3545;}
+/* HISTORY / TABLES */
+.page-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.page-header h2{font-size:clamp(22px,2.8vw,28px);color:var(--ink);flex:1}
+.btn-export{min-height:40px;padding:0 14px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-export:hover{border-color:var(--navy2)}
+.btn-export.red,.btn-export.purple{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
+table.log-table,table.months-tbl{width:100%;border-collapse:collapse;background:#fff;min-width:560px}
+table.log-table thead th,table.months-tbl thead th{background:#fff;color:var(--mute);font-size:13px;font-weight:600;padding:10px 12px;text-align:left;border-bottom:2px solid var(--line);white-space:nowrap}
+table.log-table tbody td,table.months-tbl tbody td{padding:10px 12px;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.log-table tbody tr:hover td{background:#f8f9fd}
+table.log-table tbody tr:last-child td{border-bottom:none}
+table.months-tbl{margin:0}
+table.months-tbl tbody tr.active-month td{background:var(--zone);font-weight:600}
+.amt-cell{font-weight:600;color:var(--ink);white-space:nowrap}
+.empty-state{text-align:center;color:var(--mute);font-size:14px;padding:30px 0}
+.btn-view{font-size:13px;font-weight:600;min-height:32px;padding:0 10px;background:#fff;color:var(--navy2);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.btn-view:hover{border-color:var(--navy2)}
+.btn-edit-amt{font-size:12px;font-weight:600;padding:2px 6px;margin-left:4px;background:none;border:none;color:var(--navy2);cursor:pointer;text-decoration:underline}
+.status-badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap;border:1px solid}
+.status-pending{background:var(--warnbg);color:var(--warn);border-color:#f2d27a}
+.status-approved{background:var(--okbg);color:var(--ok);border-color:#a7dcc0}
+.status-denied{background:var(--badbg);color:var(--bad);border-color:#f3b4ad}
 
 /* ACCOUNTANT */
-.acct-header-banner{background:linear-gradient(135deg,#4a1468,#6c3483);color:#fff;border-radius:10px;padding:16px 18px;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
-.acct-header-banner .ah-icon{font-size:28px;}
-.acct-header-banner h2{font-size:16px;font-weight:800;}
-.acct-header-banner p{font-size:11px;opacity:.85;margin-top:2px;}
-.acct-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
-@media(min-width:600px){.acct-stats{grid-template-columns:repeat(5,1fr);}}
-.acct-stat{background:#fff;border-radius:8px;padding:12px 14px;border:1px solid #dde3ee;}
-.acct-stat .as-label{font-size:10px;color:#888;font-weight:700;}
-.acct-stat .as-val{font-size:22px;font-weight:800;margin-top:2px;}
-.acct-stat .as-val.pending{color:#856404;}
-.acct-stat .as-val.approved{color:#155724;}
-.acct-stat .as-val.denied{color:#721c24;}
-.acct-stat .as-val.total{color:#1A3A5C;}
-.acct-filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
-.acct-filters select,.acct-filters input{padding:8px 10px;border:1px solid #cdd5e0;border-radius:7px;font-size:13px;outline:none;font-family:Arial,sans-serif;-webkit-appearance:none;background:#fff;}
-.btn-acct-approve{font-size:11px;padding:5px 10px;background:#2e7d32;color:#fff;border:none;border-radius:5px;cursor:pointer;font-family:Arial,sans-serif;margin-right:4px;}
-.btn-acct-deny{font-size:11px;padding:5px 10px;background:#c0392b;color:#fff;border:none;border-radius:5px;cursor:pointer;font-family:Arial,sans-serif;}
+.acct-header-banner{margin-bottom:16px}
+.acct-header-banner .ah-icon{display:none}
+.acct-header-banner h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1}
+.acct-header-banner p{font-size:14px;color:var(--mute);margin-top:4px}
+.acct-filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.acct-filters select,.acct-filters input,.month-filter select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+.btn-acct-approve,.btn-acct-deny{font-size:13px;font-weight:600;min-height:32px;padding:0 12px;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-right:4px}
+.btn-acct-approve{background:var(--ok)}.btn-acct-deny{background:var(--bad)}
 
 /* MONTHLY */
-.month-filter{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
-.month-filter label{font-size:13px;font-weight:700;color:#1A3A5C;}
-.month-filter select{padding:8px 10px;border:1px solid #cdd5e0;border-radius:7px;font-size:13px;outline:none;font-family:Arial,sans-serif;-webkit-appearance:none;background:#fff;}
-.monthly-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
-@media(min-width:600px){.monthly-grid{grid-template-columns:repeat(4,1fr);}}
-.month-stat{background:#fff;border-radius:10px;border:1px solid #dde3ee;padding:14px 16px;}
-.month-stat .ms-label{font-size:10px;color:#888;font-weight:700;margin-bottom:4px;}
-.month-stat .ms-val{font-size:22px;font-weight:800;color:#1A3A5C;}
-.month-stat .ms-sub{font-size:10px;color:#888;margin-top:2px;}
-.mgr-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
-@media(min-width:600px){.mgr-cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));}}
-.mgr-card{background:#fff;border-radius:10px;border:1px solid #dde3ee;padding:14px 16px;}
-.mgr-card .mc-name{font-size:12px;font-weight:700;color:#1A3A5C;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #eee;}
-.mgr-card .mc-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;}
-.mgr-card .mc-label{color:#888;}
-.mgr-card .mc-val{font-weight:700;}
-.mgr-card .mc-total{font-size:16px;font-weight:800;color:#2e7d32;margin-top:8px;}
-.month-bar{height:6px;background:#e8f5e9;border-radius:4px;margin-top:8px;overflow:hidden;}
-.month-bar-fill{height:100%;background:#2e7d32;border-radius:4px;}
-table.months-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:20px;min-width:400px;}
-table.months-tbl thead th{background:#1A3A5C;color:#fff;font-size:10px;font-weight:700;padding:8px 10px;text-align:left;}
-table.months-tbl tbody td{padding:8px 10px;font-size:12px;border-bottom:.5px solid #eee;}
-table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
+.month-filter{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.month-filter label{font-size:14px;font-weight:600}
+.mgr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:22px}
+.mgr-card{padding:14px 16px}
+.mgr-card .mc-name{font-size:15px;font-weight:600;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mgr-card .mc-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.mgr-card .mc-label{color:var(--mute)}.mgr-card .mc-val{font-weight:600}
+.mgr-card .mc-total{font-size:22px;font-weight:600;color:var(--ink);margin-top:8px}
+.month-bar{height:6px;background:var(--zone);border-radius:99px;margin-top:8px;overflow:hidden}
+.month-bar-fill{height:100%;background:var(--navy2);border-radius:99px}
+.sec-title{font:600 20px "Space Grotesk",sans-serif;margin:6px 0 10px}
 
 /* ADMIN */
-.admin-wrap{max-width:640px;margin:0 auto;}
-.admin-section{background:#fff;border-radius:10px;border:1px solid #dde3ee;padding:18px;margin-bottom:16px;}
-.admin-section h3{font-size:14px;font-weight:800;color:#1A3A5C;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #eee;}
-.reset-warning{background:#fff8f0;border:1px solid #f5c6a0;border-radius:8px;padding:10px 14px;font-size:12px;color:#b45309;margin-bottom:14px;}
-.reset-btns{display:flex;gap:8px;flex-wrap:wrap;}
-.btn-reset-counter{padding:9px 14px;background:#1A3A5C;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-reset-log{padding:9px 14px;background:#fff;color:#c0392b;border:1.5px solid #c0392b;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-reset-both{padding:9px 14px;background:#c0392b;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.user-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:.5px solid #f0f0f0;flex-wrap:wrap;}
-.user-row:last-child{border-bottom:none;}
-.user-name{flex:1;font-size:13px;font-weight:600;color:#222;min-width:100px;}
-.user-role{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;}
-.role-master{background:#E87722;color:#fff;}
-.role-manager{background:#e3ecf7;color:#1A3A5C;}
-.role-standard{background:#f0f0f0;color:#666;}
-.role-accountant{background:#e8d5f5;color:#6c3483;}
-.btn-sm{font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;border:1px solid #cdd5e0;background:#fff;color:#555;font-family:Arial,sans-serif;}
-.btn-sm.danger{color:#c0392b;border-color:#e0b0b0;}
-.add-user-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
-.add-user-form input,.add-user-form select{padding:9px 10px;border:1px solid #cdd5e0;border-radius:7px;font-size:14px;outline:none;font-family:Arial,sans-serif;flex:1;min-width:120px;-webkit-appearance:none;background:#fff;}
-.btn-add{padding:9px 16px;background:#1A3A5C;color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
-.btn-add:hover{opacity:.88;}
-.admin-error{color:#c0392b;font-size:12px;margin-top:6px;min-height:16px;}
-.admin-success{color:#2e7d32;font-size:12px;margin-top:6px;font-weight:700;min-height:16px;}
-.dealer-form{display:flex;flex-direction:column;gap:8px;}
-.dealer-form input{padding:10px 12px;border:1px solid #cdd5e0;border-radius:7px;font-size:14px;outline:none;font-family:Arial,sans-serif;}
-.counter-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-.counter-val{font-size:26px;font-weight:800;color:#1A3A5C;}
-.counter-form{display:flex;gap:8px;align-items:center;}
-.counter-form input{padding:8px 10px;border:1px solid #cdd5e0;border-radius:7px;font-size:14px;outline:none;width:110px;font-family:Arial,sans-serif;}
-.budget-setting{display:flex;gap:8px;align-items:center;margin-top:8px;}
-.budget-setting input{padding:9px 12px;border:1px solid #cdd5e0;border-radius:7px;font-size:14px;outline:none;width:140px;font-family:Arial,sans-serif;}
+.admin-wrap{max-width:720px;margin:0 auto}
+.admin-section{padding:18px 20px;margin-bottom:16px}
+.admin-section h3{font-size:20px;color:var(--ink);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.master-tag{font:600 11px Inter,sans-serif;color:var(--goldtxt);border:1px solid var(--gold);padding:1px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.reset-warning{background:var(--badbg);border:1px solid #f3b4ad;border-radius:8px;padding:10px 14px;font-size:14px;color:var(--bad);margin-bottom:14px}
+.reset-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-reset-counter,.btn-reset-log,.btn-reset-both,.btn-add{min-height:44px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-reset-counter,.btn-add{background:var(--navy2);color:#fff;border:none;display:inline-flex;align-items:center}
+.btn-add:hover,.btn-reset-counter:hover{background:var(--navy)}
+.btn-reset-log{background:#fff;color:var(--bad);border:1.5px solid var(--bad)}
+.btn-reset-both{background:var(--bad);color:#fff;border:none}
+.admin-error{color:var(--bad);font-size:13px;margin-top:6px;min-height:16px}
+.admin-success{color:var(--ok);font-size:13px;margin-top:6px;font-weight:600;min-height:16px}
+.dealer-form{display:flex;flex-direction:column;gap:8px}
+.dealer-form input,.counter-form input,.budget-setting input{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;color:var(--ink)}
+.counter-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.counter-val{font-size:28px;font-weight:600;color:var(--navy)}
+.counter-form{display:flex;gap:8px;align-items:center}
+.counter-form input{width:130px}
+.budget-setting{display:flex;gap:8px;align-items:center;margin-top:8px}
+.budget-setting input{width:150px}
 
-/* SNAPSHOT */
-.snap-invoice{background:#fff;padding:20px;font-family:Arial,sans-serif;font-size:11px;max-width:800px;margin:0 auto;border:1px solid #dde3ee;border-radius:8px;}
-.snap-invoice .inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
-.snap-invoice h1{font-size:18px;font-weight:800;color:#1A3A5C;}
-.snap-invoice .dealer-name{font-size:12px;font-weight:700;color:#E87722;margin-top:2px;}
-.snap-invoice .dealer-addr{font-size:10px;color:#888;margin-top:1px;}
-.snap-meta td{padding:2px 6px;font-size:11px;}
-.snap-meta td:first-child{color:#666;font-weight:700;text-align:right;}
-.snap-meta td.val{background:#F0F4FA;border:1px solid #cdd5e0;min-width:110px;border-radius:3px;}
-.snap-meta td.approved-amt{background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-weight:800;}
-.snap-field{border-bottom:1.5px solid #1A3A5C;min-height:16px;padding:2px;font-size:11px;margin-bottom:5px;}
-.snap-section{background:#1A3A5C;color:#fff;font-size:10px;font-weight:700;letter-spacing:.07em;padding:5px 8px;margin:12px 0 0;}
-.snap-table{width:100%;border-collapse:collapse;}
-.snap-table thead th{background:#2C5F8A;color:#fff;font-size:9px;font-weight:700;padding:4px 5px;text-align:center;border:1px solid #1A3A5C;}
-.snap-table tbody td{border:.5px solid #ccc;padding:4px 5px;font-size:10px;}
-.snap-table tbody tr:nth-child(even) td{background:#F5F7FB;}
-.snap-total td{background:#1A3A5C !important;color:#fff;font-weight:700;}
-.snap-notes{border:.5px solid #ccc;min-height:36px;background:#FAFBFD;padding:5px 7px;font-size:10px;}
-.snap-auth{display:flex;gap:12px;padding-top:8px;flex-wrap:wrap;}
-.snap-auth-field{flex:1;min-width:120px;}
-.snap-auth-label{font-size:9px;color:#1A3A5C;font-weight:700;margin-bottom:2px;}
-.snap-auth-val{font-size:11px;font-weight:700;color:#1A3A5C;border-bottom:2px solid #1A3A5C;background:#EEF2F7;padding:3px 5px;min-height:22px;}
-.snap-auth-line{border-bottom:2px solid #1A3A5C;min-height:22px;background:#EEF2F7;}
-.snap-footer{font-size:9px;color:#999;text-align:center;margin-top:12px;padding-top:7px;border-top:2px solid #E87722;font-style:italic;}
-.acct-stamp{border:2px solid;border-radius:8px;padding:6px 12px;margin-top:12px;display:inline-block;font-weight:800;font-size:12px;}
-.acct-stamp.approved{border-color:#2e7d32;color:#2e7d32;background:#f0fff4;}
-.acct-stamp.denied{border-color:#c0392b;color:#c0392b;background:#fff5f5;}
+/* SAVED INVOICE PREVIEW */
+.snap-invoice{background:#fff;padding:22px;font-size:12px;max-width:800px;margin:0 auto;border:1px solid var(--line);border-radius:8px}
+.snap-invoice .inv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.snap-invoice h1{font-size:20px;font-weight:600;color:var(--navy)}
+.snap-invoice .dealer-name{font-size:13px;font-weight:600;color:var(--goldtxt);margin-top:2px}
+.snap-invoice .dealer-addr{font-size:11px;color:var(--mute);margin-top:1px}
+.snap-meta td{padding:2px 6px;font-size:12px}
+.snap-meta td:first-child{color:var(--mute);font-weight:500;text-align:right}
+.snap-meta td.val{background:var(--zone);border:1px solid var(--line);min-width:110px;border-radius:3px}
+.snap-meta td.approved-amt{background:var(--okbg);border:1px solid #a7dcc0;color:var(--ok);font-weight:600}
+.snap-field{border-bottom:1.5px solid var(--navy);min-height:18px;padding:2px;font-size:12px;margin-bottom:6px}
+.snap-section{background:var(--navy);color:#fff;font-size:11px;font-weight:600;letter-spacing:.05em;padding:5px 8px;margin:12px 0 0}
+.snap-table{width:100%;border-collapse:collapse}
+.snap-table thead th{background:var(--navy2);color:#fff;font-size:10px;font-weight:600;padding:4px 5px;text-align:center;border:1px solid var(--navy)}
+.snap-table tbody td{border:1px solid var(--line);padding:4px 5px;font-size:11px}
+.snap-table tbody tr:nth-child(even) td{background:#f8f9fd}
+.snap-total td{background:var(--navy) !important;color:#fff;font-weight:600}
+.snap-notes{border:1px solid var(--line);min-height:36px;background:#fafbfe;padding:6px 8px;font-size:11px}
+.snap-auth{display:flex;gap:12px;padding-top:8px;flex-wrap:wrap}
+.snap-auth-field{flex:1;min-width:120px}
+.snap-auth-label{font-size:10px;color:var(--navy);font-weight:600;margin-bottom:2px}
+.snap-auth-val{font-size:12px;font-weight:600;color:var(--navy);border-bottom:2px solid var(--navy);background:var(--zone);padding:3px 5px;min-height:22px}
+.snap-auth-line{border-bottom:2px solid var(--navy);min-height:22px;background:var(--zone)}
+.snap-footer{font-size:10px;color:var(--mute);text-align:center;margin-top:12px;padding-top:7px;border-top:2px solid var(--gold)}
+.acct-stamp{border:2px solid;border-radius:8px;padding:6px 12px;margin-top:12px;display:inline-block;font-weight:600;font-size:13px}
+.acct-stamp.approved{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.acct-stamp.denied{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
 
 @media print{
-  body{background:white;}
-  #login-screen,.topbar,.tabs,.controls,#log-page,#monthly-page,#admin-page,#accountant-page,#dashboard-page,.modal-bg,.budget-banner{display:none !important;}
-  #invoice-page{display:block !important;padding:0;}
-  .invoice{border:none;padding:12px;box-shadow:none;max-width:100%;border-radius:0;}
-  .field-input,.cell-input,.cell-select,.auth-input,.notes-input,.total-input{background:transparent !important;}
+  body{background:white}
+  #login-screen,.topbar,.tabs,.controls,#log-page,#monthly-page,#admin-page,#accountant-page,#dashboard-page,.modal-bg,.budget-banner{display:none !important}
+  #invoice-page{display:block !important;padding:0;max-width:none}
+  .invoice{border:none;padding:12px;box-shadow:none;max-width:100%;border-radius:0}
+  .field-input,.cell-input,.cell-select,.auth-input,.notes-input,.total-input{background:transparent !important}
+  .section-header,.total-row td,table.data-table thead tr th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -302,8 +270,8 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
 <!-- LOADING (sign-in happens on the Gill Auto home page) -->
 <div id="login-screen">
   <div class="login-box">
-    <div class="login-logo">GILL <span>AUTO</span> GROUP</div>
-    <div class="login-sub">GAS INVOICE SYSTEM</div>
+    <div class="login-logo">Gill Auto <span>Group</span></div>
+    <div class="login-sub">Gas Log</div>
     <div id="login-error" style="font-size:14px;color:#555;">Checking your sign-in…</div>
   </div>
 </div>
@@ -312,32 +280,33 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
 <div id="app">
   <div class="budget-banner" id="budget-banner"></div>
   <div class="topbar">
-    <div class="topbar-title">GILL <span>AUTO</span> GROUP</div>
-    <span class="badge-master" id="master-badge" style="display:none;">MASTER</span>
-    <span class="badge-accountant" id="acct-badge" style="display:none;">ACCT</span>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#fff" fill-opacity=".08" stroke="#c9a227" stroke-width="2"/><path d="M33 17.5A11 11 0 1 0 35 26h-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 37h30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg><div><span class="gill">Gill Auto Group</span><h1>Gas Log</h1></div></div>
+    <span class="who-name" id="who-name"></span>
+    <span class="badge-master" id="master-badge" style="display:none;">Admin</span>
+    <span class="badge-accountant" id="acct-badge" style="display:none;">Accountant</span>
     <span class="sync-txt"><span class="sync-dot" id="sync-dot"></span><span id="sync-text">...</span></span>
-    <a class="topbar-btn" href="index.html" style="text-decoration:none;">🏠 Home</a>
-    <a class="topbar-btn" id="to-rdr" href="rdr.html" style="text-decoration:none;display:none;">🚗 RDR Tracker</a>
-    <button class="topbar-btn pin-btn" onclick="changePassword()">🔑 Password</button>
-    <button class="topbar-btn master-btn" id="admin-topbtn" onclick="showTab('admin')" style="display:none;">⚙️ Admin</button>
-    <button class="topbar-btn" onclick="doLogout()">Sign Out</button>
+    <a class="topbar-btn" href="index.html" style="text-decoration:none;">Home</a>
+    <a class="topbar-btn" id="to-rdr" href="rdr.html" style="text-decoration:none;display:none;">RDR Tracker</a>
+    <button class="topbar-btn pin-btn" onclick="changePassword()">Password</button>
+    <button class="topbar-btn master-btn" id="admin-topbtn" onclick="showTab('admin')" style="display:none;">Admin</button>
+    <button class="topbar-btn" onclick="doLogout()">Sign out</button>
   </div>
   <div class="tabs">
-    <div class="tab" id="tab-dashboard" onclick="showTab('dashboard')" style="display:none;">🏠 Today</div>
-    <div class="tab" id="tab-invoice" onclick="showTab('invoice')" style="display:none;">📄 Invoice</div>
-    <div class="tab" id="tab-log" onclick="showTab('log')" style="display:none;">📋 History</div>
-    <div class="tab" id="tab-monthly" onclick="showTab('monthly')" style="display:none;">📅 Monthly</div>
-    <div class="tab acct-tab" id="tab-accountant" onclick="showTab('accountant')" style="display:none;">🧾 Review</div>
-    <div class="tab" id="tab-admin" onclick="showTab('admin')" style="display:none;">⚙️ Admin</div>
+    <div class="tab" id="tab-dashboard" onclick="showTab('dashboard')" style="display:none;">Today</div>
+    <div class="tab" id="tab-invoice" onclick="showTab('invoice')" style="display:none;">New invoice</div>
+    <div class="tab" id="tab-log" onclick="showTab('log')" style="display:none;">History</div>
+    <div class="tab" id="tab-monthly" onclick="showTab('monthly')" style="display:none;">Monthly</div>
+    <div class="tab acct-tab" id="tab-accountant" onclick="showTab('accountant')" style="display:none;">Accountant review</div>
+    <div class="tab" id="tab-admin" onclick="showTab('admin')" style="display:none;">Admin</div>
   </div>
 
   <!-- DASHBOARD -->
   <div class="page" id="dashboard-page">
-    <div class="dash-welcome"><h2 id="dash-greeting">Welcome!</h2><p id="dash-date"></p></div>
+    <div class="dash-welcome"><h2 id="dash-greeting">Welcome</h2><p id="dash-date"></p></div>
     <div class="dash-grid" id="dash-grid"></div>
     <div class="budget-card" id="dash-budget-card"></div>
     <div class="today-section">
-      <div class="today-header">📄 Today's Invoices</div>
+      <div class="today-header">Today’s invoices</div>
       <div id="today-list"></div>
     </div>
   </div>
@@ -345,9 +314,9 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
   <!-- INVOICE -->
   <div class="page" id="invoice-page">
     <div class="controls">
-      <div class="inv-badge"><div><div class="inv-label">NEXT INVOICE</div><div class="inv-num" id="next-num">GAS-00001</div></div></div>
-      <button class="btn-secondary" onclick="clearForm()">↺ Clear</button>
-      <button class="btn-print" onclick="openApprovalModal()">✓ Approve &amp; Print</button>
+      <div class="inv-badge"><div><div class="inv-label">Next invoice</div><div class="inv-num" id="next-num">GAS-00001</div></div></div>
+      <button class="btn-secondary" onclick="clearForm()">Clear form</button>
+      <button class="btn-print" onclick="openApprovalModal()">Approve &amp; print</button>
     </div>
     <div class="invoice">
       <div class="inv-header">
@@ -358,7 +327,7 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
         </div>
         <div class="inv-meta">
           <table>
-            <tr><td>Invoice #</td><td class="val" id="inv-num-display" style="font-weight:800;color:#1A3A5C;font-size:13px;"></td></tr>
+            <tr><td>Invoice #</td><td class="val" id="inv-num-display" style="font-weight:800;color:#0f2a6b;font-size:13px;"></td></tr>
             <tr><td>Date</td><td class="val" id="inv-date"></td></tr>
             <tr><td>Time</td><td class="val" id="inv-time"></td></tr>
             <tr><td>Approved $</td><td class="val approved-amt" id="inv-approved-amt">—</td></tr>
@@ -404,27 +373,27 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
 
   <!-- HISTORY -->
   <div class="page" id="log-page">
-    <div class="page-header"><h2>Invoice History</h2><button class="btn-export" onclick="exportCSV()">⬇ CSV</button><button class="btn-export red" onclick="exportLogPDF()">⬇ PDF</button></div>
+    <div class="page-header"><h2>Invoice history</h2><button class="btn-export" onclick="exportCSV()">Export CSV</button><button class="btn-export red" onclick="exportLogPDF()">Export PDF</button></div>
     <div class="log-stats" id="log-stats"></div>
     <div class="table-wrap"><table class="log-table"><thead><tr><th>Invoice #</th><th>Date</th><th>Manager</th><th>Amount</th><th>Stock #</th><th>Acct Status</th><th>View</th></tr></thead><tbody id="log-body"></tbody></table></div>
   </div>
 
   <!-- MONTHLY -->
   <div class="page" id="monthly-page">
-    <div class="page-header"><h2>📅 Monthly</h2><button class="btn-export" onclick="exportMonthlyCSV()">⬇ CSV</button><button class="btn-export red" onclick="exportMonthlyPDF()">⬇ PDF</button></div>
+    <div class="page-header"><h2>Monthly report</h2><button class="btn-export" onclick="exportMonthlyCSV()">Export CSV</button><button class="btn-export red" onclick="exportMonthlyPDF()">Export PDF</button></div>
     <div class="month-filter"><label>Month:</label><select id="month-select" onchange="renderMonthly()"></select></div>
     <div class="monthly-grid" id="monthly-grid"></div>
-    <div style="font-size:14px;font-weight:800;color:#1A3A5C;margin-bottom:10px;">By Manager</div>
+    <div class="sec-title">By manager</div>
     <div class="mgr-cards" id="mgr-cards"></div>
-    <div style="font-size:14px;font-weight:800;color:#1A3A5C;margin-bottom:10px;">All Months</div>
+    <div class="sec-title">All months</div>
     <div class="table-wrap"><table class="months-tbl"><thead><tr><th>Month</th><th>Invoices</th><th>Total</th><th>Avg</th><th>Top Approver</th></tr></thead><tbody id="all-months-body"></tbody></table></div>
   </div>
 
   <!-- ACCOUNTANT -->
   <div class="page" id="accountant-page">
-    <div class="acct-header-banner"><div class="ah-icon">🧾</div><div><h2>Accountant Review</h2><p>Review, approve, or deny gas invoices.</p></div></div>
+    <div class="acct-header-banner"><div><h2>Accountant review</h2><p>Review, approve, or deny gas invoices.</p></div></div>
     <div class="acct-stats" id="acct-stats"></div>
-    <div class="page-header"><h2 style="font-size:14px;">Invoices</h2><button class="btn-export purple" onclick="exportAcctCSV()">⬇ CSV</button><button class="btn-export red" onclick="exportAcctPDF()">⬇ PDF</button></div>
+    <div class="page-header"><h2 style="font-size:20px;">Invoices</h2><button class="btn-export purple" onclick="exportAcctCSV()">Export CSV</button><button class="btn-export red" onclick="exportAcctPDF()">Export PDF</button></div>
     <div class="acct-filters">
       <select id="acct-filter-status" onchange="renderAccountant()"><option value="all">All Status</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="denied">Denied</option></select>
       <select id="acct-filter-month" onchange="renderAccountant()"><option value="all">All Months</option></select>
@@ -437,34 +406,34 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
   <div class="page" id="admin-page">
     <div class="admin-wrap">
       <div class="admin-section">
-        <h3>👥 Team &amp; Logins</h3>
+        <h3>Team &amp; logins</h3>
         <p style="font-size:13px;color:#555;margin-bottom:12px;">Employees now sign in with their work email and password — one login for the Gas Log and the RDR Tracker. Add people and choose their Gas Log role (Standard, Manager, Accountant) in Team access.</p>
         <a class="btn-add" href="rdr.html#team" style="text-decoration:none;display:inline-block;">Open Team access</a>
       </div>
       <div class="admin-section">
-        <h3>🏢 Dealership Info</h3>
+        <h3>Dealership info</h3>
         <div class="dealer-form"><input type="text" id="admin-dname" placeholder="Dealership Name"/><input type="text" id="admin-daddr" placeholder="Address"/><input type="text" id="admin-dphone" placeholder="Phone"/></div>
         <div style="margin-top:10px;"><button class="btn-add" onclick="saveDealerAdmin()">Save</button></div>
         <div class="admin-success" id="dealer-success"></div>
       </div>
       <div class="admin-section">
-        <h3>💰 Monthly Budget</h3>
+        <h3>Monthly budget</h3>
         <p style="font-size:12px;color:#888;margin-bottom:10px;">Warning at 80%, red alert at 100%.</p>
         <div class="budget-setting"><span style="font-size:16px;color:#555;">$</span><input type="number" id="admin-budget" placeholder="e.g. 12000" inputmode="numeric"/><button class="btn-add" onclick="saveBudget()">Save</button></div>
         <div class="admin-success" id="budget-success"></div>
       </div>
       <div class="admin-section">
-        <h3>🔄 Reset Controls <span style="font-size:10px;background:#E87722;color:#fff;padding:2px 7px;border-radius:4px;margin-left:6px;">MASTER ONLY</span></h3>
-        <div class="reset-warning"><strong>⚠️ Cannot be undone.</strong></div>
+        <h3>Reset controls <span class="master-tag">Admin only</span></h3>
+        <div class="reset-warning"><strong>These actions can’t be undone.</strong></div>
         <div class="reset-btns">
-          <button class="btn-reset-counter" onclick="resetCounter()">↺ Reset Counter</button>
-          <button class="btn-reset-log" onclick="clearLog()">🗑 Clear Log</button>
-          <button class="btn-reset-both" onclick="resetBoth()">⚠️ Reset Both</button>
+          <button class="btn-reset-counter" onclick="resetCounter()">Reset counter</button>
+          <button class="btn-reset-log" onclick="clearLog()">Clear log</button>
+          <button class="btn-reset-both" onclick="resetBoth()">Reset both</button>
         </div>
         <div class="admin-success" id="reset-success"></div>
       </div>
       <div class="admin-section">
-        <h3>🔢 Set Invoice Counter</h3>
+        <h3>Invoice counter</h3>
         <div class="counter-row"><div><div class="field-label">CURRENT</div><div class="counter-val" id="admin-counter-val">—</div></div><div class="counter-form"><input type="number" id="admin-counter-input" placeholder="Set to..." min="1" inputmode="numeric"/><button class="btn-add" onclick="setCounterAdmin()">Set</button></div></div>
         <div class="admin-success" id="counter-success"></div>
       </div>
@@ -475,7 +444,7 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
 <!-- MODALS -->
 <div class="modal-bg" id="modal-approval">
   <div class="modal">
-    <h2>✅ Approve Gas Invoice</h2>
+    <h2>Approve gas invoice</h2>
     <p>Enter the approved dollar amount.</p>
     <label>APPROVED AMOUNT ($)</label>
     <input type="number" id="modal-amount" placeholder="e.g. 75.00" min="0.01" step="0.01" inputmode="decimal"/>
@@ -507,10 +476,10 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
 
 <div class="modal-bg" id="modal-edit-amount">
   <div class="modal">
-    <h2>✏️ Edit Approved Amount</h2>
+    <h2>Edit approved amount</h2>
     <p>Update the approved amount. All totals recalculate automatically.</p>
     <label>INVOICE #</label>
-    <input type="text" id="edit-amt-invnum" readonly style="background:#f0f4fa;color:#1A3A5C;font-weight:700;"/>
+    <input type="text" id="edit-amt-invnum" readonly style="background:#f0f4fa;color:#0f2a6b;font-weight:700;"/>
     <label>NEW APPROVED AMOUNT ($)</label>
     <input type="number" id="edit-amt-value" placeholder="e.g. 85.00" min="0.01" step="0.01" inputmode="decimal"/>
     <div class="modal-error" id="edit-amt-error"></div>
@@ -526,9 +495,9 @@ table.months-tbl tbody tr.active-month td{background:#f0f8ff;font-weight:700;}
   <div class="modal preview-modal">
     <div class="preview-topbar">
       <h2 id="preview-title">Invoice Preview</h2>
-      <button class="btn-pdf" onclick="printPreview()">🖨 Print</button>
-      <button class="btn-pdf green" onclick="exportSinglePDF()">⬇ PDF</button>
-      <button class="btn-cancel" style="flex:none;padding:7px 12px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3);" onclick="closeModals()">✕</button>
+      <button class="btn-pdf" onclick="printPreview()">Print</button>
+      <button class="btn-pdf green" onclick="exportSinglePDF()">Download PDF</button>
+      <button class="btn-cancel" style="flex:none;min-height:36px;padding:0 12px;background:transparent;color:#fff;border-color:rgba(255,255,255,.45);" onclick="closeModals()" aria-label="Close">Close</button>
     </div>
     <div class="preview-body" id="preview-body"></div>
   </div>
@@ -611,7 +580,8 @@ async function enterApp(user) {
     document.getElementById('app').style.display='block';
     document.getElementById('master-badge').style.display=user.role==='master'?'inline-block':'none';
     document.getElementById('acct-badge').style.display=user.role==='accountant'?'inline-block':'none';
-    document.getElementById('to-rdr').style.display=user.rdr?'inline-block':'none';
+    document.getElementById('to-rdr').style.display=user.rdr?'inline-flex':'none';
+    document.getElementById('who-name').textContent=user.name;
     const isMgr=user.role==='master'||user.role==='manager';
     const isAcct=user.role==='accountant';
     const isMaster=user.role==='master';
@@ -621,7 +591,7 @@ async function enterApp(user) {
     document.getElementById('tab-monthly').style.display=isMgr?'inline-block':'none';
     document.getElementById('tab-accountant').style.display=(isAcct||isMaster)?'inline-block':'none';
     document.getElementById('tab-admin').style.display=isMaster?'inline-block':'none';
-    document.getElementById('admin-topbtn').style.display=isMaster?'inline-block':'none';
+    document.getElementById('admin-topbtn').style.display=isMaster?'inline-flex':'none';
     updateDealerDisplay();
     setSyncStatus(true);
     if(isAcct) showTab('accountant');
@@ -642,7 +612,7 @@ onAuthStateChanged(auth, async u => {
   const admin=d.role==='admin';
   const gasRole=admin?'master':(d.gasRole||'');
   if(!gasRole){
-    document.getElementById('login-error').innerHTML='Your account isn’t set up for the Gas Log. Ask an admin to turn it on in Team access.<br><br><a href="index.html" style="color:#1A3A5C;font-weight:700;">Back to Gill Auto home</a>';
+    document.getElementById('login-error').innerHTML='Your account isn’t set up for the Gas Log. Ask an admin to turn it on in Team access.<br><br><a href="index.html" style="color:#0f2a6b;font-weight:700;">Back to Gill Auto home</a>';
     return;
   }
   enterApp({name:d.name||em, email:em, role:gasRole, rdr:admin||d.rdr!==false});
@@ -681,6 +651,7 @@ function updateDealerDisplay() {
   document.getElementById('disp-footer').textContent='Please attach original gas receipt. Retain copy for records. | '+dealerInfo.name+' | '+dealerInfo.phone;
 }
 
+function fm(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function formatNum(n) { return 'GAS-'+String(n).padStart(5,'0'); }
 
 function refreshInvoice() {
@@ -721,8 +692,8 @@ async function checkBudget() {
     const spent=snap.docs.filter(d=>d.data().monthKey===mk).reduce((s,d)=>s+parseFloat((d.data().amount||'$0').replace('$','')),0);
     const pct=(spent/monthlyBudget)*100;
     const banner=document.getElementById('budget-banner');
-    if(pct>=100){banner.className='budget-banner danger';banner.textContent='⛽ BUDGET EXCEEDED — $'+spent.toFixed(2)+' spent of $'+monthlyBudget.toLocaleString()+' limit this month';}
-    else if(pct>=80){banner.className='budget-banner warning';banner.textContent='⚠️ Budget Warning — $'+spent.toFixed(2)+' of $'+monthlyBudget.toLocaleString()+' used ('+Math.round(pct)+'%)';}
+    if(pct>=100){banner.className='budget-banner danger';banner.textContent='Budget exceeded — $'+spent.toFixed(2)+' spent of $'+monthlyBudget.toLocaleString()+' limit this month';}
+    else if(pct>=80){banner.className='budget-banner warning';banner.textContent='Budget warning — $'+fm(spent)+' of $'+monthlyBudget.toLocaleString()+' used ('+Math.round(pct)+'%)';}
     else{banner.className='budget-banner';}
     return {spent,pct};
   } catch(e) { return {spent:0,pct:0}; }
@@ -821,9 +792,9 @@ async function renderLog() {
       allInvoices.forEach(r=>{
         const st=r.acctStatus||'pending';
         const canEdit=currentUser&&(currentUser.role==='master'||currentUser.role==='accountant');
-        const editBtn=canEdit?` <button class="btn-edit-amt" onclick="openEditAmount('${r.id}','${r.invNum}','${r.amount}')">✏️</button>`:'';
+        const editBtn=canEdit?` <button class="btn-edit-amt" onclick="openEditAmount('${r.id}','${r.invNum}','${r.amount}')">Edit</button>`:'';
         const tr=document.createElement('tr');
-        tr.innerHTML=`<td><strong>${r.invNum}</strong></td><td>${r.date}</td><td>${r.manager}</td><td class="amt-cell">${r.amount}${editBtn}</td><td>${r.stock||'—'}</td><td><span class="status-badge status-${st}">${st.charAt(0).toUpperCase()+st.slice(1)}</span></td><td><button class="btn-view" onclick="openPreview('${r.id}')">👁</button></td>`;
+        tr.innerHTML=`<td><strong>${r.invNum}</strong></td><td>${r.date}</td><td>${r.manager}</td><td class="amt-cell">${r.amount}${editBtn}</td><td>${r.stock||'—'}</td><td><span class="status-badge status-${st}">${st.charAt(0).toUpperCase()+st.slice(1)}</span></td><td><button class="btn-view" onclick="openPreview('${r.id}')">View</button></td>`;
         tbody.appendChild(tr);
       });
       renderStats(allInvoices);
@@ -839,7 +810,7 @@ function renderStats(invoices) {
   const denied=invoices.filter(r=>r.acctStatus==='denied').length;
   document.getElementById('log-stats').innerHTML=
     `<div class="stat-card"><div class="s-label">INVOICES</div><div class="s-val">${invoices.length}</div></div>
-     <div class="stat-card"><div class="s-label">TOTAL $</div><div class="s-val" style="font-size:18px;">$${total.toFixed(2)}</div></div>
+     <div class="stat-card"><div class="s-label">TOTAL $</div><div class="s-val" style="font-size:18px;">$${fm(total)}</div></div>
      <div class="stat-card"><div class="s-label">PENDING</div><div class="s-val" style="color:#856404;">${pending}</div></div>
      <div class="stat-card"><div class="s-label">APPROVED</div><div class="s-val" style="color:#155724;">${approved}</div></div>
      <div class="stat-card"><div class="s-label">DENIED</div><div class="s-val" style="color:#721c24;">${denied}</div></div>`;
@@ -849,7 +820,7 @@ function renderStats(invoices) {
 async function renderDashboard() {
   const now=new Date();
   const hr=now.getHours();
-  document.getElementById('dash-greeting').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+', '+currentUser.name+'!';
+  document.getElementById('dash-greeting').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+', '+currentUser.name.split(' ')[0];
   document.getElementById('dash-date').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   const todayStr=now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   const mk=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
@@ -862,16 +833,16 @@ async function renderDashboard() {
     const monthTotal=monthInvs.reduce((s,r)=>s+parseFloat((r.amount||'$0').replace('$','')),0);
     const pending=all.filter(r=>!r.acctStatus||r.acctStatus==='pending').length;
     document.getElementById('dash-grid').innerHTML=
-      `<div class="dash-card"><div class="dc-label">TODAY'S INVOICES</div><div class="dc-val">${todayInvs.length}</div><div class="dc-sub">$${todayTotal.toFixed(2)} total</div></div>
-       <div class="dash-card"><div class="dc-label">MONTH TOTAL</div><div class="dc-val">$${monthTotal.toFixed(2)}</div><div class="dc-sub">${monthInvs.length} invoices</div></div>
-       <div class="dash-card"><div class="dc-label">BUDGET LEFT</div><div class="dc-val" style="color:${monthTotal>monthlyBudget?'#c0392b':'#2e7d32'};">$${Math.max(0,monthlyBudget-monthTotal).toFixed(2)}</div><div class="dc-sub">of $${monthlyBudget.toLocaleString()}</div></div>
+      `<div class="dash-card"><div class="dc-label">TODAY'S INVOICES</div><div class="dc-val">${todayInvs.length}</div><div class="dc-sub">$${fm(todayTotal)} total</div></div>
+       <div class="dash-card"><div class="dc-label">MONTH TOTAL</div><div class="dc-val">$${fm(monthTotal)}</div><div class="dc-sub">${monthInvs.length} invoices</div></div>
+       <div class="dash-card"><div class="dc-label">BUDGET LEFT</div><div class="dc-val" style="color:${monthTotal>monthlyBudget?'#c0392b':'#2e7d32'};">$${fm(Math.max(0,monthlyBudget-monthTotal))}</div><div class="dc-sub">of $${monthlyBudget.toLocaleString()}</div></div>
        <div class="dash-card"><div class="dc-label">PENDING REVIEW</div><div class="dc-val" style="color:#856404;">${pending}</div><div class="dc-sub">awaiting accountant</div></div>`;
     const pct=Math.min((monthTotal/monthlyBudget)*100,100);
     const barCls=pct>=100?'over':pct>=80?'warn':'ok';
     document.getElementById('dash-budget-card').innerHTML=
-      `<h3>Monthly Budget — ${now.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h3>
+      `<h3>Monthly budget — ${now.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h3>
        <div class="budget-bar-wrap"><div class="budget-bar-fill ${barCls}" style="width:${pct}%"></div></div>
-       <div class="budget-row"><span>$${monthTotal.toFixed(2)} spent</span><span>$${monthlyBudget.toLocaleString()} limit (${Math.round(pct)}%)</span></div>`;
+       <div class="budget-row"><span>$${fm(monthTotal)} spent</span><span>$${monthlyBudget.toLocaleString()} limit (${Math.round(pct)}%)</span></div>`;
     const listEl=document.getElementById('today-list');
     if(!todayInvs.length){listEl.innerHTML='<div class="today-empty">No invoices today yet.</div>';return;}
     listEl.innerHTML=todayInvs.map(r=>`<div class="today-item"><div class="today-inv">${r.invNum}</div><div class="today-info">${r.manager}<div class="ti-sub">${r.stock||'—'} | ${r.driver||'—'}</div></div><div><div class="today-amt">${r.amount}</div><div class="status-badge status-${r.acctStatus||'pending'}" style="margin-top:3px;">${(r.acctStatus||'pending').charAt(0).toUpperCase()+(r.acctStatus||'pending').slice(1)}</div></div></div>`).join('');
@@ -908,7 +879,7 @@ window.renderAccountant = async function() {
   const denied=allInvoices.filter(r=>r.acctStatus==='denied').length;
   document.getElementById('acct-stats').innerHTML=
     `<div class="acct-stat"><div class="as-label">TOTAL</div><div class="as-val total">${allInvoices.length}</div></div>
-     <div class="acct-stat"><div class="as-label">AMOUNT</div><div class="as-val total" style="font-size:18px;">$${total.toFixed(2)}</div></div>
+     <div class="acct-stat"><div class="as-label">AMOUNT</div><div class="as-val total" style="font-size:18px;">$${fm(total)}</div></div>
      <div class="acct-stat"><div class="as-label">PENDING</div><div class="as-val pending">${pending}</div></div>
      <div class="acct-stat"><div class="as-label">APPROVED</div><div class="as-val approved">${approved}</div></div>
      <div class="acct-stat"><div class="as-label">DENIED</div><div class="as-val denied">${denied}</div></div>`;
@@ -921,12 +892,12 @@ window.renderAccountant = async function() {
     const reviewedBy=r.acctReviewedBy?`<div style="font-size:10px;color:#888;">by ${r.acctReviewedBy}</div>`:'';
     const notePreview=r.acctNotes?`<span style="font-size:10px;color:#666;font-style:italic;" title="${r.acctNotes}">${r.acctNotes.substring(0,30)}${r.acctNotes.length>30?'...':''}</span>`:'—';
     const canEdit=currentUser&&(currentUser.role==='master'||currentUser.role==='accountant');
-    const editBtn=canEdit?` <button class="btn-edit-amt" onclick="openEditAmount('${r.id}','${r.invNum}','${r.amount}')">✏️</button>`:'';
+    const editBtn=canEdit?` <button class="btn-edit-amt" onclick="openEditAmount('${r.id}','${r.invNum}','${r.amount}')">Edit</button>`:'';
     const actions=st==='pending'
       ?`<button class="btn-acct-approve" onclick="openAcctReview('${r.id}','approve')">✓</button><button class="btn-acct-deny" onclick="openAcctReview('${r.id}','deny')">✗</button>`
-      :`<button class="btn-view" onclick="openAcctReview('${r.id}','${st==='approved'?'deny':'approve'}')">↩</button>`;
+      :`<button class="btn-view" onclick="openAcctReview('${r.id}','${st==='approved'?'deny':'approve'}')">Change</button>`;
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td><strong>${r.invNum}</strong><br><button class="btn-view" style="margin-top:3px;" onclick="openPreview('${r.id}')">👁</button></td><td>${r.date}</td><td>${r.manager}</td><td class="amt-cell">${r.amount}${editBtn}</td><td>${r.stock||'—'}</td><td>${stBadge}${reviewedBy}</td><td>${notePreview}</td><td>${actions}</td>`;
+    tr.innerHTML=`<td><strong>${r.invNum}</strong><br><button class="btn-view" style="margin-top:3px;" onclick="openPreview('${r.id}')">View</button></td><td>${r.date}</td><td>${r.manager}</td><td class="amt-cell">${r.amount}${editBtn}</td><td>${r.stock||'—'}</td><td>${stBadge}${reviewedBy}</td><td>${notePreview}</td><td>${actions}</td>`;
     tbody.appendChild(tr);
   });
 };
@@ -975,19 +946,19 @@ window.renderMonthly = async function() {
   const topMgr=Object.entries(sm.managers).sort((a,b)=>b[1].total-a[1].total)[0];
   document.getElementById('monthly-grid').innerHTML=
     `<div class="month-stat"><div class="ms-label">INVOICES</div><div class="ms-val">${sm.invoices.length}</div><div class="ms-sub">${sm.label}</div></div>
-     <div class="month-stat"><div class="ms-label">TOTAL</div><div class="ms-val" style="font-size:18px;">$${sm.total.toFixed(2)}</div></div>
+     <div class="month-stat"><div class="ms-label">TOTAL</div><div class="ms-val" style="font-size:18px;">$${fm(sm.total)}</div></div>
      <div class="month-stat"><div class="ms-label">AVG/INVOICE</div><div class="ms-val" style="font-size:18px;">${sm.invoices.length?'$'+(sm.total/sm.invoices.length).toFixed(2):'—'}</div></div>
      <div class="month-stat"><div class="ms-label">TOP APPROVER</div><div class="ms-val" style="font-size:14px;margin-top:4px;">${topMgr?topMgr[0]:'—'}</div><div class="ms-sub">${topMgr?'$'+topMgr[1].total.toFixed(2):''}</div></div>`;
   const maxT=Math.max(...Object.values(sm.managers).map(m=>m.total),1);
   document.getElementById('mgr-cards').innerHTML=Object.entries(sm.managers).sort((a,b)=>b[1].total-a[1].total).map(([name,data])=>{
     const pct=Math.round((data.total/maxT)*100);
-    return`<div class="mgr-card"><div class="mc-name">${name}</div><div class="mc-row"><span class="mc-label">Invoices</span><span class="mc-val">${data.count}</span></div><div class="mc-row"><span class="mc-label">Avg</span><span class="mc-val">$${(data.total/data.count).toFixed(2)}</span></div><div class="mc-total">$${data.total.toFixed(2)}</div><div class="month-bar"><div class="month-bar-fill" style="width:${pct}%"></div></div></div>`;
+    return`<div class="mgr-card"><div class="mc-name">${name}</div><div class="mc-row"><span class="mc-label">Invoices</span><span class="mc-val">${data.count}</span></div><div class="mc-row"><span class="mc-label">Avg</span><span class="mc-val">$${fm((data.total/data.count))}</span></div><div class="mc-total">$${fm(data.total)}</div><div class="month-bar"><div class="month-bar-fill" style="width:${pct}%"></div></div></div>`;
   }).join('')||'<div class="empty-state">No data.</div>';
   const now=new Date();const curKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
   document.getElementById('all-months-body').innerHTML=months.map(m=>{
     const top=Object.entries(m.managers).sort((a,b)=>b[1].total-a[1].total)[0];
     const isCur=m.key===curKey;
-    return`<tr${isCur?' class="active-month"':''}><td>${m.label}${isCur?' <span style="font-size:10px;background:#1A3A5C;color:#fff;padding:1px 5px;border-radius:3px;">Now</span>':''}</td><td>${m.invoices.length}</td><td class="amt-cell">$${m.total.toFixed(2)}</td><td>$${(m.total/m.invoices.length).toFixed(2)}</td><td>${top?top[0]:'—'}</td></tr>`;
+    return`<tr${isCur?' class="active-month"':''}><td>${m.label}${isCur?' <span class="status-badge status-approved" style="margin-left:6px;">This month</span>':''}</td><td>${m.invoices.length}</td><td class="amt-cell">$${fm(m.total)}</td><td>$${fm((m.total/m.invoices.length))}</td><td>${top?top[0]:'—'}</td></tr>`;
   }).join('');
 };
 
@@ -1002,7 +973,7 @@ window.openPreview = async function(id) {
   document.getElementById('preview-body').innerHTML=`
     <div class="snap-invoice" id="snap-content">
       <div class="inv-header"><div class="inv-title"><h1>GAS RECEIPT INVOICE</h1><div class="dealer-name">${r.dealer?.name||'Gill Auto Group'}</div><div class="dealer-addr">${r.dealer?.addr||''} | ${r.dealer?.phone||''}</div></div>
-      <div class="inv-meta"><table class="snap-meta"><tr><td>Invoice #</td><td class="val" style="font-weight:800;color:#1A3A5C;">${r.invNum}</td></tr><tr><td>Date</td><td class="val">${r.date}</td></tr><tr><td>Time</td><td class="val">${r.time}</td></tr><tr><td>Approved $</td><td class="val approved-amt">${r.amount}</td></tr></table></div></div>
+      <div class="inv-meta"><table class="snap-meta"><tr><td>Invoice #</td><td class="val" style="font-weight:800;color:#0f2a6b;">${r.invNum}</td></tr><tr><td>Date</td><td class="val">${r.date}</td></tr><tr><td>Time</td><td class="val">${r.time}</td></tr><tr><td>Approved $</td><td class="val approved-amt">${r.amount}</td></tr></table></div></div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:4px;">
         <div><div class="snap-auth-label">STOCK #</div><div class="snap-field">${r.stock||''}</div><div class="snap-auth-label">DRIVER</div><div class="snap-field">${r.driver||''}</div></div>
         <div><div class="snap-auth-label">VEHICLE</div><div class="snap-field">${r.vehicle||''}</div><div class="snap-auth-label">DEPARTMENT</div><div class="snap-field">${r.dept||''}</div></div>
@@ -1024,7 +995,7 @@ window.openPreview = async function(id) {
 window.printPreview = function() {
   const content=document.getElementById('snap-content').outerHTML;
   const win=window.open('','_blank');
-  win.document.write(`<!DOCTYPE html><html><head><title>${previewInvoice?.invNum}</title><style>body{font-family:Arial,sans-serif;padding:16px;font-size:11px;}.snap-invoice{max-width:760px;margin:0 auto;}.inv-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;}h1{font-size:19px;font-weight:800;color:#1A3A5C;}.dealer-name{font-size:12px;font-weight:700;color:#E87722;}.dealer-addr{font-size:10px;color:#888;}.snap-meta td{padding:2px 5px;font-size:10px;}.snap-meta td:first-child{color:#666;font-weight:700;text-align:right;}.snap-meta td.val{background:#F0F4FA;border:1px solid #cdd5e0;min-width:110px;border-radius:2px;}.snap-meta td.approved-amt{background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-weight:800;}.snap-field{border-bottom:1.5px solid #1A3A5C;min-height:16px;padding:2px;font-size:11px;margin-bottom:4px;}.snap-section{background:#1A3A5C;color:#fff;font-size:10px;font-weight:700;padding:4px 8px;margin:10px 0 0;}.snap-table{width:100%;border-collapse:collapse;}.snap-table thead th{background:#2C5F8A;color:#fff;font-size:9px;font-weight:700;padding:4px 5px;text-align:center;border:1px solid #1A3A5C;}.snap-table tbody td{border:.5px solid #ccc;padding:4px 5px;font-size:10px;}.snap-table tbody tr:nth-child(even) td{background:#F5F7FB;}.snap-total td{background:#1A3A5C!important;color:#fff;font-weight:700;}.snap-notes{border:.5px solid #ccc;min-height:36px;background:#FAFBFD;padding:5px;font-size:10px;}.snap-auth{display:flex;gap:10px;padding-top:7px;flex-wrap:wrap;}.snap-auth-field{flex:1;min-width:100px;}.snap-auth-label{font-size:9px;color:#1A3A5C;font-weight:700;margin-bottom:2px;}.snap-auth-val{font-size:11px;font-weight:700;color:#1A3A5C;border-bottom:2px solid #1A3A5C;background:#EEF2F7;padding:3px 5px;min-height:20px;}.snap-auth-line{border-bottom:2px solid #1A3A5C;min-height:20px;background:#EEF2F7;}.snap-footer{font-size:9px;color:#999;text-align:center;margin-top:12px;padding-top:7px;border-top:2px solid #E87722;font-style:italic;}.acct-stamp{border:2px solid;border-radius:8px;padding:5px 10px;margin-top:10px;display:inline-block;font-weight:800;font-size:11px;}.acct-stamp.approved{border-color:#2e7d32;color:#2e7d32;}.acct-stamp.denied{border-color:#c0392b;color:#c0392b;}</style></head><body>${content}</body></html>`);
+  win.document.write(`<!DOCTYPE html><html><head><title>${previewInvoice?.invNum}</title><style>body{font-family:Arial,sans-serif;padding:16px;font-size:11px;}.snap-invoice{max-width:760px;margin:0 auto;}.inv-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;}h1{font-size:19px;font-weight:800;color:#0f2a6b;}.dealer-name{font-size:12px;font-weight:700;color:#8a6d0b;}.dealer-addr{font-size:10px;color:#888;}.snap-meta td{padding:2px 5px;font-size:10px;}.snap-meta td:first-child{color:#666;font-weight:700;text-align:right;}.snap-meta td.val{background:#F0F4FA;border:1px solid #cdd5e0;min-width:110px;border-radius:2px;}.snap-meta td.approved-amt{background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-weight:800;}.snap-field{border-bottom:1.5px solid #0f2a6b;min-height:16px;padding:2px;font-size:11px;margin-bottom:4px;}.snap-section{background:#0f2a6b;color:#fff;font-size:10px;font-weight:700;padding:4px 8px;margin:10px 0 0;}.snap-table{width:100%;border-collapse:collapse;}.snap-table thead th{background:#1a3f9e;color:#fff;font-size:9px;font-weight:700;padding:4px 5px;text-align:center;border:1px solid #0f2a6b;}.snap-table tbody td{border:.5px solid #ccc;padding:4px 5px;font-size:10px;}.snap-table tbody tr:nth-child(even) td{background:#F5F7FB;}.snap-total td{background:#0f2a6b!important;color:#fff;font-weight:700;}.snap-notes{border:.5px solid #ccc;min-height:36px;background:#FAFBFD;padding:5px;font-size:10px;}.snap-auth{display:flex;gap:10px;padding-top:7px;flex-wrap:wrap;}.snap-auth-field{flex:1;min-width:100px;}.snap-auth-label{font-size:9px;color:#0f2a6b;font-weight:700;margin-bottom:2px;}.snap-auth-val{font-size:11px;font-weight:700;color:#0f2a6b;border-bottom:2px solid #0f2a6b;background:#EEF2F7;padding:3px 5px;min-height:20px;}.snap-auth-line{border-bottom:2px solid #0f2a6b;min-height:20px;background:#EEF2F7;}.snap-footer{font-size:9px;color:#999;text-align:center;margin-top:12px;padding-top:7px;border-top:2px solid #c9a227;font-style:italic;}.acct-stamp{border:2px solid;border-radius:8px;padding:5px 10px;margin-top:10px;display:inline-block;font-weight:800;font-size:11px;}.acct-stamp.approved{border-color:#2e7d32;color:#2e7d32;}.acct-stamp.denied{border-color:#c0392b;color:#c0392b;}</style></head><body>${content}</body></html>`);
   win.document.close();setTimeout(()=>win.print(),400);
 };
 
@@ -1034,13 +1005,13 @@ window.exportSinglePDF = function() {
   if(!previewInvoice)return;
   const r=previewInvoice;
   const pdf=getPDF();
-  pdf.setFontSize(18);pdf.setTextColor(26,58,92);pdf.text('GAS RECEIPT INVOICE',14,18);
-  pdf.setFontSize(11);pdf.setTextColor(232,119,34);pdf.text(r.dealer?.name||'Gill Auto Group',14,25);
+  pdf.setFontSize(18);pdf.setTextColor(15,42,107);pdf.text('GAS RECEIPT INVOICE',14,18);
+  pdf.setFontSize(11);pdf.setTextColor(138,109,11);pdf.text(r.dealer?.name||'Gill Auto Group',14,25);
   pdf.setFontSize(9);pdf.setTextColor(100,100,100);pdf.text((r.dealer?.addr||'')+' | '+(r.dealer?.phone||''),14,30);
   pdf.setFontSize(10);pdf.setTextColor(0,0,0);
   pdf.text('Invoice #: '+r.invNum,140,18);pdf.text('Date: '+r.date,140,23);pdf.text('Approved: '+r.amount,140,28);
-  pdf.autoTable({startY:38,head:[['STOCK #','DRIVER','VEHICLE','DEPT','LOT','MILEAGE']],body:[[r.stock||'',r.driver||'',r.vehicle||'',r.dept||'',r.lot||'',r.mileage||'']],theme:'grid',headStyles:{fillColor:[44,95,138]},styles:{fontSize:8}});
-  pdf.autoTable({startY:pdf.lastAutoTable.finalY+4,head:[['GAS STATION','FUEL TYPE','GALLONS','PRICE/GAL','TOTAL','RECEIPT #']],body:(r.fuelRows||[]).map(row=>[row.station||'',row.fuelType||'',row.gallons||'',row.pricePerGal?'$'+row.pricePerGal:'',row.total?'$'+row.total:'',row.receiptNum||'']),theme:'grid',headStyles:{fillColor:[44,95,138]},styles:{fontSize:8}});
+  pdf.autoTable({startY:38,head:[['STOCK #','DRIVER','VEHICLE','DEPT','LOT','MILEAGE']],body:[[r.stock||'',r.driver||'',r.vehicle||'',r.dept||'',r.lot||'',r.mileage||'']],theme:'grid',headStyles:{fillColor:[26,63,158]},styles:{fontSize:8}});
+  pdf.autoTable({startY:pdf.lastAutoTable.finalY+4,head:[['GAS STATION','FUEL TYPE','GALLONS','PRICE/GAL','TOTAL','RECEIPT #']],body:(r.fuelRows||[]).map(row=>[row.station||'',row.fuelType||'',row.gallons||'',row.pricePerGal?'$'+row.pricePerGal:'',row.total?'$'+row.total:'',row.receiptNum||'']),theme:'grid',headStyles:{fillColor:[26,63,158]},styles:{fontSize:8}});
   const y=pdf.lastAutoTable.finalY+6;
   pdf.setFontSize(9);pdf.text('Notes: '+(r.notes||''),14,y);
   pdf.text('Manager: '+r.manager,14,y+8);pdf.text('Date Approved: '+r.date,80,y+8);
@@ -1051,18 +1022,18 @@ window.exportLogPDF = async function() {
   const snap=await getDocs(query(collection(db,'invoices'),orderBy('createdAt','desc')));
   const rows=snap.docs.map(d=>{const r=d.data();return[r.invNum,r.date,r.manager,r.amount,r.stock||'—',r.driver||'—',r.acctStatus||'pending'];});
   const pdf=getPDF();
-  pdf.setFontSize(14);pdf.setTextColor(26,58,92);pdf.text('Gill Auto Group — Invoice History',14,16);
+  pdf.setFontSize(14);pdf.setTextColor(15,42,107);pdf.text('Gill Auto Group — Invoice History',14,16);
   pdf.setFontSize(9);pdf.setTextColor(100,100,100);pdf.text('Generated: '+new Date().toLocaleDateString(),14,22);
-  pdf.autoTable({startY:26,head:[['Invoice #','Date','Manager','Amount','Stock #','Driver','Acct Status']],body:rows,theme:'striped',headStyles:{fillColor:[26,58,92]},styles:{fontSize:8}});
+  pdf.autoTable({startY:26,head:[['Invoice #','Date','Manager','Amount','Stock #','Driver','Acct Status']],body:rows,theme:'striped',headStyles:{fillColor:[15,42,107]},styles:{fontSize:8}});
   pdf.save('gill_auto_invoice_history.pdf');
 };
 window.exportAcctPDF = async function() {
   const snap=await getDocs(query(collection(db,'invoices'),orderBy('createdAt','desc')));
   const rows=snap.docs.map(d=>{const r=d.data();return[r.invNum,r.date,r.manager,r.amount,r.stock||'—',r.acctStatus||'pending',r.acctNotes||'',r.acctReviewedBy||''];});
   const pdf=getPDF();
-  pdf.setFontSize(14);pdf.setTextColor(108,52,131);pdf.text('Gill Auto Group — Accountant Report',14,16);
+  pdf.setFontSize(14);pdf.setTextColor(26,63,158);pdf.text('Gill Auto Group — Accountant Report',14,16);
   pdf.setFontSize(9);pdf.setTextColor(100,100,100);pdf.text('Generated: '+new Date().toLocaleDateString(),14,22);
-  pdf.autoTable({startY:26,head:[['Invoice #','Date','Manager','Amount','Stock #','Status','Notes','Reviewed By']],body:rows,theme:'striped',headStyles:{fillColor:[108,52,131]},styles:{fontSize:7}});
+  pdf.autoTable({startY:26,head:[['Invoice #','Date','Manager','Amount','Stock #','Status','Notes','Reviewed By']],body:rows,theme:'striped',headStyles:{fillColor:[26,63,158]},styles:{fontSize:7}});
   pdf.save('gill_auto_accountant_report.pdf');
 };
 window.exportMonthlyPDF = async function() {
@@ -1072,9 +1043,9 @@ window.exportMonthlyPDF = async function() {
   const rows=[];
   Object.values(monthMap).sort((a,b)=>b.label.localeCompare(a.label)).forEach(m=>{Object.entries(m.managers).sort((a,b)=>b[1].total-a[1].total).forEach(([name,data],i)=>{rows.push([i===0?m.label:'',i===0?m.count:'',i===0?'$'+m.total.toFixed(2):'',i===0?'$'+(m.total/m.count).toFixed(2):'',name,data.count,'$'+data.total.toFixed(2)]);});});
   const pdf=getPDF();
-  pdf.setFontSize(14);pdf.setTextColor(26,58,92);pdf.text('Gill Auto Group — Monthly Gas Report',14,16);
+  pdf.setFontSize(14);pdf.setTextColor(15,42,107);pdf.text('Gill Auto Group — Monthly Gas Report',14,16);
   pdf.setFontSize(9);pdf.setTextColor(100,100,100);pdf.text('Budget: $'+monthlyBudget.toLocaleString()+'/month | Generated: '+new Date().toLocaleDateString(),14,22);
-  pdf.autoTable({startY:26,head:[['Month','Invoices','Total','Avg/Invoice','Manager','Mgr Invoices','Mgr Total']],body:rows,theme:'striped',headStyles:{fillColor:[26,58,92]},styles:{fontSize:8}});
+  pdf.autoTable({startY:26,head:[['Month','Invoices','Total','Avg/Invoice','Manager','Mgr Invoices','Mgr Total']],body:rows,theme:'striped',headStyles:{fillColor:[15,42,107]},styles:{fontSize:8}});
   pdf.save('gill_auto_monthly_report.pdf');
 };
 
