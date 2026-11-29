@@ -19,19 +19,19 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.fig b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
-.strip{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.strip{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:14px}
 .brand svg{width:48px;height:48px;flex:none}
 .brand .gill{display:block;font:600 13px Inter,sans-serif;letter-spacing:.02em;color:var(--gold);margin-bottom:2px}
 .strip h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.05}
 .strip p{margin:0;opacity:.85;font-size:14px}
 .who{font-size:14px;opacity:.9}
-.band{padding:20px max(5vw,16px);max-width:1340px;margin:0 auto}
+.band{padding:20px max(4vw,16px);max-width:1340px;margin:0 auto}
 .figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .fig{background:var(--zone);padding:14px 16px}.fig b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1}.fig span{font-size:13px;color:var(--mute)}
 @media(max-width:900px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stores{display:flex;gap:0;padding:0 max(5vw,16px);background:var(--zone);border-bottom:1px solid var(--line);overflow-x:auto}
+.stores{display:flex;gap:0;padding:0 max(4vw,16px);background:var(--zone);border-bottom:1px solid var(--line);overflow-x:auto}
 .stores button{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;min-height:52px;padding:0 20px;font:600 16px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--mute)}
 .stores button[aria-pressed=true]{color:var(--co2);border-bottom-color:var(--co2)}
 .stores span{font:500 12px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--ink)}
@@ -135,14 +135,13 @@ legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8
   #printSheet .big{font:600 16pt "Space Grotesk",Arial,sans-serif}
   #printSheet .sig{display:flex;gap:24px;margin-top:36px}#printSheet .sig div{flex:1;border-top:1.5px solid #000;padding-top:4px;font-size:10pt}
 }
+.storeT{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="strip">
-  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#fff" fill-opacity=".08" stroke="#c9a227" stroke-width="2"/><path d="M33 17.5A11 11 0 1 0 35 26h-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 37h30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg><div><span class="gill">Gill Auto Group</span><h1>Payoffs</h1><p>Trade-in lien payoffs · GMC &amp; CDJR</p></div></div>
-  <div class="who"><span id="who">Loading…</span><a class="hbtn" href="index.html">Home</a><button type="button" id="out" hidden>Sign out</button></div>
-</header>
+<div id="gnav"></div>
+<header class="ptitle"><div><h1>Payoffs</h1><p>Trade-in lien payoffs, per diem &amp; titles</p></div></header>
 <nav class="stores" id="stores" hidden>
   <button type="button" data-s="" aria-pressed="true">All stores <span id="cAll">0</span></button>
   <button type="button" data-s="GMC" aria-pressed="false">GMC <span id="cGMC">0</span></button>
@@ -231,6 +230,7 @@ legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8
 <div class="toast" id="toast"></div>
 
 <script type="module">
+import {mountNav} from './gill-nav.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import {getFirestore,collection,doc as fdoc,setDoc,deleteDoc,getDoc,onSnapshot,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
@@ -243,6 +243,7 @@ const firebaseConfig = {
   messagingSenderId: "688930827700",
   appId: "1:688930827700:web:3cbb8b4bca925d910696e1"
 };
+mountNav('payoff',null);
 const fbApp=initializeApp(firebaseConfig),auth=getAuth(fbApp),fs=getFirestore(fbApp);
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -361,13 +362,12 @@ $('#csv').onclick=async()=>{
   const txt=[cols.join(','),...filtered().map(r=>cols.map(c=>q(r[c])).join(','))].join('\n');
   try{await navigator.clipboard.writeText(txt);toast('Copied '+filtered().length+' rows — paste into Excel or Sheets')}catch(e){toast('Copy was blocked by the browser')}
 };
-$('#out').onclick=async()=>{await signOut(auth);location.replace('index.html')};
 
 let started=false;
 function start(){
   if(started)return;started=true;
-  $('#app').hidden=false;$('#stores').hidden=false;$('#out').hidden=false;
-  $('#who').textContent='Signed in as '+(me.name||me.email);setStore(store);
+  $('#app').hidden=false;$('#stores').hidden=false;mountNav('payoff',me,async()=>{await signOut(auth);location.replace('index.html')});
+  setStore(store);
   const timer=setTimeout(()=>{$('#status').textContent='Payoffs can’t be reached yet — check your connection.'},10000);
   onSnapshot(query(collection(fs,'payoffs'),orderBy('createdAt','desc')),s=>{clearTimeout(timer);recs=s.docs.map(d=>({id:d.id,...d.data()}));render()},
     e=>{clearTimeout(timer);$('#status').textContent=e?.code==='permission-denied'?'Your account doesn’t have access to Payoffs.':'Couldn’t load payoffs.'});
@@ -378,7 +378,7 @@ onAuthStateChanged(auth,async u=>{
   try{sd=await getDoc(fdoc(fs,'rdrStaff',em))}catch(e){}
   if(!sd||!sd.exists()){await signOut(auth);location.replace('index.html');return}
   const d=sd.data();
-  if(d.role!=='admin'&&d.payoff!==true){$('#who').textContent='Signed in as '+(d.name||em);$('#out').hidden=false;$('#noacc').hidden=false;return}
+  if(d.role!=='admin'&&d.payoff!==true){mountNav('payoff',{...d,email:em},async()=>{await signOut(auth);location.replace('index.html')});$('#noacc').hidden=false;return}
   uid=em;me={email:em,...d};start();
 });
 }

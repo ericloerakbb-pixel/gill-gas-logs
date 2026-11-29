@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dealer Trades · Gill Auto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: a working dealership office tool — calm, exact, fast to scan.
+   IDEA: the window sticker / deal jacket — every car a filed record with VIN up front.
+   PICTURE: the log itself, at the top, under a cobalt title strip.
+   COLOUR and TYPE: cobalt strip, white, black, pale blue zones; Space Grotesk + Inter.
+   LAYOUT: strip, figures row, toolbar, the record table; entry form in a side sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#5a6072,#9aa1b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#262e48);--co:#0f2a6b;--co3:#1a3f9e;--gold:#c9a227;--co2:light-dark(#1a3f9e,#8fb0ff);--bad:light-dark(#b42318,#ff8a80);--ok:light-dark(#067647,#6ce0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.strip{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:48px;height:48px;flex:none}
+.brand .gill{display:block;font:600 13px Inter,sans-serif;letter-spacing:.02em;color:var(--gold);margin-bottom:2px}
+.strip h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.05}
+.strip p{margin:0;opacity:.85;font-size:14px}
+.who{font-size:14px;opacity:.9}
+.band{padding:20px max(4vw,16px);max-width:1340px;margin:0 auto}
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig{background:var(--zone);padding:14px 16px}.fig b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1}.fig span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stores{display:flex;gap:0;padding:0 max(4vw,16px);background:var(--zone);border-bottom:1px solid var(--line);overflow-x:auto}
+.stores button{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;min-height:52px;padding:0 20px;font:600 16px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--mute)}
+.stores button[aria-pressed=true]{color:var(--co2);border-bottom-color:var(--co2)}
+.stores span{font:500 12px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--ink)}
+.storeT{font-size:clamp(24px,3vw,32px);margin:4px 0 14px;line-height:1.1}
+.st{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:5px;color:#fff;white-space:nowrap}.st.GMC{background:#c8102e}.st.CDJR{background:light-dark(#1d1d1f,#4a4f5c)}
+.board{margin-top:32px}.board h2{font-size:26px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.col h3{margin:0;padding:10px 14px;background:var(--zone);font:600 16px "Space Grotesk",sans-serif}
+.col table{font-size:14px}.col td,.col th{padding:8px 12px}.col tbody tr{cursor:pointer}
+.col .empty2{padding:14px;color:var(--mute);font-size:14px}
+.fig.warn b{color:var(--bad)}
+.login{max-width:420px;margin:48px auto;padding:0 16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);box-shadow:0 10px 30px rgb(10 20 60/.08)}
+.lbrand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px}.lbrand svg{width:52px;height:52px}.lbrand b{display:block;font:600 22px "Space Grotesk",sans-serif;color:var(--ink)}.lbrand span{font-size:13px;color:var(--mute)}
+.card{border-top:4px solid var(--gold)}
+.card h2{margin:0 0 4px;font-size:26px}.card p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.card label{display:grid;gap:3px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.card .pri{width:100%}
+.lnk{background:none;border:0;color:var(--co2);font-weight:500;padding:0;min-height:36px;text-decoration:underline;cursor:pointer}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgb(255 255 255/.45);border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:600}.hbtn:hover{background:rgb(255 255 255/.12)}
+.who button{min-height:36px;padding:0 12px;background:transparent;color:#fff;border-color:rgb(255 255 255/.45);font-size:14px}
+.team{margin-top:32px;border:1px solid var(--line);border-radius:10px;padding:16px}
+.team h2{margin:0 0 4px;font-size:24px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px}.addrow>label{flex:1 1 160px}.addrow .chk,.acc .chk{display:flex;flex-direction:row;align-items:center;gap:6px;flex:0 0 auto;min-height:44px;color:var(--ink);font-size:14px}.chk input{width:18px;height:18px;min-height:0;accent-color:var(--co3)}
+.acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acc select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.addrow label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.fig.good b{color:var(--ok)}
+.calls{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.calls li{background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.calls li .sub{display:block}
+.chip.good{border-color:var(--ok);color:var(--ok)}.chip.bad{border-color:var(--bad);color:var(--bad)}.chip.due{background:var(--co3);border-color:var(--co3);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 12px}
+.bar label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.bar .grow{flex:1 1 220px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--co2);outline-offset:1px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--co3);border-color:var(--co3);color:#fff}
+button.del{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}
+.vin{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.nw{white-space:nowrap}.sub{color:var(--mute);font-size:13px}
+.chip{display:inline-block;background:var(--zone);border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:12px;margin:1px 3px 1px 0;white-space:nowrap}
+.num{text-align:right;white-space:nowrap}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.note{font-size:13px;color:var(--mute);margin:8px 0}
+.gate{max-width:520px;margin:60px auto;text-align:center;padding:0 16px}
+.gate h2{font-size:28px;margin:0 0 8px}
+/* sheet */
+.veil{position:fixed;inset:0;background:rgb(5 8 20/.45);display:none;z-index:9}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:10;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column}
+.open .veil{display:block}.open .sheet{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.sh{background:linear-gradient(100deg,#0b1f52,#1a3f9e);border-bottom:3px solid var(--gold);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sh h2{margin:0;font-size:22px}.sh button{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}
+form{overflow-y:auto;padding:16px 20px 24px;flex:1}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8px;padding:0}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.g label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+@media(max-width:600px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.c2,.c3,.c4,.c6{grid-column:span 2}}
+.req::after{content:" *";color:var(--bad)}
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.progs label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer}
+.progs input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--co)}
+.addp{display:flex;gap:8px;margin-top:8px}
+.msg{font-size:13px;margin-top:4px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--line)}
+.foot div{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:20}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tbody tr{border-bottom:1px solid var(--line)}}
+
+.figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.list{display:grid;gap:14px}
+.tcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--zone);border-bottom:1px solid var(--line)}
+.ch h3{margin:0;font:600 19px "Space Grotesk",sans-serif}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acts button{min-height:36px;padding:0 12px;font-size:14px}
+.sbtn{border-radius:99px!important;font-weight:600}
+.sbtn.pending{background:light-dark(#fff4d6,#3a2a04);color:light-dark(#8a5a00,#f5c56a);border-color:light-dark(#f2d27a,#5a4410)}
+.sbtn.complete{background:light-dark(#e7f6ee,#0c2a1a);color:var(--ok);border-color:light-dark(#a7dcc0,#1d4a33)}
+.cb{padding:14px 16px;display:grid;gap:12px}
+.cars{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:stretch}
+@media(max-width:600px){.cars{grid-template-columns:minmax(0,1fr)}.arrow{display:none}}
+.car{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.car .dir{font-size:12px;font-weight:600;color:var(--mute)}
+.car b{display:block;font-size:15px;margin:2px 0}
+.car .val{font:600 18px "Space Grotesk",sans-serif;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:20px}
+.bal{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:10px;padding:10px 14px;font-weight:600;border:1px solid var(--line)}
+.bal b{font:600 19px "Space Grotesk",sans-serif}
+.bal.owe{background:light-dark(#fff4d6,#3a2a04);color:light-dark(#8a5a00,#f5c56a);border-color:light-dark(#f2d27a,#5a4410)}
+.bal.owed{background:light-dark(#e7f6ee,#0c2a1a);color:var(--ok);border-color:light-dark(#a7dcc0,#1d4a33)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.box h4{margin:0;padding:8px 12px;font:600 14px Inter,sans-serif;background:var(--zone);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box .in{padding:10px 12px;font-size:14px}
+.box textarea{min-height:70px}
+.hrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.hrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hrs label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
+.hrs input{min-height:40px;font-size:15px;padding:6px 8px}
+.hsum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.hsum b{font-family:"Space Grotesk",sans-serif}
+.mini{min-height:36px!important;padding:0 12px!important;font-size:14px!important}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.doc{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:3/4;background:var(--zone);display:flex;flex-direction:column}
+.doc img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.doc .pdf{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center;font-size:12px;color:var(--mute);word-break:break-all;text-decoration:none}
+.doc .pdf strong{font:600 18px "Space Grotesk",sans-serif;color:var(--co2)}
+.doc .rm{position:absolute;top:4px;right:4px;min-height:28px;padding:0 8px;font-size:12px;background:rgb(255 255 255/.92);color:var(--bad);border:1px solid var(--line)}
+.cf{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--mute);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--co2);color:var(--co2)}
+.drop input{display:none}
+.pill{display:inline-flex;gap:6px;align-items:center;background:var(--zone);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;margin:6px 6px 0 0}
+.pill button{min-height:0;padding:0;border:0;background:none;color:var(--bad);font-size:16px}
+.light{position:fixed;inset:0;background:rgb(0 0 0/.88);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+.light img{max-width:100%;max-height:88vh;border-radius:8px}
+.light button{position:absolute;top:16px;right:16px;background:#fff;color:#000}
+.imp{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:16px}
+.imp h2{margin:0 0 4px;font-size:22px}
+.imp .row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}
+.imp label{display:grid;gap:3px;font-size:13px;color:var(--mute);flex:1 1 200px}
+#printSheet{display:none}
+@media print{
+  body>*:not(#printSheet){display:none !important}
+  #printSheet{display:block;color:#000;font:11pt/1.45 Inter,Arial,sans-serif}
+  #printSheet .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #c9a227;padding-bottom:8px;margin-bottom:14px}
+  #printSheet h1{font:600 20pt "Space Grotesk",Arial,sans-serif;margin:0;color:#0f2a6b}
+  #printSheet h3{font:600 10.5pt Inter,Arial,sans-serif;background:#0f2a6b;color:#fff;padding:4px 8px;margin:14px 0 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printSheet table{width:100%;border-collapse:collapse}
+  #printSheet td,#printSheet th{padding:6px 8px;border:1px solid #c9cfe0;text-align:left;vertical-align:top}
+  #printSheet th{font-size:9.5pt;color:#444;background:#eef2ff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printSheet .big{font:600 15pt "Space Grotesk",Arial,sans-serif}
+  #printSheet .sig{display:flex;gap:24px;margin-top:40px}#printSheet .sig div{flex:1;border-top:1.5px solid #000;padding-top:4px;font-size:9.5pt}
+  #printSheet .ft{margin-top:20px;font-size:8.5pt;color:#666;display:flex;justify-content:space-between}
+}
+.storeT{display:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="gnav"></div>
+<header class="ptitle"><div><h1>Dealer Trades</h1><p>Cars out, cars in, drivers &amp; pay vouchers</p></div></header>
+<nav class="stores" id="stores" hidden>
+  <button type="button" data-s="" aria-pressed="true">All stores <span id="cAll">0</span></button>
+  <button type="button" data-s="GMC" aria-pressed="false">GMC <span id="cGMC">0</span></button>
+  <button type="button" data-s="CDJR" aria-pressed="false">CDJR <span id="cCDJR">0</span></button>
+</nav>
+<section class="gate" id="noacc" hidden><h2>No access to Dealer Trades</h2><p>Your account isn’t set up for Dealer Trades. Ask an admin to turn it on under Team access.</p><p><a href="index.html">Back to Gill Auto home</a></p></section>
+<main id="app" class="band" hidden>
+  <h2 class="storeT" id="storeT">All stores</h2>
+  <div class="figs">
+    <div class="fig"><b id="fTotal">0</b><span>Total trades</span></div>
+    <div class="fig warn"><b id="fPend">0</b><span>Pending</span></div>
+    <div class="fig good"><b id="fDone">0</b><span>Complete</span></div>
+    <div class="fig"><b id="fPay">$0</b><span>Driver pay this month</span></div>
+  </div>
+  <div class="bar">
+    <label class="grow">Search<input id="q" type="search" placeholder="Dealer, stock #, VIN, car, driver"></label>
+    <label>Status<select id="fs"><option value="">All</option><option value="pending">Pending</option><option value="complete">Complete</option></select></label>
+    <button id="csv" type="button">Copy CSV</button>
+    <button id="new" class="pri" type="button">+ New trade</button>
+  </div>
+  <p class="note" id="status">Loading trades…</p>
+  <div class="list" id="list"></div>
+  <div id="none" class="empty" hidden>No trades yet. Click <b>+ New trade</b> to log one.</div>
+
+  <section class="imp" id="imp" hidden>
+    <h2>Import from the old trade log</h2>
+    <p class="note">One time only: copies every trade from your old Dealer Trade Log (dealers, cars, values, drivers, hours, notes and document links). Sign in with the email and password you used on the old trade log. Trades already imported are skipped, so it’s safe to run again.</p>
+    <div class="row">
+      <label>Old trade log email<input id="oEmail" type="email" autocomplete="off"></label>
+      <label>Old trade log password<input id="oPw" type="password" autocomplete="off"></label>
+      <button type="button" class="pri" id="oGo" style="width:auto">Import old trades</button>
+    </div>
+    <div class="msg" id="oMsg" role="status"></div>
+  </section>
+</main>
+
+<div id="wrap">
+  <div class="veil" id="veil"></div>
+  <aside class="sheet" aria-label="Trade" id="sheet">
+    <div class="sh"><h2 id="shT">New trade</h2><button type="button" id="x">Close</button></div>
+    <form id="f" novalidate>
+      <fieldset><legend>Trade</legend><div class="g">
+        <label class="c2"><span class="req">Store</span><select name="store"><option value="">Choose…</option><option>GMC</option><option>CDJR</option></select></label>
+        <label class="c2">Date<input name="date" type="date"></label>
+        <label class="c2">Status<select name="status"><option value="pending">Pending</option><option value="complete">Complete</option></select></label>
+      </div></fieldset>
+      <fieldset><legend>Other dealer</legend><div class="g">
+        <label class="c6"><span class="req">Dealer name</span><input name="dealer" placeholder="ABC Motors"></label>
+        <label class="c3">Contact<input name="contact"></label>
+        <label class="c3">Contact phone<input name="phone" type="tel"></label>
+      </div></fieldset>
+      <fieldset><legend>Car going out</legend><div class="g">
+        <label class="c4">Year / make / model<input name="outYmm" placeholder="2026 GMC Sierra 1500"></label>
+        <label class="c2">Stock #<input name="outStock"></label>
+        <label class="c4">VIN<input name="outVin" maxlength="17" class="vin" spellcheck="false"></label>
+        <label class="c2">Value ($)<input name="outVal" inputmode="decimal"></label>
+      </div></fieldset>
+      <fieldset><legend>Car coming in</legend><div class="g">
+        <label class="c4">Year / make / model<input name="inYmm" placeholder="2026 Jeep Grand Cherokee"></label>
+        <label class="c2">Stock #<input name="inStock"></label>
+        <label class="c4">VIN<input name="inVin" maxlength="17" class="vin" spellcheck="false"></label>
+        <label class="c2">Value ($)<input name="inVal" inputmode="decimal"></label>
+        <div class="c6 msg" id="balMsg"></div>
+      </div></fieldset>
+      <fieldset><legend>Driver</legend><div class="g">
+        <label class="c3">Driver name<input name="driver"></label>
+        <label class="c3">Driver phone<input name="driverPhone" type="tel"></label>
+        <label class="c6">Driver notes / instructions<textarea name="notes"></textarea></label>
+      </div></fieldset>
+      <fieldset id="newDocs"><legend>Documents</legend>
+        <label class="drop" id="drop">Tap to upload or scan a document<br><span class="sub">Photos, scans or PDFs</span><input type="file" id="files" multiple accept="image/*,application/pdf"></label>
+        <div id="staged"></div>
+      </fieldset>
+      <div class="msg bad" id="err"></div>
+    </form>
+    <div class="foot">
+      <div><button type="button" class="del" id="del" hidden>Delete</button><button type="button" class="del" id="del2" hidden>Yes, delete this trade</button></div>
+      <div><button type="button" id="cancel">Cancel</button><button type="button" class="pri" id="save">Save</button></div>
+    </div>
+  </aside>
+</div>
+<div class="light" id="light"><img id="lightImg" alt="Document"><button type="button" id="lightX">Close</button></div>
+<div id="printSheet"></div>
+<footer class="band sub" style="text-align:center;padding-top:8px">Gill Auto Group · Internal use only</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {mountNav} from './gill-nav.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signOut,signInWithEmailAndPassword} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {getFirestore,collection,doc as fdoc,setDoc,updateDoc,deleteDoc,getDoc,getDocs,onSnapshot,query,orderBy,arrayUnion,arrayRemove} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import {getStorage,ref,uploadBytesResumable,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
+{
+const firebaseConfig = {
+  apiKey: "AIzaSyAhDx0zL9cgQ602vyAbGOiJgv-BWKIwvoM",
+  authDomain: "gill-auto-gas.firebaseapp.com",
+  projectId: "gill-auto-gas",
+  storageBucket: "gill-auto-gas.firebasestorage.app",
+  messagingSenderId: "688930827700",
+  appId: "1:688930827700:web:3cbb8b4bca925d910696e1"
+};
+// The old Dealer Trade Log project — used only by the one-time import.
+const oldConfig = {
+  apiKey: "AIzaSyBcvSIvZixl5CHPbioVdxGi_HF_4lKnWdw",
+  authDomain: "dealer-trade-log.firebaseapp.com",
+  projectId: "dealer-trade-log",
+  storageBucket: "dealer-trade-log.firebasestorage.app",
+  messagingSenderId: "28520637914",
+  appId: "1:28520637914:web:254b104c861928a9e94ce3"
+};
+mountNav('trades',null);
+const fbApp=initializeApp(firebaseConfig),auth=getAuth(fbApp),fs=getFirestore(fbApp),st=getStorage(fbApp);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
+const money=(n,dec)=>'$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0});
+const num=v=>{const s=String(v??'').replace(/[$,\s]/g,'');return s===''?null:(Number(s)||0)};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-');return m+'/'+d+'/'+y};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2800)};
+const F=['store','date','status','dealer','contact','phone','outYmm','outStock','outVin','outVal','inYmm','inStock','inVin','inVal','driver','driverPhone','notes'];
+const fe=$('#f'),f=new Proxy(fe,{get:(t,k)=>(typeof k==='string'&&t.elements.namedItem(k))||(typeof t[k]==='function'?t[k].bind(t):t[k])});
+let recs=[],store='',editing=null,me=null,uid=null,staged=[],dirty=false;
+{const h=location.hash.slice(1).toUpperCase();if(h==='GMC'||h==='CDJR')store=h}
+const isPdf=d=>/\.pdf($|\?)/i.test(d.path||d.name||'')||/\.pdf/i.test(d.url||'');
+
+function balance(outVal,inVal){
+  if(outVal==null&&inVal==null)return null;
+  const diff=(inVal||0)-(outVal||0);
+  return diff===0?{cls:'',t:'Even trade — no money owed',a:0}:diff>0?{cls:'owe',t:'We owe the other dealer',a:diff}:{cls:'owed',t:'Other dealer owes us',a:-diff};
+}
+function calcHours(a,b){if(!a||!b)return null;const[oh,om]=a.split(':').map(Number),[ih,im]=b.split(':').map(Number);let m=(ih*60+im)-(oh*60+om);if(m<0)m+=1440;return +(m/60).toFixed(2)}
+
+// ---------- upload ----------
+function upload(file,tradeId,onPct){
+  const ext=(file.name.split('.').pop()||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5);
+  const path='trades/'+tradeId+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,6)+'.'+ext;
+  return new Promise((res,rej)=>{
+    const task=uploadBytesResumable(ref(st,path),file,{contentType:file.type||undefined});
+    task.on('state_changed',s=>onPct&&onPct(Math.round(s.bytesTransferred/s.totalBytes*100)),rej,async()=>res({url:await getDownloadURL(task.snapshot.ref),name:file.name,path,by:me.name||uid,at:new Date().toISOString()}));
+  });
+}
+const upErr=e=>/storage\/(unknown|bucket-not-found|project-not-found|retry-limit-exceeded)/.test(e?.code||'')||/bucket/i.test(e?.message||'')
+  ?'Document uploads aren’t turned on yet. An admin needs to enable Firebase Storage for gill-auto-gas.'
+  :e?.code==='storage/unauthorized'?'You don’t have permission to upload documents.':'Upload failed — check your connection.';
+async function uploadAll(files,tradeId){
+  let ok=0;
+  for(const [i,file] of files.entries()){
+    if(file.size>15*1024*1024){toast(file.name+' is over 15 MB — skipped');continue}
+    try{const d=await upload(file,tradeId,p=>{$('#status').textContent='Uploading '+(i+1)+' of '+files.length+'… '+p+'%'});
+      await updateDoc(fdoc(fs,'trades',tradeId),{documents:arrayUnion(d)});ok++}
+    catch(e){toast(upErr(e));break}
+  }
+  render();return ok;
+}
+
+// ---------- sheet ----------
+function stagedDraw(){$('#staged').innerHTML=staged.map((x,i)=>'<span class="pill">'+esc(x.name)+'<button type="button" data-unstage="'+i+'" aria-label="Remove">×</button></span>').join('')}
+const addFiles=list=>{for(const x of list)if(!staged.find(y=>y.name===x.name&&y.size===x.size))staged.push(x);stagedDraw()};
+$('#files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+$('#drop').addEventListener('dragover',e=>{e.preventDefault();$('#drop').classList.add('over')});
+$('#drop').addEventListener('dragleave',()=>$('#drop').classList.remove('over'));
+$('#drop').addEventListener('drop',e=>{e.preventDefault();$('#drop').classList.remove('over');addFiles(e.dataTransfer.files)});
+$('#staged').addEventListener('click',e=>{const b=e.target.closest('[data-unstage]');if(b){staged.splice(+b.dataset.unstage,1);stagedDraw()}});
+function balMsg(){const b=balance(num(f.outVal.value),num(f.inVal.value));$('#balMsg').className='c6 msg'+(b&&b.cls==='owe'?' bad':b&&b.cls==='owed'?' ok':'');$('#balMsg').textContent=b?b.t+(b.a?': '+money(b.a):''):''}
+['outVal','inVal'].forEach(k=>f[k].addEventListener('input',balMsg));
+['outVin','inVin'].forEach(k=>f[k].addEventListener('input',()=>{const v=f[k].value.toUpperCase().replace(/\s/g,'');if(v!==f[k].value)f[k].value=v}));
+
+function openSheet(r){
+  editing=r?r.id:null;fe.reset();$('#err').textContent='';staged=[];stagedDraw();
+  $('#shT').textContent=r?'Edit trade':'New trade';
+  for(const k of F)f[k].value=r?(r[k]??''):'';
+  if(!r){f.store.value=store;f.date.value=today();f.status.value='pending'}
+  $('#newDocs').hidden=!!r;balMsg();
+  $('#del').hidden=!r||me?.role!=='admin';$('#del2').hidden=true;
+  document.body.classList.add('open');setTimeout(()=>(f.store.value?f.dealer:f.store).focus(),50);
+}
+const close=()=>{document.body.classList.remove('open');editing=null};
+$('#x').onclick=$('#cancel').onclick=$('#veil').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('#light').style.display='none'}});
+$('#new').onclick=()=>openSheet(null);
+
+$('#save').onclick=async()=>{
+  const g=k=>String(f[k].value||'').trim();
+  if(!g('store')||!g('dealer')){$('#err').textContent='Please fill in: '+[!g('store')&&'Store',!g('dealer')&&'Dealer name'].filter(Boolean).join(', ');return}
+  if(!g('outYmm')&&!g('inYmm')){$('#err').textContent='Add at least one car (going out or coming in).';return}
+  const body={};for(const k of F)body[k]=g(k);body.outVal=num(body.outVal);body.inVal=num(body.inVal);
+  const now=new Date().toISOString();$('#save').disabled=true;
+  try{
+    if(editing){body.updatedAt=now;await updateDoc(fdoc(fs,'trades',editing),body);toast('Trade updated');close()}
+    else{
+      const r=fdoc(collection(fs,'trades'));const files=[...staged];
+      Object.assign(body,{createdAt:now,updatedAt:now,officeNotes:'',documents:[],hours:{},addedBy:me.name||uid,by:uid});
+      await setDoc(r,body);close();toast('Trade saved');
+      if(files.length){const n=await uploadAll(files,r.id);if(n)toast(n+' document'+(n>1?'s':'')+' attached')}
+    }
+  }catch(e){$('#err').textContent=e?.code==='permission-denied'?'You don’t have permission to save trades.':'Couldn’t save, please try again.'}
+  $('#save').disabled=false;
+};
+$('#del').onclick=()=>{$('#del').hidden=true;$('#del2').hidden=false};
+$('#del2').onclick=async()=>{
+  const t=recs.find(r=>r.id===editing);
+  try{for(const d of t?.documents||[])if(String(d.path||'').startsWith('trades/')&&!d.legacy)await deleteObject(ref(st,d.path)).catch(()=>{});
+    await deleteDoc(fdoc(fs,'trades',editing));toast('Trade deleted');close()}catch(e){$('#err').textContent='Couldn’t delete this trade.'}
+};
+
+// ---------- cards ----------
+function card(t){
+  const id=esc(t.id),done=t.status==='complete',b=balance(t.outVal,t.inVal),h=t.hours||{},hrs=calcHours(h.timeOut,h.timeIn)??h.totalHours,docs=t.documents||[];
+  const car=(dir,ymm,stk,vin,val)=>'<div class="car"><span class="dir">'+dir+'</span><b>'+esc(ymm||'—')+'</b><span class="sub">'+esc([stk?'Stock '+stk:'',vin].filter(Boolean).join(' · '))+'</span>'+(val!=null?'<div class="val">'+esc(money(val))+'</div>':'')+'</div>';
+  return '<article class="tcard" data-id="'+id+'">'+
+  '<div class="ch"><div><h3>'+esc(t.dealer||'Unknown dealer')+'</h3><span class="sub">'+esc([fmtD(t.date)||'No date',t.contact,t.phone].filter(Boolean).join(' · '))+'</span></div>'+
+  '<div class="acts">'+(t.store?'<span class="st '+esc(t.store)+'">'+esc(t.store)+'</span>':'<span class="chip">No store</span>')+
+  '<button type="button" class="sbtn '+(done?'complete':'pending')+'" data-act="status" title="Click to change">'+(done?'✓ Complete':'Pending')+'</button>'+
+  '<button type="button" data-act="edit">Edit</button><button type="button" data-act="print">Print voucher</button></div></div>'+
+  '<div class="cb"><div class="cars">'+car('Going out',t.outYmm,t.outStock,t.outVin,t.outVal)+'<div class="arrow" aria-hidden="true">⇄</div>'+car('Coming in',t.inYmm,t.inStock,t.inVin,t.inVal)+'</div>'+
+  (b?'<div class="bal '+b.cls+'"><span>'+esc(b.t)+'</span><b>'+esc(money(b.a))+'</b></div>':'')+
+  '<div class="two"><div class="box"><h4>Driver notes</h4><div class="in">'+(t.notes?esc(t.notes):'<span class="sub">No driver notes</span>')+'</div></div>'+
+  '<div class="box"><h4>Office notes<button type="button" class="mini" data-act="note" hidden>Save note</button></h4><div class="in"><textarea data-f="officeNotes" placeholder="Add a note for the office…">'+esc(t.officeNotes||'')+'</textarea></div></div></div>'+
+  '<div class="box"><h4>Driver hours &amp; pay'+(h.timeOut||h.ratePerHr?'<span class="chip good">Saved</span>':'')+'</h4><div class="in"><div class="hrs">'+
+  '<label>Driver out<input type="time" data-h="timeOut" value="'+esc(h.timeOut||'')+'"></label><label>Driver back<input type="time" data-h="timeIn" value="'+esc(h.timeIn||'')+'"></label>'+
+  '<label>Rate per hour ($)<input inputmode="decimal" data-h="ratePerHr" value="'+esc(h.ratePerHr??'')+'"></label><label>Total pay<input readonly data-h="pay" value="'+(h.totalPay?esc(money(h.totalPay,1)):'')+'"></label></div>'+
+  '<div class="hsum"><span>Total hours: <b data-h="hrs">'+(hrs!=null?esc(hrs)+' hrs':'—')+'</b></span><span><button type="button" class="mini" data-act="hours">Save hours</button> <button type="button" class="mini" data-act="clearhours">Clear</button></span></div></div></div>'+
+  '<div class="box"><h4><span>Documents'+(docs.length?' <span class="chip">'+docs.length+'</span>':'')+'</span><button type="button" class="mini" data-act="upload">Upload / scan</button></h4><div class="in">'+
+  (docs.length?'<div class="docs">'+docs.map((d,i)=>{const u=safeUrl(d.url);return '<div class="doc">'+(isPdf(d)?'<a class="pdf" href="'+esc(u)+'" target="_blank" rel="noopener"><strong>PDF</strong>'+esc(d.name||'Document')+'</a>':'<img src="'+esc(u)+'" alt="'+esc(d.name||'Document')+'" loading="lazy" data-zoom="'+esc(u)+'">')+'<button type="button" class="rm" data-act="rmdoc" data-i="'+i+'">Remove</button></div>'}).join('')+'</div>':'<span class="sub">No documents yet.</span>')+
+  '</div></div>'+
+  '<div class="cf"><span>'+(t.addedBy?'Logged by '+esc(t.addedBy):'')+'</span>'+(t.imported?'<span>Imported from the old trade log</span>':'')+'</div></div></article>';
+}
+function scoped(){return store?recs.filter(r=>r.store===store):recs}
+function filtered(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#fs').value;
+  return scoped().filter(t=>(!s||(s==='complete')===(t.status==='complete'))&&(!q||[t.dealer,t.contact,t.outYmm,t.outStock,t.outVin,t.inYmm,t.inStock,t.inVin,t.driver].join(' ').toLowerCase().includes(q)));
+}
+function render(){
+  if($('#list').contains(document.activeElement)&&document.activeElement.matches('input,textarea')){dirty=true;return}
+  dirty=false;
+  const sc=scoped(),list=filtered(),m=today().slice(0,7);
+  $('#cAll').textContent=recs.length;$('#cGMC').textContent=recs.filter(r=>r.store==='GMC').length;$('#cCDJR').textContent=recs.filter(r=>r.store==='CDJR').length;
+  $('#fTotal').textContent=sc.length;$('#fPend').textContent=sc.filter(t=>t.status!=='complete').length;$('#fDone').textContent=sc.filter(t=>t.status==='complete').length;
+  $('#fPay').textContent=money(sc.filter(t=>(t.date||'').startsWith(m)).reduce((s,t)=>s+(Number(t.hours?.totalPay)||0),0));
+  $('#none').hidden=recs.length>0;
+  $('#list').innerHTML=list.length?list.map(card).join(''):(recs.length?'<div class="empty">No trades match these filters.</div>':'');
+  $('#status').textContent=recs.length?'Showing '+list.length+' of '+sc.length+(store?' '+store:'')+' trades':'';
+}
+$('#list').addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!$('#list').contains(document.activeElement))render()},0));
+['#q','#fs'].forEach(s=>$(s).addEventListener('input',render));
+
+$('#list').addEventListener('input',e=>{
+  const c=e.target.closest('.tcard');if(!c)return;
+  if(e.target.dataset.f==='officeNotes')c.querySelector('[data-act=note]').hidden=false;
+  if(e.target.dataset.h){const g=k=>c.querySelector('[data-h='+k+']').value,hr=calcHours(g('timeOut'),g('timeIn')),rate=num(g('ratePerHr'));
+    c.querySelector('[data-h=hrs]').textContent=hr!=null?hr+' hrs':'—';c.querySelector('[data-h=pay]').value=hr!=null&&rate?money(hr*rate,1):''}
+});
+$('#list').addEventListener('click',async e=>{
+  const z=e.target.closest('[data-zoom]');if(z){$('#lightImg').src=z.dataset.zoom;$('#light').style.display='flex';return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const c=b.closest('.tcard'),id=c.dataset.id,t=recs.find(r=>r.id===id);if(!t)return;
+  const a=b.dataset.act,R=fdoc(fs,'trades',id);
+  try{
+    if(a==='edit')openSheet(t);
+    else if(a==='print')printVoucher(t);
+    else if(a==='status'){await updateDoc(R,{status:t.status==='complete'?'pending':'complete',updatedAt:new Date().toISOString()})}
+    else if(a==='note'){b.disabled=true;await updateDoc(R,{officeNotes:c.querySelector('[data-f=officeNotes]').value.trim(),officeNotesBy:me.name||uid,updatedAt:new Date().toISOString()});toast('Office note saved');b.hidden=true;b.disabled=false}
+    else if(a==='hours'||a==='clearhours'){
+      let hours={};
+      if(a==='hours'){const g=k=>c.querySelector('[data-h='+k+']').value,hr=calcHours(g('timeOut'),g('timeIn')),rate=num(g('ratePerHr'));
+        hours={timeOut:g('timeOut'),timeIn:g('timeIn'),ratePerHr:rate,totalHours:hr,totalPay:hr!=null&&rate?+(hr*rate).toFixed(2):null}}
+      document.activeElement?.blur();await updateDoc(R,{hours});toast(a==='hours'?'Hours saved':'Hours cleared');render();
+    }
+    else if(a==='upload'){const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='image/*,application/pdf';
+      inp.onchange=async()=>{const n=await uploadAll([...inp.files],id);if(n)toast(n+' document'+(n>1?'s':'')+' attached')};inp.click()}
+    else if(a==='rmdoc'){
+      if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure?';return}
+      const d=(t.documents||[])[+b.dataset.i];if(!d)return;
+      if(!d.legacy&&String(d.path||'').startsWith('trades/'))await deleteObject(ref(st,d.path)).catch(()=>{});
+      await updateDoc(R,{documents:arrayRemove(d)});toast('Document removed');
+    }
+  }catch(err){toast(err?.code==='permission-denied'?'You don’t have permission to change trades.':'Couldn’t save — check your connection.')}
+});
+$('#light').addEventListener('click',e=>{if(e.target.id!=='lightImg')$('#light').style.display='none'});
+
+// ---------- voucher ----------
+function printVoucher(t){
+  const b=balance(t.outVal,t.inVal),h=t.hours||{},hrs=calcHours(h.timeOut,h.timeIn)??h.totalHours;
+  const vno='DT-'+String(t.date||'').replace(/-/g,'')+'-'+t.id.slice(-4).toUpperCase();
+  const tm=v=>{if(!v)return'';const[H,M]=v.split(':').map(Number);return((H%12)||12)+':'+String(M).padStart(2,'0')+(H<12?' AM':' PM')};
+  $('#printSheet').innerHTML='<div class="ph"><div><h1>Driver pay voucher</h1><div>Madera Gill GMC CDJR · Dealer trade'+(t.store?' · '+esc(t.store):'')+'</div></div><div style="text-align:right"><div style="font-size:9pt;color:#555">Voucher #</div><b>'+esc(vno)+'</b><div>Date: '+esc(fmtD(t.date)||'—')+'</div></div></div>'+
+   '<h3>Driver &amp; other dealer</h3><table><tr><th>Driver</th><td>'+esc(t.driver||'—')+'</td><th>Driver phone</th><td>'+esc(t.driverPhone||'—')+'</td></tr><tr><th>Dealer</th><td>'+esc(t.dealer||'—')+'</td><th>Contact</th><td>'+esc([t.contact,t.phone].filter(Boolean).join(' · ')||'—')+'</td></tr></table>'+
+   '<h3>Vehicles</h3><table><tr><th>Direction</th><th>Year / make / model</th><th>Stock #</th><th>VIN</th><th>Value</th></tr>'+
+   '<tr><td>Going out</td><td>'+esc(t.outYmm||'—')+'</td><td>'+esc(t.outStock||'—')+'</td><td>'+esc(t.outVin||'—')+'</td><td>'+(t.outVal!=null?esc(money(t.outVal)):'')+'</td></tr>'+
+   '<tr><td>Coming in</td><td>'+esc(t.inYmm||'—')+'</td><td>'+esc(t.inStock||'—')+'</td><td>'+esc(t.inVin||'—')+'</td><td>'+(t.inVal!=null?esc(money(t.inVal)):'')+'</td></tr></table>'+
+   (b?'<p><b>'+esc(b.t)+(b.a?': '+esc(money(b.a)):'')+'</b></p>':'')+
+   (t.notes?'<h3>Driver instructions</h3><p>'+esc(t.notes)+'</p>':'')+
+   '<h3>Hours &amp; pay</h3><table><tr><th>Time out</th><th>Time in</th><th>Total hours</th><th>Rate / hr</th><th>Total pay</th></tr><tr><td>'+esc(tm(h.timeOut))+'</td><td>'+esc(tm(h.timeIn))+'</td><td>'+(hrs!=null?esc(hrs)+' hrs':'')+'</td><td>'+(h.ratePerHr?esc(money(h.ratePerHr,1)):'')+'</td><td class="big">'+(h.totalPay?esc(money(h.totalPay,1)):'')+'</td></tr></table>'+
+   '<div class="sig"><div>Driver signature</div><div>Authorized by</div><div>Date approved</div></div>'+
+   '<div class="ft"><span>Madera Gill GMC CDJR — Driver pay voucher</span><span>Logged by '+esc(t.addedBy||'—')+' · '+esc(vno)+'</span></div>';
+  window.print();
+}
+
+// ---------- CSV ----------
+$('#csv').onclick=async()=>{
+  const cols=['store','date','status','dealer','contact','phone','outYmm','outStock','outVin','outVal','inYmm','inStock','inVin','inVal','balance','driver','driverPhone','timeOut','timeIn','totalHours','ratePerHr','totalPay','notes','officeNotes','documents','addedBy'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=filtered().map(t=>{const b=balance(t.outVal,t.inVal),h=t.hours||{};const x={...t,...h,balance:b?b.t+(b.a?' '+b.a:''):'',documents:(t.documents||[]).length};return cols.map(c=>q(x[c])).join(',')});
+  try{await navigator.clipboard.writeText([cols.join(','),...rows].join('\n'));toast('Copied '+rows.length+' rows — paste into Excel or Sheets')}catch(e){toast('Copy was blocked by the browser')}
+};
+
+// ---------- import from the old trade log ----------
+$('#oGo').onclick=async()=>{
+  const em=$('#oEmail').value.trim(),pw=$('#oPw').value,msg=(t,ok)=>{$('#oMsg').className='msg '+(ok?'ok':'bad');$('#oMsg').textContent=t};
+  if(!em||!pw){msg('Enter the email and password you used on the old trade log.');return}
+  $('#oGo').disabled=true;msg('Signing in to the old trade log…',true);
+  try{
+    const oApp=initializeApp(oldConfig,'old-'+Date.now()),oAuth=getAuth(oApp),oDb=getFirestore(oApp);
+    await signInWithEmailAndPassword(oAuth,em,pw);
+    const snap=await getDocs(collection(oDb,'trades'));
+    const have=new Set(recs.map(r=>r.id));let n=0,skip=0;
+    for(const d of snap.docs){
+      if(have.has(d.id)){skip++;continue}
+      const o=d.data(),ts=o.ts?.toDate?o.ts.toDate().toISOString():(o.date?o.date+'T12:00:00.000Z':new Date().toISOString());
+      const body={store:'',date:o.date||'',status:o.status==='complete'?'complete':'pending',dealer:o.dealer||'',contact:o.contact||'',phone:o.phone||'',
+        outYmm:o.outYmm||'',outStock:o.outStock||'',outVin:o.outVin||'',outVal:o.outVal??null,inYmm:o.inYmm||'',inStock:o.inStock||'',inVin:o.inVin||'',inVal:o.inVal??null,
+        driver:o.driver||'',driverPhone:o.driverPhone||'',notes:o.notes||'',officeNotes:o.officeNotes||'',hours:o.hours||{},
+        documents:(o.documents||[]).map(x=>({url:x.url||'',name:x.name||'Document',path:x.path||'',legacy:true})),
+        addedBy:o.addedBy||'',createdAt:ts,updatedAt:new Date().toISOString(),imported:true,by:uid};
+      await setDoc(fdoc(fs,'trades',d.id),body);n++;msg('Imported '+n+' of '+(snap.size-skip)+'…',true);
+    }
+    await signOut(oAuth);
+    msg('Done — imported '+n+' trade'+(n===1?'':'s')+(skip?', skipped '+skip+' already here':'')+'. Open each one and pick its store (GMC or CDJR).',true);
+  }catch(e){
+    const c=e?.code||'';
+    msg(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'That email or password didn’t work on the old trade log.':
+      c==='permission-denied'?'The import was blocked. Make sure the new database rules are published and you’re an admin.':'Import failed ('+(c||e?.message||'unknown')+').');
+  }
+  $('#oGo').disabled=false;
+};
+
+$('#stores').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)setStore(b.dataset.s)});
+function setStore(s){
+  store=s;try{history.replaceState(null,'',s?'#'+s.toLowerCase():location.pathname+location.search)}catch(e){}
+  for(const b of document.querySelectorAll('#stores button'))b.setAttribute('aria-pressed',String(b.dataset.s===s));
+  $('#storeT').textContent=s?s+' store':'All stores';render();
+}
+
+let started=false;
+function start(){
+  if(started)return;started=true;
+  $('#app').hidden=false;$('#stores').hidden=false;mountNav('trades',me,async()=>{await signOut(auth);location.replace('index.html')});
+  if(me.role==='admin')$('#imp').hidden=false;setStore(store);
+  const timer=setTimeout(()=>{$('#status').textContent='Trades can’t be reached yet — check your connection.'},10000);
+  onSnapshot(query(collection(fs,'trades'),orderBy('createdAt','desc')),s=>{clearTimeout(timer);recs=s.docs.map(d=>({id:d.id,...d.data()}));render()},
+    e=>{clearTimeout(timer);$('#status').textContent=e?.code==='permission-denied'?'Your account doesn’t have access to Dealer Trades.':'Couldn’t load trades.'});
+}
+onAuthStateChanged(auth,async u=>{
+  if(!u){location.replace('index.html#trades');return}
+  const em=(u.email||'').toLowerCase();let sd=null;
+  try{sd=await getDoc(fdoc(fs,'rdrStaff',em))}catch(e){}
+  if(!sd||!sd.exists()){await signOut(auth);location.replace('index.html');return}
+  const d=sd.data();
+  if(d.role!=='admin'&&d.trades!==true){mountNav('trades',{...d,email:em},async()=>{await signOut(auth);location.replace('index.html')});$('#noacc').hidden=false;return}
+  uid=em;me={email:em,...d};start();
+});
+}
+</script>
+</body>
+</html>

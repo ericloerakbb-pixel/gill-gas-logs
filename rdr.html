@@ -18,19 +18,19 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.fig b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
-.strip{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.strip{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:14px}
 .brand svg{width:48px;height:48px;flex:none}
 .brand .gill{display:block;font:600 13px Inter,sans-serif;letter-spacing:.02em;color:var(--gold);margin-bottom:2px}
 .strip h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.05}
 .strip p{margin:0;opacity:.85;font-size:14px}
 .who{font-size:14px;opacity:.9}
-.band{padding:20px max(5vw,16px);max-width:1340px;margin:0 auto}
+.band{padding:20px max(4vw,16px);max-width:1340px;margin:0 auto}
 .figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .fig{background:var(--zone);padding:14px 16px}.fig b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1}.fig span{font-size:13px;color:var(--mute)}
 @media(max-width:900px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stores{display:flex;gap:0;padding:0 max(5vw,16px);background:var(--zone);border-bottom:1px solid var(--line);overflow-x:auto}
+.stores{display:flex;gap:0;padding:0 max(4vw,16px);background:var(--zone);border-bottom:1px solid var(--line);overflow-x:auto}
 .stores button{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;min-height:52px;padding:0 20px;font:600 16px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--mute)}
 .stores button[aria-pressed=true]{color:var(--co2);border-bottom-color:var(--co2)}
 .stores span{font:500 12px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--ink)}
@@ -113,14 +113,13 @@ legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8
 .foot div{display:flex;gap:10px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:20}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tbody tr{border-bottom:1px solid var(--line)}}
+.storeT{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="strip">
-  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#fff" fill-opacity=".08" stroke="#c9a227" stroke-width="2"/><path d="M33 17.5A11 11 0 1 0 35 26h-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 37h30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg><div><span class="gill">Gill Auto Group</span><h1>RDR Tracker</h1><p>New-vehicle deliveries · GMC &amp; CDJR</p></div></div>
-  <div class="who"><span id="who">Loading…</span><a class="hbtn" href="index.html">Home</a><a class="hbtn" id="toGas" href="gas.html" hidden>Gas Log</a><a class="hbtn" id="toPay" href="payoff.html" hidden>Payoffs</a><button type="button" id="teamBtn" hidden>Team access</button><button type="button" id="out" hidden>Sign out</button></div>
-</header>
+<div id="gnav"></div>
+<header class="ptitle"><div><h1>RDR Tracker</h1><p>New-vehicle deliveries, rebates, calls &amp; surveys</p></div></header>
 
 <nav class="stores" id="stores" hidden>
   <button type="button" data-s="" aria-pressed="true">All stores <span id="cAll">0</span></button>
@@ -164,6 +163,7 @@ legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8
       <label>Role<select id="sRole"><option value="staff">Staff</option><option value="admin">Admin (all apps)</option></select></label>
       <label class="chk"><input type="checkbox" id="sRdr" checked> RDR Tracker</label>
       <label class="chk"><input type="checkbox" id="sPay"> Payoffs</label>
+      <label class="chk"><input type="checkbox" id="sTrd"> Dealer Trades</label>
       <label>Gas Log<select id="sGas"><option value="">No access</option><option value="standard">Standard</option><option value="manager">Manager</option><option value="accountant">Accountant</option></select></label>
       <button type="button" class="pri" id="sAdd">Add employee</button>
     </div>
@@ -244,6 +244,7 @@ legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8
 <div class="toast" id="toast"></div>
 
 <script type="module">
+import {mountNav} from './gill-nav.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import {getFirestore,collection,doc as fdoc,setDoc,updateDoc,deleteDoc,getDoc,onSnapshot,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
@@ -259,6 +260,7 @@ const firebaseConfig = {
 };
 // =========================================================
 
+mountNav('rdr',null);
 const fbApp=initializeApp(firebaseConfig),auth=getAuth(fbApp),fs=getFirestore(fbApp);
 const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
 const mkDoc=ref=>({set:d=>setDoc(ref,d),update:d=>updateDoc(ref,d),delete:()=>deleteDoc(ref),onSnapshot:(n,e)=>onSnapshot(ref,s=>n(wrap(s)),e)});
@@ -417,7 +419,8 @@ function setStore(s){
   $('#storeT').textContent=s?s+' store':'All stores';$('#fw').value='';fillPeople();render();
 }
 $('#stores').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)setStore(b.dataset.s)});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase();setStore(STORES.includes(h)?h:'')});
+window.addEventListener('hashchange',()=>{if(location.hash==='#team'){openTeam();return}const h=location.hash.slice(1).toUpperCase();setStore(STORES.includes(h)?h:'')});
+function openTeam(){if(me?.role!=='admin')return;$('#team').hidden=false;setTimeout(()=>$('#team').scrollIntoView({behavior:'smooth'}),100)}
 function callCell(r){
   const cs=r.calls||[],last=cs[cs.length-1];
   let h=r.survey?'<span class="chip '+(GOOD.includes(r.survey)?'good':BAD.includes(r.survey)?'bad':'')+'">'+esc(r.survey)+(r.score?' · '+esc(r.score):'')+'</span>':'';
@@ -469,7 +472,7 @@ $('#csv').onclick=async()=>{
 
 // ---------- team access ----------
 const GASR=[['','No gas log'],['standard','Gas: standard'],['manager','Gas: manager'],['accountant','Gas: accountant']];
-function accessText(p){if(p.role==='admin')return 'Admin · all apps';return [p.rdr!==false?'RDR Tracker':'',p.payoff===true?'Payoffs':'',p.gasRole?'Gas Log ('+p.gasRole+')':''].filter(Boolean).join(' · ')||'No apps'}
+function accessText(p){if(p.role==='admin')return 'Admin · all apps';return [p.rdr!==false?'RDR Tracker':'',p.payoff===true?'Payoffs':'',p.trades===true?'Dealer Trades':'',p.gasRole?'Gas Log ('+p.gasRole+')':''].filter(Boolean).join(' · ')||'No apps'}
 function drawStaff(){
   names={};for(const p of staff)names[p.id]=p.name||p.id;
   $('#staffRows').innerHTML=staff.map(p=>{
@@ -478,6 +481,7 @@ function drawStaff(){
       '<div class="acc"><select data-f="role" data-id="'+id+'" aria-label="Role"><option value="staff"'+(adm?'':' selected')+'>Staff</option><option value="admin"'+(adm?' selected':'')+'>Admin</option></select>'+
       '<label class="chk"><input type="checkbox" data-f="rdr" data-id="'+id+'"'+(adm||p.rdr!==false?' checked':'')+(adm?' disabled':'')+'> RDR</label>'+
       '<label class="chk"><input type="checkbox" data-f="payoff" data-id="'+id+'"'+(adm||p.payoff===true?' checked':'')+(adm?' disabled':'')+'> Payoffs</label>'+
+      '<label class="chk"><input type="checkbox" data-f="trades" data-id="'+id+'"'+(adm||p.trades===true?' checked':'')+(adm?' disabled':'')+'> Trades</label>'+
       '<select data-f="gasRole" data-id="'+id+'" aria-label="Gas log access"'+(adm?' disabled':'')+'>'+GASR.map(([v,l])=>'<option value="'+v+'"'+((p.gasRole||'')===v?' selected':'')+'>'+l+'</option>').join('')+'</select></div>';
     return '<tr><td><b>'+esc(p.name||'')+'</b></td><td>'+id+'</td><td>'+acc+'</td><td>'+(p.id===uid?'<span class="sub">You</span>':'<button type="button" class="del" data-rm="'+id+'">Remove</button>')+'</td></tr>'}).join('')||'<tr><td colspan="4" class="sub">No one yet.</td></tr>';
 }
@@ -491,7 +495,7 @@ $('#sAdd').onclick=async()=>{
   const em=$('#sEmail').value.trim().toLowerCase(),nm=$('#sName').value.trim();
   if(!/^\S+@\S+\.\S+$/.test(em)){$('#sMsg').className='msg bad';$('#sMsg').textContent='Enter a full email address.';return}
   if(!nm){$('#sMsg').className='msg bad';$('#sMsg').textContent='Enter their name — it shows on invoices and deals.';return}
-  try{await db.collection('rdrStaff').doc(em).set({name:nm,role:$('#sRole').value,rdr:$('#sRdr').checked,payoff:$('#sPay').checked,gasRole:$('#sGas').value,addedBy:uid,addedAt:new Date().toISOString()});
+  try{await db.collection('rdrStaff').doc(em).set({name:nm,role:$('#sRole').value,rdr:$('#sRdr').checked,payoff:$('#sPay').checked,trades:$('#sTrd').checked,gasRole:$('#sGas').value,addedBy:uid,addedAt:new Date().toISOString()});
     $('#sEmail').value='';$('#sName').value='';$('#sMsg').className='msg ok';$('#sMsg').textContent=nm+' added. They can now create their password on the home page.'}
   catch(e){$('#sMsg').className='msg bad';$('#sMsg').textContent='Couldn’t add — only admins can change the team list.'}
 };
@@ -500,19 +504,14 @@ $('#staffRows').addEventListener('click',async e=>{
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to remove';return}
   try{await db.collection('rdrStaff').doc(b.dataset.rm).delete()}catch(err){$('#sMsg').className='msg bad';$('#sMsg').textContent='Couldn’t remove that person.'}
 });
-$('#teamBtn').onclick=()=>{$('#team').hidden=!$('#team').hidden;if(!$('#team').hidden)$('#team').scrollIntoView({behavior:'smooth'})};
-$('#out').onclick=async()=>{await signOut(auth);location.replace('index.html')};
 
 // ---------- start ----------
 let started=false;
 function start(){
   if(started)return;started=true;db=fdb;
-  $('#app').hidden=false;$('#stores').hidden=false;$('#out').hidden=false;
-  $('#who').textContent='Signed in as '+(me.name||me.email);
-  if(me.role==='admin')$('#teamBtn').hidden=false;
-  if(me.role==='admin'||me.gasRole)$('#toGas').hidden=false;
-  if(me.role==='admin'||me.payoff===true)$('#toPay').hidden=false;
-  if(location.hash==='#team'&&me.role==='admin'){$('#team').hidden=false;setTimeout(()=>$('#team').scrollIntoView(),300)}
+  $('#app').hidden=false;$('#stores').hidden=false;mountNav('rdr',me,async()=>{await signOut(auth);location.replace('index.html')});
+  
+  if(location.hash==='#team')openTeam();
   setStore(store);
   db.collection('rdrStaff').onSnapshot(s=>{staff=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));drawStaff();render()},()=>{});
   db.doc('rdrSettings/programs').onSnapshot(s=>{extra=s.exists?(s.data()?.list||[]):[];fillFilter()},()=>{});
@@ -529,7 +528,7 @@ onAuthStateChanged(auth,async u=>{
   try{sd=await getDoc(fdoc(fs,'rdrStaff',em))}catch(e){}
   if(!sd||!sd.exists()){await signOut(auth);location.replace('index.html');return}
   const d=sd.data();
-  if(d.role!=='admin'&&d.rdr===false){$('#who').textContent='Signed in as '+(d.name||em);$('#out').hidden=false;$('#noacc').hidden=false;if(d.gasRole)$('#toGas').hidden=false;return}
+  if(d.role!=='admin'&&d.rdr===false){mountNav('rdr',{...d,email:em},async()=>{await signOut(auth);location.replace('index.html')});$('#noacc').hidden=false;return}
   uid=em;me={email:em,...d};start();
 });
 }
