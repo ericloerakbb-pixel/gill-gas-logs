@@ -119,7 +119,7 @@ legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8
 <body>
 <header class="strip">
   <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#fff" fill-opacity=".08" stroke="#c9a227" stroke-width="2"/><path d="M33 17.5A11 11 0 1 0 35 26h-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 37h30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg><div><span class="gill">Gill Auto Group</span><h1>RDR Tracker</h1><p>New-vehicle deliveries · GMC &amp; CDJR</p></div></div>
-  <div class="who"><span id="who">Loading…</span><a class="hbtn" href="index.html">Home</a><a class="hbtn" id="toGas" href="gas.html" hidden>Gas Log</a><button type="button" id="teamBtn" hidden>Team access</button><button type="button" id="out" hidden>Sign out</button></div>
+  <div class="who"><span id="who">Loading…</span><a class="hbtn" href="index.html">Home</a><a class="hbtn" id="toGas" href="gas.html" hidden>Gas Log</a><a class="hbtn" id="toPay" href="payoff.html" hidden>Payoffs</a><button type="button" id="teamBtn" hidden>Team access</button><button type="button" id="out" hidden>Sign out</button></div>
 </header>
 
 <nav class="stores" id="stores" hidden>
@@ -163,6 +163,7 @@ legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8
       <label>Name<input id="sName"></label>
       <label>Role<select id="sRole"><option value="staff">Staff</option><option value="admin">Admin (all apps)</option></select></label>
       <label class="chk"><input type="checkbox" id="sRdr" checked> RDR Tracker</label>
+      <label class="chk"><input type="checkbox" id="sPay"> Payoffs</label>
       <label>Gas Log<select id="sGas"><option value="">No access</option><option value="standard">Standard</option><option value="manager">Manager</option><option value="accountant">Accountant</option></select></label>
       <button type="button" class="pri" id="sAdd">Add employee</button>
     </div>
@@ -468,7 +469,7 @@ $('#csv').onclick=async()=>{
 
 // ---------- team access ----------
 const GASR=[['','No gas log'],['standard','Gas: standard'],['manager','Gas: manager'],['accountant','Gas: accountant']];
-function accessText(p){if(p.role==='admin')return 'Admin · all apps';return [p.rdr!==false?'RDR Tracker':'',p.gasRole?'Gas Log ('+p.gasRole+')':''].filter(Boolean).join(' · ')||'No apps'}
+function accessText(p){if(p.role==='admin')return 'Admin · all apps';return [p.rdr!==false?'RDR Tracker':'',p.payoff===true?'Payoffs':'',p.gasRole?'Gas Log ('+p.gasRole+')':''].filter(Boolean).join(' · ')||'No apps'}
 function drawStaff(){
   names={};for(const p of staff)names[p.id]=p.name||p.id;
   $('#staffRows').innerHTML=staff.map(p=>{
@@ -476,6 +477,7 @@ function drawStaff(){
     const acc=p.id===uid?esc(accessText(p)):
       '<div class="acc"><select data-f="role" data-id="'+id+'" aria-label="Role"><option value="staff"'+(adm?'':' selected')+'>Staff</option><option value="admin"'+(adm?' selected':'')+'>Admin</option></select>'+
       '<label class="chk"><input type="checkbox" data-f="rdr" data-id="'+id+'"'+(adm||p.rdr!==false?' checked':'')+(adm?' disabled':'')+'> RDR</label>'+
+      '<label class="chk"><input type="checkbox" data-f="payoff" data-id="'+id+'"'+(adm||p.payoff===true?' checked':'')+(adm?' disabled':'')+'> Payoffs</label>'+
       '<select data-f="gasRole" data-id="'+id+'" aria-label="Gas log access"'+(adm?' disabled':'')+'>'+GASR.map(([v,l])=>'<option value="'+v+'"'+((p.gasRole||'')===v?' selected':'')+'>'+l+'</option>').join('')+'</select></div>';
     return '<tr><td><b>'+esc(p.name||'')+'</b></td><td>'+id+'</td><td>'+acc+'</td><td>'+(p.id===uid?'<span class="sub">You</span>':'<button type="button" class="del" data-rm="'+id+'">Remove</button>')+'</td></tr>'}).join('')||'<tr><td colspan="4" class="sub">No one yet.</td></tr>';
 }
@@ -489,7 +491,7 @@ $('#sAdd').onclick=async()=>{
   const em=$('#sEmail').value.trim().toLowerCase(),nm=$('#sName').value.trim();
   if(!/^\S+@\S+\.\S+$/.test(em)){$('#sMsg').className='msg bad';$('#sMsg').textContent='Enter a full email address.';return}
   if(!nm){$('#sMsg').className='msg bad';$('#sMsg').textContent='Enter their name — it shows on invoices and deals.';return}
-  try{await db.collection('rdrStaff').doc(em).set({name:nm,role:$('#sRole').value,rdr:$('#sRdr').checked,gasRole:$('#sGas').value,addedBy:uid,addedAt:new Date().toISOString()});
+  try{await db.collection('rdrStaff').doc(em).set({name:nm,role:$('#sRole').value,rdr:$('#sRdr').checked,payoff:$('#sPay').checked,gasRole:$('#sGas').value,addedBy:uid,addedAt:new Date().toISOString()});
     $('#sEmail').value='';$('#sName').value='';$('#sMsg').className='msg ok';$('#sMsg').textContent=nm+' added. They can now create their password on the home page.'}
   catch(e){$('#sMsg').className='msg bad';$('#sMsg').textContent='Couldn’t add — only admins can change the team list.'}
 };
@@ -509,6 +511,7 @@ function start(){
   $('#who').textContent='Signed in as '+(me.name||me.email);
   if(me.role==='admin')$('#teamBtn').hidden=false;
   if(me.role==='admin'||me.gasRole)$('#toGas').hidden=false;
+  if(me.role==='admin'||me.payoff===true)$('#toPay').hidden=false;
   if(location.hash==='#team'&&me.role==='admin'){$('#team').hidden=false;setTimeout(()=>$('#team').scrollIntoView(),300)}
   setStore(store);
   db.collection('rdrStaff').onSnapshot(s=>{staff=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));drawStaff();render()},()=>{});

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Payoffs · Gill Auto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: a working dealership office tool — calm, exact, fast to scan.
+   IDEA: the window sticker / deal jacket — every car a filed record with VIN up front.
+   PICTURE: the log itself, at the top, under a cobalt title strip.
+   COLOUR and TYPE: cobalt strip, white, black, pale blue zones; Space Grotesk + Inter.
+   LAYOUT: strip, figures row, toolbar, the record table; entry form in a side sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#5a6072,#9aa1b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#262e48);--co:#0f2a6b;--co3:#1a3f9e;--gold:#c9a227;--co2:light-dark(#1a3f9e,#8fb0ff);--bad:light-dark(#b42318,#ff8a80);--ok:light-dark(#067647,#6ce0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig b{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.strip{background:linear-gradient(100deg,#0b1f52 0%,#0f2a6b 55%,#1a3f9e 100%);border-bottom:3px solid var(--gold);color:#fff;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:48px;height:48px;flex:none}
+.brand .gill{display:block;font:600 13px Inter,sans-serif;letter-spacing:.02em;color:var(--gold);margin-bottom:2px}
+.strip h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.05}
+.strip p{margin:0;opacity:.85;font-size:14px}
+.who{font-size:14px;opacity:.9}
+.band{padding:20px max(5vw,16px);max-width:1340px;margin:0 auto}
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig{background:var(--zone);padding:14px 16px}.fig b{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1}.fig span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stores{display:flex;gap:0;padding:0 max(5vw,16px);background:var(--zone);border-bottom:1px solid var(--line);overflow-x:auto}
+.stores button{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;min-height:52px;padding:0 20px;font:600 16px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--mute)}
+.stores button[aria-pressed=true]{color:var(--co2);border-bottom-color:var(--co2)}
+.stores span{font:500 12px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--ink)}
+.storeT{font-size:clamp(24px,3vw,32px);margin:4px 0 14px;line-height:1.1}
+.st{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:5px;color:#fff;white-space:nowrap}.st.GMC{background:#c8102e}.st.CDJR{background:light-dark(#1d1d1f,#4a4f5c)}
+.board{margin-top:32px}.board h2{font-size:26px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.col h3{margin:0;padding:10px 14px;background:var(--zone);font:600 16px "Space Grotesk",sans-serif}
+.col table{font-size:14px}.col td,.col th{padding:8px 12px}.col tbody tr{cursor:pointer}
+.col .empty2{padding:14px;color:var(--mute);font-size:14px}
+.fig.warn b{color:var(--bad)}
+.login{max-width:420px;margin:48px auto;padding:0 16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);box-shadow:0 10px 30px rgb(10 20 60/.08)}
+.lbrand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px}.lbrand svg{width:52px;height:52px}.lbrand b{display:block;font:600 22px "Space Grotesk",sans-serif;color:var(--ink)}.lbrand span{font-size:13px;color:var(--mute)}
+.card{border-top:4px solid var(--gold)}
+.card h2{margin:0 0 4px;font-size:26px}.card p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.card label{display:grid;gap:3px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.card .pri{width:100%}
+.lnk{background:none;border:0;color:var(--co2);font-weight:500;padding:0;min-height:36px;text-decoration:underline;cursor:pointer}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgb(255 255 255/.45);border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:600}.hbtn:hover{background:rgb(255 255 255/.12)}
+.who button{min-height:36px;padding:0 12px;background:transparent;color:#fff;border-color:rgb(255 255 255/.45);font-size:14px}
+.team{margin-top:32px;border:1px solid var(--line);border-radius:10px;padding:16px}
+.team h2{margin:0 0 4px;font-size:24px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px}.addrow>label{flex:1 1 160px}.addrow .chk,.acc .chk{display:flex;flex-direction:row;align-items:center;gap:6px;flex:0 0 auto;min-height:44px;color:var(--ink);font-size:14px}.chk input{width:18px;height:18px;min-height:0;accent-color:var(--co3)}
+.acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.acc select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.addrow label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.fig.good b{color:var(--ok)}
+.calls{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.calls li{background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.calls li .sub{display:block}
+.chip.good{border-color:var(--ok);color:var(--ok)}.chip.bad{border-color:var(--bad);color:var(--bad)}.chip.due{background:var(--co3);border-color:var(--co3);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 12px}
+.bar label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.bar .grow{flex:1 1 220px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--co2);outline-offset:1px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--co3);border-color:var(--co3);color:#fff}
+button.del{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}
+.vin{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.nw{white-space:nowrap}.sub{color:var(--mute);font-size:13px}
+.chip{display:inline-block;background:var(--zone);border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:12px;margin:1px 3px 1px 0;white-space:nowrap}
+.num{text-align:right;white-space:nowrap}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.note{font-size:13px;color:var(--mute);margin:8px 0}
+.gate{max-width:520px;margin:60px auto;text-align:center;padding:0 16px}
+.gate h2{font-size:28px;margin:0 0 8px}
+/* sheet */
+.veil{position:fixed;inset:0;background:rgb(5 8 20/.45);display:none;z-index:9}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:10;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column}
+.open .veil{display:block}.open .sheet{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.sh{background:linear-gradient(100deg,#0b1f52,#1a3f9e);border-bottom:3px solid var(--gold);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sh h2{margin:0;font-size:22px}.sh button{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}
+form{overflow-y:auto;padding:16px 20px 24px;flex:1}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font:600 15px "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:8px;padding:0}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.g label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+@media(max-width:600px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.c2,.c3,.c4,.c6{grid-column:span 2}}
+.req::after{content:" *";color:var(--bad)}
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.progs label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer}
+.progs input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--co)}
+.addp{display:flex;gap:8px;margin-top:8px}
+.msg{font-size:13px;margin-top:4px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--line)}
+.foot div{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:20}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tbody tr{border-bottom:1px solid var(--line)}}
+
+.figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:4px}
+.calc b{font:600 clamp(24px,3vw,30px) "Space Grotesk",sans-serif;display:block;line-height:1.1}
+.status{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;background:var(--zone)}
+.status.s1{color:var(--mute)}.status.s2{color:var(--co2);border-color:var(--co2)}.status.s3{color:var(--ok);border-color:var(--ok)}.status.s4{background:var(--ok);border-color:var(--ok);color:#fff}
+.exp{color:var(--bad);font-weight:600}
+#printSheet{display:none}
+@media print{
+  body>*:not(#printSheet){display:none !important}
+  #printSheet{display:block;color:#000;font:12pt/1.45 Inter,Arial,sans-serif;padding:0}
+  #printSheet h1{font:600 20pt "Space Grotesk",Arial,sans-serif;margin:0;color:#0f2a6b}
+  #printSheet .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #c9a227;padding-bottom:8px;margin-bottom:14px}
+  #printSheet h3{font:600 11pt Inter,Arial,sans-serif;background:#0f2a6b;color:#fff;padding:4px 8px;margin:14px 0 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printSheet table{width:100%;border-collapse:collapse}
+  #printSheet td{padding:5px 8px;border:1px solid #c9cfe0;vertical-align:top}
+  #printSheet td:nth-child(odd){width:22%;color:#444;font-size:10pt}
+  #printSheet .big{font:600 16pt "Space Grotesk",Arial,sans-serif}
+  #printSheet .sig{display:flex;gap:24px;margin-top:36px}#printSheet .sig div{flex:1;border-top:1.5px solid #000;padding-top:4px;font-size:10pt}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="strip">
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#fff" fill-opacity=".08" stroke="#c9a227" stroke-width="2"/><path d="M33 17.5A11 11 0 1 0 35 26h-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 37h30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg><div><span class="gill">Gill Auto Group</span><h1>Payoffs</h1><p>Trade-in lien payoffs · GMC &amp; CDJR</p></div></div>
+  <div class="who"><span id="who">Loading…</span><a class="hbtn" href="index.html">Home</a><button type="button" id="out" hidden>Sign out</button></div>
+</header>
+<nav class="stores" id="stores" hidden>
+  <button type="button" data-s="" aria-pressed="true">All stores <span id="cAll">0</span></button>
+  <button type="button" data-s="GMC" aria-pressed="false">GMC <span id="cGMC">0</span></button>
+  <button type="button" data-s="CDJR" aria-pressed="false">CDJR <span id="cCDJR">0</span></button>
+</nav>
+<section class="gate" id="noacc" hidden><h2>No access to Payoffs</h2><p>Your account isn’t set up for Payoffs. Ask an admin to turn it on under Team access.</p><p><a href="index.html">Back to Gill Auto home</a></p></section>
+<main id="app" class="band" hidden>
+  <h2 class="storeT" id="storeT">All stores</h2>
+  <div class="figs">
+    <div class="fig"><b id="fOpen">0</b><span>Open payoffs</span></div>
+    <div class="fig"><b id="fOwed">$0</b><span>Owed on open payoffs</span></div>
+    <div class="fig warn"><b id="fExp">0</b><span>Quote expires within 2 days</span></div>
+    <div class="fig good"><b id="fPaid">0</b><span>Paid this month</span></div>
+  </div>
+  <div class="bar">
+    <label class="grow">Search<input id="q" type="search" placeholder="Customer, lender, VIN, stock #, deal #"></label>
+    <label>Status<select id="fs"><option value="">All</option><option value="open">Open (not paid)</option><option>Quote requested</option><option>Quote received</option><option>Payoff sent</option><option>Title received</option></select></label>
+    <button id="csv" type="button">Copy CSV</button>
+    <button id="new" class="pri" type="button">+ New payoff</button>
+  </div>
+  <p class="note" id="status">Loading payoffs…</p>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th>Store</th><th>Customer</th><th>Vehicle</th><th>Lender</th><th class="num">Payoff</th><th class="num">Per diem</th><th>Good through</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div id="none" class="empty" hidden>No payoffs yet. Click <b>+ New payoff</b> when a trade-in has a loan.</div>
+</main>
+
+<div id="wrap">
+  <div class="veil" id="veil"></div>
+  <aside class="sheet" aria-label="Payoff" id="sheet">
+    <div class="sh"><h2 id="shT">New payoff</h2><button type="button" id="x">Close</button></div>
+    <form id="f" novalidate>
+      <fieldset><legend>Deal</legend><div class="g">
+        <label class="c2"><span class="req">Store</span><select name="store"><option value="">Choose…</option><option>GMC</option><option>CDJR</option></select></label>
+        <label class="c2">Stock #<input name="stock"></label>
+        <label class="c2">Deal #<input name="dealNo"></label>
+        <label class="c3"><span class="req">Customer name</span><input name="customer"></label>
+        <label class="c3">Customer phone<input name="custPhone" type="tel"></label>
+      </div></fieldset>
+      <fieldset><legend>Trade-in vehicle</legend><div class="g">
+        <label class="c2">Year<input name="year" inputmode="numeric" maxlength="4"></label>
+        <label class="c2">Make<input name="make"></label>
+        <label class="c2">Model<input name="model"></label>
+        <label class="c4">VIN<input name="vin" maxlength="17" class="vin" spellcheck="false"></label>
+        <label class="c2">Mileage<input name="miles" inputmode="numeric"></label>
+      </div></fieldset>
+      <fieldset><legend>Lender</legend><div class="g">
+        <label class="c4"><span class="req">Bank / lender name</span><input name="lender"></label>
+        <label class="c2">Lender phone<input name="lenderPhone" type="tel"></label>
+        <label class="c3">Account / loan #<input name="account"></label>
+        <label class="c3">Contact / rep<input name="rep"></label>
+        <label class="c6">Payoff mailing address (street)<input name="street"></label>
+        <label class="c2">City<input name="city"></label>
+        <label class="c1" style="grid-column:span 1">State<input name="state" maxlength="2"></label>
+        <label class="c1" style="grid-column:span 1">ZIP<input name="zip" inputmode="numeric" maxlength="10"></label>
+        <label class="c2">County<input name="county"></label>
+      </div></fieldset>
+      <fieldset><legend>Payoff quote</legend><div class="g">
+        <label class="c2"><span class="req">Amount owed ($)</span><input name="amount" inputmode="decimal"></label>
+        <label class="c2">Per diem ($/day)<input name="perDiem" inputmode="decimal"></label>
+        <label class="c2">Good through<input name="goodThrough" type="date"></label>
+        <label class="c3">Plan to send on<input name="sendDate" type="date"></label>
+        <div class="c6 calc" id="calc"></div>
+      </div></fieldset>
+      <fieldset><legend>Status</legend><div class="g">
+        <label class="c3">Status<select name="status"><option>Quote requested</option><option>Quote received</option><option>Payoff sent</option><option>Title received</option></select></label>
+        <label class="c3">Sent by<select name="method"><option value="">—</option><option>Check</option><option>Overnight check</option><option>Wire</option><option>ACH</option></select></label>
+        <label class="c2">Date sent<input name="paidDate" type="date"></label>
+        <label class="c2">Check # / confirmation<input name="checkNo"></label>
+        <label class="c2">Tracking #<input name="tracking"></label>
+        <label class="c3">Title received on<input name="titleDate" type="date"></label>
+      </div></fieldset>
+      <fieldset><legend>Notes</legend><textarea name="notes" placeholder="Lien release, 10-day payoff letter, who you spoke with"></textarea></fieldset>
+      <div class="msg bad" id="err"></div>
+      <p class="sub" id="entered"></p>
+    </form>
+    <div class="foot">
+      <div><button type="button" class="del" id="del" hidden>Delete</button><button type="button" class="del" id="del2" hidden>Yes, delete this payoff</button></div>
+      <div><button type="button" id="print">Print payoff sheet</button><button type="button" id="cancel">Cancel</button><button type="button" class="pri" id="save">Save</button></div>
+    </div>
+  </aside>
+</div>
+<div id="printSheet"></div>
+<footer class="band sub" style="text-align:center;padding-top:8px">Gill Auto Group · Internal use only — contains customer information</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {getFirestore,collection,doc as fdoc,setDoc,deleteDoc,getDoc,onSnapshot,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+{
+const firebaseConfig = {
+  apiKey: "AIzaSyAhDx0zL9cgQ602vyAbGOiJgv-BWKIwvoM",
+  authDomain: "gill-auto-gas.firebaseapp.com",
+  projectId: "gill-auto-gas",
+  storageBucket: "gill-auto-gas.firebasestorage.app",
+  messagingSenderId: "688930827700",
+  appId: "1:688930827700:web:3cbb8b4bca925d910696e1"
+};
+const fbApp=initializeApp(firebaseConfig),auth=getAuth(fbApp),fs=getFirestore(fbApp);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>Number(String(v||'').replace(/[$,\s]/g,''))||0;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-');return m+'/'+d+'/'+y};
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)};
+const F=['store','stock','dealNo','customer','custPhone','year','make','model','vin','miles','lender','lenderPhone','account','rep','street','city','state','zip','county','amount','perDiem','goodThrough','sendDate','status','method','paidDate','checkNo','tracking','titleDate','notes'];
+const STAT=['Quote requested','Quote received','Payoff sent','Title received'];
+const fe=$('#f'),f=new Proxy(fe,{get:(t,k)=>(typeof k==='string'&&t.elements.namedItem(k))||(typeof t[k]==='function'?t[k].bind(t):t[k])});
+let recs=[],store='',editing=null,me=null,uid=null;
+{const h=location.hash.slice(1).toUpperCase();if(h==='GMC'||h==='CDJR')store=h}
+const isOpen=r=>r.status!=='Payoff sent'&&r.status!=='Title received';
+const expiring=r=>isOpen(r)&&r.goodThrough&&days(today(),r.goodThrough)<=2;
+
+// payoff on the planned send date: per diem is added for each day past the good-through date
+function estimate(r){
+  const amt=num(r.amount),pd=num(r.perDiem),send=r.sendDate||today();
+  const extra=r.goodThrough&&pd?Math.max(0,days(r.goodThrough,send))*pd:0;
+  return{amt,pd,send,extra,total:amt+extra,late:r.goodThrough?days(r.goodThrough,send):0};
+}
+function drawCalc(){
+  const r={};for(const k of F)r[k]=f[k].value;const e=estimate(r);
+  if(!e.amt){$('#calc').innerHTML='<span class="sub">Enter the amount owed to see the payoff for your send date.</span>';return}
+  $('#calc').innerHTML='<span class="sub">Estimated payoff if sent '+esc(fmtD(e.send))+'</span><b>'+esc(money(e.total))+'</b><span class="sub">'+
+    (!r.goodThrough?'Add the good-through date to include per diem.':e.late>0?esc(money(e.amt))+' + '+e.late+' day'+(e.late>1?'s':'')+' × '+esc(money(e.pd))+' per diem past the good-through date — ask the lender for a new quote.':'Within the good-through date ('+esc(fmtD(r.goodThrough))+').')+'</span>';
+}
+['amount','perDiem','goodThrough','sendDate'].forEach(k=>f[k].addEventListener('input',drawCalc));
+f.vin.addEventListener('input',()=>{const v=f.vin.value.toUpperCase().replace(/\s/g,'');if(v!==f.vin.value)f.vin.value=v});
+f.state.addEventListener('input',()=>f.state.value=f.state.value.toUpperCase());
+f.status.addEventListener('change',()=>{if(f.status.value==='Payoff sent'&&!f.paidDate.value)f.paidDate.value=today()});
+
+function openSheet(r){
+  editing=r?r.id:null;fe.reset();$('#err').textContent='';
+  $('#shT').textContent=r?'Edit payoff':'New payoff';
+  for(const k of F)f[k].value=r?(r[k]??''):'';
+  if(!r){f.store.value=store;f.status.value='Quote requested'}
+  $('#entered').textContent=r?'Entered '+new Date(r.createdAt).toLocaleString()+(r.byName?' by '+r.byName:''):'';
+  $('#del').hidden=!r||me?.role!=='admin';$('#del2').hidden=true;
+  drawCalc();document.body.classList.add('open');setTimeout(()=>(f.store.value?f.customer:f.store).focus(),50);
+}
+const close=()=>{document.body.classList.remove('open');editing=null};
+$('#x').onclick=$('#cancel').onclick=$('#veil').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#new').onclick=()=>openSheet(null);
+
+$('#save').onclick=async()=>{
+  const g=k=>String(f[k].value||'').trim();
+  const miss=[['store','Store'],['customer','Customer name'],['lender','Bank / lender'],['amount','Amount owed']].filter(([k])=>!g(k)).map(x=>x[1]);
+  if(miss.length){$('#err').textContent='Please fill in: '+miss.join(', ');return}
+  const now=new Date().toISOString(),old=recs.find(r=>r.id===editing);
+  const body={};for(const k of F)body[k]=g(k);
+  body.amount=num(body.amount);body.perDiem=num(body.perDiem);
+  body.createdAt=old?.createdAt||now;body.updatedAt=now;body.by=old?.by||uid;body.byName=old?.byName||me.name||uid;
+  $('#save').disabled=true;
+  try{await setDoc(editing?fdoc(fs,'payoffs',editing):fdoc(collection(fs,'payoffs')),body);toast(editing?'Payoff updated':'Payoff saved');close()}
+  catch(e){$('#err').textContent=e?.code==='permission-denied'?'You don’t have permission to save payoffs.':'Couldn’t save, please try again.'}
+  $('#save').disabled=false;
+};
+$('#del').onclick=()=>{$('#del').hidden=true;$('#del2').hidden=false};
+$('#del2').onclick=async()=>{try{await deleteDoc(fdoc(fs,'payoffs',editing));toast('Payoff deleted');close()}catch(e){$('#err').textContent='Couldn’t delete this payoff.'}};
+
+$('#print').onclick=()=>{
+  const r={};for(const k of F)r[k]=String(f[k].value||'').trim();const e=estimate(r);
+  if(!r.customer||!r.lender){$('#err').textContent='Fill in at least the customer and lender to print.';return}
+  const row=(a,b,c,d)=>'<tr><td>'+a+'</td><td>'+esc(b)+'</td><td>'+c+'</td><td>'+esc(d)+'</td></tr>';
+  $('#printSheet').innerHTML='<div class="ph"><div><h1>Payoff request</h1><div>Gill Auto Group'+(r.store?' · '+esc(r.store):'')+'</div></div><div style="text-align:right">Printed '+esc(new Date().toLocaleDateString())+'<br>'+[r.dealNo?'Deal # '+esc(r.dealNo):'',r.stock?'Stock # '+esc(r.stock):''].filter(Boolean).join(' · ')+'</div></div>'+
+    '<h3>Lender</h3><table>'+row('Bank / lender',r.lender,'Phone',r.lenderPhone)+row('Account / loan #',r.account,'Contact',r.rep)+row('Mailing address',[r.street,[r.city,r.state].filter(Boolean).join(', ')+' '+r.zip].filter(x=>x.trim()).join(', '),'County',r.county)+'</table>'+
+    '<h3>Payoff</h3><table><tr><td>Amount owed</td><td class="big">'+esc(money(e.amt))+'</td><td>Per diem</td><td>'+esc(money(e.pd))+' / day</td></tr>'+row('Good through',fmtD(r.goodThrough),'Send date',fmtD(e.send))+'<tr><td>Payoff on send date</td><td class="big">'+esc(money(e.total))+'</td><td>Method</td><td>'+esc(r.method)+'</td></tr>'+row('Check # / conf.',r.checkNo,'Tracking #',r.tracking)+'</table>'+
+    '<h3>Customer &amp; vehicle</h3><table>'+row('Customer',r.customer,'Phone',r.custPhone)+row('Vehicle',[r.year,r.make,r.model].filter(Boolean).join(' '),'VIN',r.vin)+row('Mileage',r.miles,'Status',r.status)+'</table>'+
+    (r.notes?'<h3>Notes</h3><p>'+esc(r.notes)+'</p>':'')+
+    '<div class="sig"><div>Prepared by</div><div>Approved by (manager)</div><div>Date</div></div>';
+  window.print();
+};
+
+function scoped(){return store?recs.filter(r=>r.store===store):recs}
+function filtered(){
+  const q=$('#q').value.trim().toLowerCase(),st=$('#fs').value;
+  return scoped().filter(r=>{
+    if(st==='open'&&!isOpen(r))return false;if(st&&st!=='open'&&r.status!==st)return false;
+    return!q||[r.customer,r.lender,r.vin,r.stock,r.dealNo,r.account,r.make,r.model].join(' ').toLowerCase().includes(q);
+  });
+}
+function render(){
+  const sc=scoped(),list=filtered(),m=today().slice(0,7),open=sc.filter(isOpen);
+  $('#cAll').textContent=recs.length;$('#cGMC').textContent=recs.filter(r=>r.store==='GMC').length;$('#cCDJR').textContent=recs.filter(r=>r.store==='CDJR').length;
+  $('#fOpen').textContent=open.length;$('#fOwed').textContent=money(open.reduce((s,r)=>s+estimate(r).total,0)).replace(/\.\d\d$/,'');
+  $('#fExp').textContent=sc.filter(expiring).length;$('#fPaid').textContent=sc.filter(r=>(r.paidDate||'').startsWith(m)).length;
+  $('#none').hidden=recs.length>0;$('#tbl').hidden=!recs.length;
+  $('#rows').innerHTML=list.length?list.map(r=>{const e=estimate(r);return '<tr data-id="'+esc(r.id)+'" tabindex="0">'+
+    '<td>'+(r.store?'<span class="st '+esc(r.store)+'">'+esc(r.store)+'</span>':'')+(r.stock?'<div class="sub">Stock '+esc(r.stock)+'</div>':'')+'</td>'+
+    '<td><b>'+esc(r.customer)+'</b>'+(r.dealNo?'<div class="sub">Deal '+esc(r.dealNo)+'</div>':'')+'</td>'+
+    '<td>'+esc([r.year,r.make,r.model].filter(Boolean).join(' '))+(r.vin?'<div class="vin sub">'+esc(r.vin)+'</div>':'')+'</td>'+
+    '<td>'+esc(r.lender)+(r.account?'<div class="sub">Acct '+esc(r.account)+'</div>':'')+'</td>'+
+    '<td class="num"><b>'+esc(money(e.total))+'</b>'+(e.extra?'<div class="sub">incl. '+esc(money(e.extra))+' per diem</div>':'')+'</td>'+
+    '<td class="num">'+(r.perDiem?esc(money(r.perDiem)):'')+'</td>'+
+    '<td class="nw'+(expiring(r)?' exp':'')+'">'+esc(fmtD(r.goodThrough))+(expiring(r)?'<div class="sub exp">'+(days(today(),r.goodThrough)<0?'Expired':'Expires soon')+'</div>':'')+'</td>'+
+    '<td><span class="status s'+(STAT.indexOf(r.status)+1)+'">'+esc(r.status||'Quote requested')+'</span>'+(r.paidDate?'<div class="sub">Sent '+esc(fmtD(r.paidDate))+'</div>':'')+'</td></tr>'}).join('')
+    :'<tr><td colspan="8" class="sub" style="text-align:center;padding:24px">No payoffs match these filters.</td></tr>';
+  $('#status').textContent=recs.length?'Showing '+list.length+' of '+sc.length+(store?' '+store:'')+' payoffs · click a row to view, edit or print':'';
+}
+['#q','#fs'].forEach(s=>$(s).addEventListener('input',render));
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openSheet(recs.find(r=>r.id===tr.dataset.id))});
+$('#rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)openSheet(recs.find(r=>r.id===tr.dataset.id))}});
+function setStore(s){
+  store=s;try{history.replaceState(null,'',s?'#'+s.toLowerCase():location.pathname+location.search)}catch(e){}
+  for(const b of document.querySelectorAll('#stores button'))b.setAttribute('aria-pressed',String(b.dataset.s===s));
+  $('#storeT').textContent=s?s+' store':'All stores';render();
+}
+$('#stores').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)setStore(b.dataset.s)});
+$('#csv').onclick=async()=>{
+  const cols=['store','stock','dealNo','customer','custPhone','year','make','model','vin','lender','account','lenderPhone','street','city','state','zip','amount','perDiem','goodThrough','status','method','paidDate','checkNo','tracking','titleDate','notes','createdAt'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const txt=[cols.join(','),...filtered().map(r=>cols.map(c=>q(r[c])).join(','))].join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Copied '+filtered().length+' rows — paste into Excel or Sheets')}catch(e){toast('Copy was blocked by the browser')}
+};
+$('#out').onclick=async()=>{await signOut(auth);location.replace('index.html')};
+
+let started=false;
+function start(){
+  if(started)return;started=true;
+  $('#app').hidden=false;$('#stores').hidden=false;$('#out').hidden=false;
+  $('#who').textContent='Signed in as '+(me.name||me.email);setStore(store);
+  const timer=setTimeout(()=>{$('#status').textContent='Payoffs can’t be reached yet — check your connection.'},10000);
+  onSnapshot(query(collection(fs,'payoffs'),orderBy('createdAt','desc')),s=>{clearTimeout(timer);recs=s.docs.map(d=>({id:d.id,...d.data()}));render()},
+    e=>{clearTimeout(timer);$('#status').textContent=e?.code==='permission-denied'?'Your account doesn’t have access to Payoffs.':'Couldn’t load payoffs.'});
+}
+onAuthStateChanged(auth,async u=>{
+  if(!u){location.replace('index.html#payoff');return}
+  const em=(u.email||'').toLowerCase();let sd=null;
+  try{sd=await getDoc(fdoc(fs,'rdrStaff',em))}catch(e){}
+  if(!sd||!sd.exists()){await signOut(auth);location.replace('index.html');return}
+  const d=sd.data();
+  if(d.role!=='admin'&&d.payoff!==true){$('#who').textContent='Signed in as '+(d.name||em);$('#out').hidden=false;$('#noacc').hidden=false;return}
+  uid=em;me={email:em,...d};start();
+});
+}
+</script>
+</body>
+</html>
